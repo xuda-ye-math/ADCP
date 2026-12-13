@@ -1,0 +1,26 @@
+# LaTeX auxiliary files (keep Paper/main.pdf)
+Paper/*.aux
+Paper/*.bbl
+Paper/*.blg
+Paper/*.log
+Paper/*.out
+Paper/*.toc
+Paper/*.thm
+Paper/*.fls
+Paper/*.fdb_latexmk
+Paper/*.synctex.gz
+
+# Lean build artifacts
+Lean/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor artifacts
+.DS_Store
+*~

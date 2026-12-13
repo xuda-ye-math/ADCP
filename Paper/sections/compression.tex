@@ -1,0 +1,447 @@
+\section{Label compression over finite fields}\label{sec:compression}
+
+In this section we construct open-neighborhood labelings on Cartesian products of blocks whose label count is close to the sum of the prescribed block scales while leaving a vanishing mean fraction of labels unseen; Section~\ref{sec:products} groups the factors into blocks satisfying the required degree bounds. We work with the uniform distribution on each vertex set, so the coordinates of a uniform tuple are independent. A block is a group of coordinates viewed as a single factor with its Cartesian product graph; reordering and grouping coordinates preserve adjacency. All asymptotic estimates in this section are uniform over the choices in each statement, with implied constants depending only on parameters declared fixed.
+
+\subsection{Open-neighborhood labelings and initial step}\label{subsec:labels-init}
+
+For a map $\psi$ on $V(H)$ taking values in a set of $L_\psi$ labels, define the set of labels seen in the open neighborhood of $x$, its mean size, and the mean number of missing labels by
+\begin{equation}\label{eq:seen}
+  U_\psi(x) := \{\psi(y) : y \sim_H x\}, \qquad
+  u(\psi) := \E_x \card{U_\psi(x)}, \qquad
+  e(\psi) := L_\psi - u(\psi).
+\end{equation}
+No proper coloring condition is imposed and labels may go unused. Selecting a label uniformly at random picks on average a fraction $1/L_\psi$ of the vertices, while the mean fraction of vertices having no neighbor with that label is $e(\psi)/L_\psi$.
+
+Let $F$ be a finite field of order $Q$ (a power of two), and put $T := Q - 1$. Write $[L] := \{1, \dots, L\}$ for a positive integer $L$. Assign to each vertex $x \in V(H)$ a pair of labels $P(x) \in F$ and $\chi(x) \in [L]$. For each nonzero field element $\delta \in F^\times$, define
+\begin{equation}\label{eq:two}
+  V_\delta(x) := \{\chi(y) : y \sim_H x,\ P(y) = P(x) + \delta\}, \qquad
+  u_*(P, \chi) := \E_x \sum_{\delta \in F^\times} \card{V_\delta(x)}.
+\end{equation}
+Knowing the source $x$ and the neighbor's first label determines $\delta$, so the joint labeling $\psi = (P, \chi)$ satisfies
+\begin{equation}\label{eq:capacity}
+  u_*(P, \chi) \Le u(P, \chi) \Le \bar{d}(H), \qquad
+  u_*(P, \chi) \Le T L.
+\end{equation}
+Counting only nonzero changes $\delta \in F^\times$ allows us later to recode the second label at source and destination with independent bijections.
+
+\begin{lemma}\label{lem:start}
+Let $b \Ge 1$ be an integer. If a graph $H$ satisfies
+\begin{equation}\label{eq:block}
+  b \Le \bar{d}(H) \Le 2b, \qquad
+  \E_x d_H(x)^2 \Le 6b^2,
+\end{equation}
+then there exists a pair of labels $(P, \chi)$ in $F \times [b]$ with $u_*(P, \chi) \Ge (1 - 5/Q) b$.
+\end{lemma}
+
+\begin{proof}
+Assign independent uniform pairs in $F \times [b]$ to all vertices. At a vertex of degree $k$, discard neighbors having the same first label and subtract at most $\binom{j}{2}$ repetitions for each joint label occurring $j$ times among the remaining neighbors. Each neighbor is discarded with probability $1/Q$, and each unordered pair of neighbors receives the same joint label with probability $1/(Qb)$ before discarding. Thus the expected contribution of a vertex of degree $k$ is at least $k - k/Q - \binom{k}{2}/(Qb)$. Averaging over $x$ and applying \eqref{eq:block} gives
+\begin{equation*}
+  \E u_*(P, \chi)
+  \Ge \bar{d}(H) - \frac{\bar{d}(H)}{Q} - \frac{\E_x d_H(x)^2}{2Qb}
+  \Ge b - \frac{2b}{Q} - \frac{3b}{Q}
+  = \Bigl(1 - \frac{5}{Q}\Bigr) b.
+\end{equation*}
+Some deterministic realization attains at least this expectation.
+\end{proof}
+
+For large $Q$, the initial alphabet $F \times [b]$ has size $Qb$ while the mean degree is at most $2b$. Lemma~\ref{lem:reduction} reduces the number of second labels per block at arbitrarily small relative loss, using a number of blocks independent of the second-alphabet size $L$.
+
+Each input block contributes to a product state whose long coordinates lie over a characteristic-two extension field $\K / F$ and whose short coordinates track second-label shifts, so that moving along an edge translates the state along a field line whose slope is determined by the block row and first-label change. To reduce the number of second labels per block by a fixed proportion, we restrict the middle color coordinate to a target subset of corresponding density and reserve the complementary random fraction of states. A first random greedy matching colors almost all eligible unreserved states while forbidding line collisions, and a second matching assigns shifted colors at reserved states, requiring the competing proposal actions to belong to an exclusion table. For each fixed output and competing direction, disjointness of permitted and excluded actions prevents a proposal and a reserved arrival from producing that output simultaneously, while remaining collisions are bounded by counting pairs of marks (Lemma~\ref{lem:recover}). Finally, moving along a graph edge modifies only one block of the exclusion table, so the uniform query bound of Lemma~\ref{lem:queries} keeps the relative transfer loss bounded by a constant divided by the number of blocks, independently of $L$.
+
+\subsection{Finite-field lines and intersections}\label{subsec:geometry}
+
+Keep $F, Q, T$ as above, and fix $m := Q^{\ell_0}$ for a positive integer $\ell_0$. Let $\K$ be an extension field of $F$ of order $M := Q^{\ell_1}$, where $\ell_1 > \ell_0$ can be arbitrarily large. Recall that the roots of $X^M - X$ in a splitting field over $F$ form such an extension of degree $[\K : F] = \ell_1$: the derivative is $-1$, so the roots are distinct, they are closed under field operations by the Frobenius identity, and they contain $F$ since $x^Q = x$ on $F$.
+
+Choose an $\ell_0$-dimensional $F$-subspace $K \subseteq \K$ and an element $\zeta \in \K \setminus K$. We index $m$ rows by $K$. A direction $a = (i, \delta)$ specifies a row $i \in K$ and a nonzero first-label change $\delta \in F^\times$. Set
+\begin{equation}\label{eq:slopes}
+  \mathcal{A} := K \times F^\times, \qquad
+  r := mT, \qquad
+  \lambda_a := i + \zeta\delta.
+\end{equation}
+The $r$ slopes $\lambda_a$ are distinct: equality with $\delta \ne \delta'$ puts $\zeta = (i' - i)/(\delta - \delta') \in K$, while $\delta = \delta'$ forces $i = i'$.
+
+For an arbitrary positive integer $L$, define
+\begin{equation}\label{eq:states}
+  U := \Z / L\Z, \qquad
+  Z := (\K^2)^K, \qquad
+  \Omega := K \times Z \times U^K.
+\end{equation}
+We write a state as $Y = (h, z, c)$, calling $z$ and $c$ the long and short coordinates, respectively, and set $N := \card{\Omega}$ and $N_0 := \card{K \times Z}$. For $a = (i, \delta) \in \mathcal{A}$ and $x \in \K$, let $A_a x \in Z$ be the vector supported in row $i$ with entry $(x, \lambda_a x)$ there. Define the translation increment
+\begin{equation}\label{eq:action}
+  \Delta_a(x, s) := (i\delta, A_a x, s e_i), \qquad x \in \K,\quad s \in U,
+\end{equation}
+where $s e_i \in U^K$ has entry $s$ in row $i$ and $0$ elsewhere. We call the tuple $(a, x, s)$ an action, distinguishing actions by their indices even when a translation vanishes (for instance when $i = 0$ and $x = s = 0$).
+
+Index $J := mM$ input blocks by $\nu = (i, v) \in K \times \K$, assigning the action $(a, x, s)$ with $a = (i, \delta)$ to
+\begin{equation}\label{eq:owner}
+  \nu(a, x, s) := (i, x / \delta).
+\end{equation}
+Thus the actions owned by block $(i, v)$ are precisely $\bigl((i, \delta), \delta v, s\bigr)$ for $\delta \in F^\times$ and $s \in U$. There are $T L$ actions per block and $r M L = J T L$ actions in total.
+
+For $z = \bigl((u_i, v_i)\bigr)_{i \in K} \in Z$, define the row-sum functionals $\Sigma_1 z := \sum_{i \in K} u_i$ and $\Sigma_2 z := \sum_{i \in K} v_i$. For each direction $a \in \mathcal{A}$, the line through $z$, its intersection with $\ker \Sigma_1$, and the $\Sigma_2$-value there are
+\begin{equation}\label{eq:single}
+  \ell_a(z) := z + A_a \K, \qquad
+  C_a(z) := z - A_a(\Sigma_1 z), \qquad
+  f_a(z) := \Sigma_2 z - \lambda_a \Sigma_1 z.
+\end{equation}
+A line in a product space with extra coordinates keeps those extra coordinates fixed, and we always specify its direction. For directions $a, b$ in different rows and $w \in \K$, put
+\begin{equation}\label{eq:double}
+  x_b := \frac{w - f_a(z)}{\lambda_b - \lambda_a}, \qquad
+  C_{ab}(z, w) := C_a(z + A_b x_b).
+\end{equation}
+
+\begin{lemma}\label{lem:centers}
+Each line has $M$ points, and lines of distinct directions meet in at most one point. The point $C_{ab}(z, w)$ is the unique element of $z + A_a \K + A_b \K$ with $\Sigma_1$-value $0$ and $\Sigma_2$-value $w$; in particular, it is invariant under exchanging $a$ and $b$ and under translating $z$ within $z + A_a \K + A_b \K$. Moreover, for $g \ne a$ both $C_a(z + A_g x)$ and $f_a(z + A_g x)$ are injective in $x \in \K$, and for $g \notin \{a, b\}$ so is $x \mapsto C_{ab}(z + A_g x, w)$.
+\end{lemma}
+
+\begin{proof}
+Since $\Sigma_1(A_a x) = x$ and $\Sigma_2(A_a x) = \lambda_a x$, the map $A_a$ is injective. If $A_a x = A_g y$, applying $\Sigma_1$ yields $x = y$ and applying $\Sigma_2$ yields $x = 0$ whenever $g \ne a$. Subtracting two common points of two lines proves the intersection bound. From \eqref{eq:single},
+\begin{equation}\label{eq:vary}
+  f_a(z + A_g x) = f_a(z) + (\lambda_g - \lambda_a) x.
+\end{equation}
+For $g \ne a$ this is bijective in $x$, so $C_a(z + A_g x)$, whose $\Sigma_2$-value is $f_a(z + A_g x)$, is injective in $x$.
+
+For a point $z + A_b x + A_a y$ to satisfy $\Sigma_1 = 0$, we must have $y = -\Sigma_1 z - x$, giving $\Sigma_2$-value $f_a(z) + (\lambda_b - \lambda_a) x$. Setting this equal to $w$ forces $x = x_b$ in \eqref{eq:double}. Because the plane $z + A_a \K + A_b \K$ and the prescribed values of $(\Sigma_1, \Sigma_2)$ are symmetric in $a, b$ and unchanged by moving $z$ within the plane, the invariance claims follow.
+
+Finally, equality of $C_{ab}(z + A_g x, w)$ and $C_{ab}(z + A_g x', w)$ places $A_g(x - x')$ in $A_a \K + A_b \K$. Since $a$ and $b$ occupy distinct rows, if $g$ uses neither row then $x = x'$ immediately; if $g$ uses the row of $a$ or $b$, then $A_g(x - x')$ lies in that single-row summand, which meets $A_g \K$ only at $\{0\}$ since $g \notin \{a, b\}$, forcing $x = x'$.
+\end{proof}
+
+Call a pair $(z, w) \in Z \times \K$ regular if
+\begin{equation}\label{eq:regular}
+  \Sigma_1 z \ne 0, \qquad
+  w \ne f_g(z) \quad \text{for every } g \in \mathcal{A}.
+\end{equation}
+
+\begin{lemma}\label{lem:regular}
+At a regular pair $(z, w)$, the points $C_a(z)$ ($a \in \mathcal{A}$) and $C_{ab}(z, w)$ (over unordered pairs $\{a, b\}$ in distinct rows) are pairwise distinct. For uniform $z \in Z$, each of $\Sigma_1 z$ and $f_g(z)$ is uniform in $\K$. If $\Sigma_1 z \ne 0$, at most $r$ targets $w \in \K$ make $(z, w)$ irregular. Along a line of direction $a$ with $w$ fixed and $w \ne f_a(z)$, at most $r$ points $z'$ make $(z', w)$ irregular.
+\end{lemma}
+
+\begin{proof}
+Each difference $C_a(z) - z = -A_a(\Sigma_1 z)$ is nonzero in a single row, and by Lemma~\ref{lem:centers} the vector in that row uniquely determines $a$. Each difference $C_{ab}(z, w) - z$ is nonzero in both rows of $a$ and $b$, since vanishing in one row would force $C_{ab}(z, w)$ to equal $C_a(z)$ or $C_b(z)$, contradicting \eqref{eq:regular}. Thus its support determines both rows and the vectors there determine $\{a, b\}$.
+
+Varying a single first coordinate $u_i$ makes $\Sigma_1 z$ uniform in $\K$, and varying a single second coordinate $v_i$ makes $f_g(z)$ uniform in $\K$. For fixed $z$ with $\Sigma_1 z \ne 0$, only the $r$ values $f_g(z)$ can fail \eqref{eq:regular}. Along a line of direction $a$, $\Sigma_1$ vanishes once, $f_a$ is constant (hence never equals $w$), and each $f_g$ with $g \ne a$ takes the value $w$ once by \eqref{eq:vary}, leaving at most $1 + (r - 1) = r$ irregular points.
+\end{proof}
+
+For each direction $a$, the lines $\ell_a(z)$ partition $Z$ into $\card{Z}/M$ parts; when targets $w \in \K$ index copies of a line, at most one copy has $w = f_a(z)$.
+
+\subsection{Two-stage matching assignment}\label{subsec:assignments}
+
+We now construct a coloring rule assigning a triple in $K \times W \times U$ to each state $Y = (h, z, c) \in \Omega$, where $W \subseteq \K$ is a fixed target subset. Keep $F$ and $m$ fixed, and fix $0 < p, \beta < 1$. All estimates below hold for sufficiently large $M$, uniformly over all integers $L \Ge 1$. Put
+\begin{equation}\label{eq:balance}
+  \rho := \frac{1}{1 + (m - 1) p \beta}, \qquad
+  \alpha := 1 - \rho = (m - 1) \rho p \beta,
+\end{equation}
+and choose fixed subsets $W_0 \subseteq W \subseteq \K$ with
+\begin{equation}\label{eq:targets}
+  \card{W} = \lfloor \rho M \rfloor, \qquad
+  \card{W_0} = \lfloor \rho M (1 - p)^{T - 1} \rfloor.
+\end{equation}
+Both are nonempty for large $M$. The color set $K \times W \times U$ has size $m \card{W} L$, so the number of colors per block among the $J = mM$ blocks is at most $\rho L$.
+
+Independently mark each point $(h, z_0) \in K \times \ker \Sigma_1$ with probability $p$. Independently across all $(h, z) \in K \times Z$ and independently of the marks, reserve each $(h, z)$ with probability $\alpha$; a reservation applies to all short vectors $c \in U^K$. Write $\Sigma c := \sum_{i \in K} c_i \in U$.
+
+At $(h, z)$, direction $a = (i, \delta)$ proposes when $(h, C_a(z))$ is marked, assigning at $(h, z, c)$ the triple
+\begin{equation}\label{eq:proposal}
+  \biggl(h, f_a(z), \sum_{k \ne i} c_k\biggr).
+\end{equation}
+We record a proposal even when $f_a(z) \notin W$ or $(h, z)$ is reserved. For $z_0 \in \ker \Sigma_1$ we have $C_a(z_0) = z_0$ for every $a$, so the absence of proposals at $(h, z_0)$ means simply that $(h, z_0)$ is unmarked.
+
+\paragraph{First matching (unreserved points).}
+Work on $K \times Z$ without the short vector. Take point vertices $(h, z)$ and line vertices $(h, a, \ell_a(z), w)$ for $w \in W_0$. For each point $(h, z)$ and each $w \in W_0$, form a potential edge consisting of $(h, z)$ together with its $r$ line vertices, one per direction $a \in \mathcal{A}$. A point vertex is initially live if it is unreserved and receives no proposal. A line vertex of direction $a$ is initially live if no mark is placed at any of the indices
+\begin{equation}\label{eq:forbidden}
+  (h, C_a(z)), \qquad
+  (h, C_{ab}(z, w)) \quad \text{for all $b$ in rows different from that of $a$}.
+\end{equation}
+By Lemma~\ref{lem:centers}, these indices are constant along the line. An edge is eligible when all its vertices are initially live. Run the offer procedure of Section~\ref{sec:matching} with independent offers.
+
+Fix a default color in $K \times W \times U$. At every matched point $(h, z)$, assign the color $(h, w, \Sigma c)$ from its accepted edge. At an unreserved point with proposals, select the first proposing direction in a fixed order and assign its proposed triple \eqref{eq:proposal} if its middle entry lies in $W$. Assign the default color to all remaining unreserved points. These choices use the same matching and direction order for all $c \in U^K$.
+
+\begin{lemma}\label{lem:first}
+For every $\xi > 0$ there is an integer $s_0 \Ge 1$ such that, for all sufficiently large $M$, the expected number of initially live points left unmatched after $s_0 N_0$ offers is at most $\xi N_0$.
+\end{lemma}
+
+\begin{proof}
+The hypergraph is $(r + 1)$-uniform and linear: distinct edges through a point have different targets $w$ and share no line vertex, while two common line vertices determine $w$ and two lines of distinct directions, hence the point by Lemma~\ref{lem:centers}. Point and line potential degrees are $\card{W_0}$ and $M$, respectively, and the vertex count is at most $(1 + r) N_0$, so we pad the edge list to $(1 + r) N_0 M$ positions.
+
+Set $b_0 := \binom{m}{2} T^2$, the number of unordered pairs of directions in distinct rows. At a regular pair $(z, w)$, full eligibility requires an unreserved point and exactly $r + b_0$ absent marks by Lemma~\ref{lem:regular}, since $C_{ab} = C_{ba}$. We verify \eqref{eq:initial-error} with $N_0$ in place of $N$ and target degree
+\begin{equation*}
+  \bar{D}_0 := \rho M (1 - p)^{b_0 + T - 1}.
+\end{equation*}
+Consider a point $(h, z)$ with $\Sigma_1 z \ne 0$, conditioned on being live. This fixes its reservation and the absence of the $r$ single-center marks. Discard the at most $r$ irregular targets $w \in W_0$. Each remaining target yields an eligible edge with conditional probability $(1 - p)^{b_0}$, and the $b_0$ double-center marks for distinct targets are disjoint because their $\Sigma_2$-values equal their respective targets. Hence the regular indicators are conditionally independent with mean sum $\card{W_0}(1 - p)^{b_0} + O(1) = \bar{D}_0 + O(1)$ by \eqref{eq:targets}, and Lemma~\ref{lem:variance} gives conditional squared deviation $O(M)$.
+
+Consider next a line vertex of direction $a$ with $w \ne f_a(z)$. Since at most $r$ points on the line are irregular, a regular representative exists for large $M$, and \eqref{eq:forbidden} contains exactly $1 + r - T$ distinct indices. Conditioned on the line being live, each regular point on it completes an eligible edge with probability
+\begin{equation*}
+  \rho (1 - p)^{r + b_0 - (1 + r - T)}
+  = \rho (1 - p)^{b_0 + T - 1}
+  = \frac{\bar{D}_0}{M}.
+\end{equation*}
+The remaining tests involve the point reservation and marks at single centers for $g \ne a$ and double centers for pairs avoiding $a$; conditioning on the line being live fixes none of these random variables. By Lemma~\ref{lem:centers}, each such center varies injectively along the line, so a given regular point shares a remaining mark with at most $(r + b_0)^2$ other points on the line, while reservations are independent. The conditional means of the regular edge indicators sum to $\bar{D}_0 + O(1)$, so Lemma~\ref{lem:variance}~gives~$O(M)$.
+
+Points with $\Sigma_1 z = 0$ and line vertices with $w = f_a(z)$ number at most $(1 + r) N_0 / M$ altogether and each contributes $O(M^2)$ to the squared error. Summing gives $O(N_0 M)$, verifying \eqref{eq:initial-error}. Applying Lemma~\ref{lem:matching} with degree ratio $\bar{D}_0 / M$ completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:first-loss}
+Fix a row $j \in K$. Among the $N_0$ points of $K \times Z$, count the unreserved points that are neither matched nor assigned a proposal in $K \times W \times U$ from a row other than $j$. With $s_0$ as in Lemma~\ref{lem:first}, their expected fraction is at most
+\begin{equation}\label{eq:first-loss}
+  \xi + T p + r p \bigl(1 - \card{W}/M\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Unmatched initially live points contribute at most $\xi$ in expectation by Lemma~\ref{lem:first}. The probability that some direction in row $j$ makes a proposal is at most $Tp$. For a uniform point, each $f_a(z)$ is uniform in $\K$ by Lemma~\ref{lem:regular} and, independently of $(h, z)$, each mark has probability $p$, so summing over all $r$ directions bounds the probability of a proposal outside $W$ by $r p (1 - \card{W}/M)$. These three cases cover every counted point.
+\end{proof}
+
+\paragraph{Second matching (reserved states).}
+Let $\cB$ be a random table of actions excluded from the count, such that the subsets of $\cB$ belonging to different blocks in \eqref{eq:owner} are independent, every action belongs to $\cB$ with marginal probability $\beta$, and $\cB$ is independent of the marks, reservations, and offers; no independence is assumed within a single block.
+
+A point vertex is now a full state $Y = (h, z, c) \in \Omega$. For $\kappa \in K \setminus \{0\}$ and $w \in W$, assign to~$Y$ the~color
+\begin{equation}\label{eq:second-color}
+  (h + \kappa, w, \Sigma c).
+\end{equation}
+For each direction $a = (i, \delta) \in \mathcal{A}$, define the mated direction and long increment by
+\begin{equation}\label{eq:mate}
+  b = b_\kappa(a) := (i + \kappa / \delta, \delta), \qquad
+  x_b := \frac{\delta}{\kappa} \bigl(w - f_a(z)\bigr).
+\end{equation}
+Because $\delta \in F^\times$ preserves the $F$-subspace $K$, $b$ lies in a row distinct from $i$, and $\lambda_b - \lambda_a = \kappa / \delta$ by \eqref{eq:slopes}, so $x_b$ agrees with \eqref{eq:double}. Since $\mathrm{char}(F) = 2$, $b_\kappa$ is a fixed-point-free involution on $\mathcal{A}$.
+
+The line vertex associated with $Y, a, \kappa, w$ is $(h, c, a, \ell_a(z), \kappa, w)$. It is initially live if and only if
+\begin{equation}\label{eq:tests}
+  (h + \kappa, C_{ab}(z, w)) \text{ is marked} \qquad \text{and} \qquad (b, x_b, c_i) \in \cB.
+\end{equation}
+Note that the tested action has direction $b$ with short parameter $c_i$ from row $a$. By \eqref{eq:owner}, its owning block is
+\begin{equation}\label{eq:test-block}
+  \nu_a(Y, \kappa, w) := \biggl(i + \frac{\kappa}{\delta}, \frac{w - f_a(z)}{\kappa}\biggr).
+\end{equation}
+Both conditions in \eqref{eq:tests} are constant along $\ell_a(z)$, because $c$ is fixed, $f_a$ is constant along $\ell_a(z)$, and $C_{ab}$ is unchanged by Lemma~\ref{lem:centers}.
+
+The potential edge $(Y, \kappa, w)$ consists of $Y$ and the $r$ line vertices just defined. A point vertex $Y = (h, z, c)$ is initially live if $(h, z)$ is reserved, and an edge is eligible when all its vertices are initially live. Run the offer procedure of Section~\ref{sec:matching} with fresh independent offers. At a matched reserved state assign the color \eqref{eq:second-color} from its accepted edge, and at an unmatched reserved state assign the default color.
+
+Together, the two matchings define a coloring map $\Phi(Y, \cB) \in K \times W \times U$. One random seed, consisting of the marks, reservations, and both offer sequences, is used for all states and all tables $\cB$.
+
+\begin{lemma}\label{lem:pair}
+When $(z, w)$ is regular, the tests \eqref{eq:tests} for the potential edge $(Y, \kappa, w)$ involve exactly $r/2$ distinct marks and $r$ distinct table blocks. Conditioned on $Y$ being live, the edge is eligible with probability $p^{r/2} \beta^r$; conditioned instead on one specified line vertex being live, it is eligible with probability $\alpha p^{r/2 - 1} \beta^{r - 1}$.
+\end{lemma}
+
+\begin{proof}
+Mated directions $a$ and $b_\kappa(a)$ share the same mark since $C_{ab} = C_{ba}$, and distinct unordered pairs yield distinct marks by Lemma~\ref{lem:regular}. For distinct directions $a \ne g$, the second entries of their blocks in \eqref{eq:test-block} differ by
+\begin{equation*}
+  \frac{f_g(z) - f_a(z)}{\kappa}
+  = \frac{(\lambda_a - \lambda_g) \Sigma_1 z}{\kappa} \ne 0,
+\end{equation*}
+so all $r$ directions query distinct blocks, including within each mated pair. The reservation, the $r/2$ distinct marks, and the $r$ distinct table blocks are mutually independent, yielding both conditional probabilities.
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+For every $\xi > 0$ there exist an integer $s_1 \Ge 1$ and a constant $C_1 > 0$ such that, for all sufficiently large $M$, the expected number of unmatched reserved states after $s_1 N$ offers is at most $\xi N$. Moreover, for each $Y \in \Omega$ there is a set $\cQ(Y)$ of blocks determined by the seed alone with $\E\card{\cQ(Y)} \Le C_1$, such that $\Phi(Y, \cB) = \Phi(Y, \cB')$ whenever $\cB$ and $\cB'$ agree on $\cQ(Y)$. Here $s_1$, $C_1$, and the threshold on $M$ are independent of $L$ and of the joint laws within individual blocks.
+\end{lemma}
+
+\begin{proof}
+The hypergraph is $(r + 1)$-uniform and linear: distinct edges through $Y$ have distinct pairs $(\kappa, w)$ and share no line vertex, while two common line vertices determine $(\kappa, w)$, $(h, c)$, and two intersecting lines of distinct directions, hence $Y$. Point and line potential degrees are $(m - 1)\card{W}$ and $M$, respectively, and the vertex count is at most $(1 + r(m - 1)) N$, so we set $b_* := 1 + rm$.
+
+By \eqref{eq:balance}, the two conditional probabilities in Lemma~\ref{lem:pair} yield the same target degree up to rounding:
+\begin{equation}\label{eq:second-degree}
+  \bar{D}_1 := (m - 1)\rho M p^{r/2} \beta^r = M \alpha p^{r/2 - 1} \beta^{r - 1}.
+\end{equation}
+At a live point $Y$ with $\Sigma_1 z \ne 0$, fix $\kappa \in K \setminus \{0\}$ and discard the at most $r$ irregular targets $w \in W$. The remaining conditional means sum to $\rho M p^{r/2} \beta^r + O(1)$. Distinct targets use disjoint sets of marks (separated by their $\Sigma_2$-value $w$), and for each $a$ the block \eqref{eq:test-block} is injective in $w$, so each regular target shares a block with at most $r^2$ others. Lemma~\ref{lem:variance} bounds the conditional squared error for this $\kappa$ by $O(M)$, and applying $(\sum_j x_j)^2 \Le (m - 1)\sum_j x_j^2$ over the $m - 1$ choices of $\kappa$ yields conditional squared error $O(M)$ around $\bar{D}_1$.
+
+At a live line vertex of direction $a$ with $w \ne f_a(z)$, omit the at most $r$ irregular points on the line. The live event supplies the mark shared by $\{a, b_\kappa(a)\}$ and the block test indexed by $a$. For any regular point on the line, all remaining tests avoid that mark and block by Lemma~\ref{lem:pair}. Every remaining mark index varies injectively along the line by Lemma~\ref{lem:centers}, every remaining test block $\nu_g$ ($g \ne a$) varies injectively by \eqref{eq:vary} and \eqref{eq:test-block}, and reservations are independent across distinct $z$. Thus each regular indicator shares a remaining random input with $O_r(1)$ others, and the conditional means sum to $\bar{D}_1 + O(1)$ by \eqref{eq:second-degree}. Lemma~\ref{lem:variance} gives conditional squared deviation $O(M)$.
+
+There are $N/M$ points with $\Sigma_1 z = 0$ and at most $r(m - 1) N/M$ line vertices with $w = f_a(z)$, each contributing $O(M^2)$ to the squared error. Because $c$ stays fixed along every line and vertex counts scale linearly in $L^m$, summing gives $O(NM)$ uniformly in $L$. Applying Lemma~\ref{lem:matching} with degree ratio $\bar{D}_1 / M$ gives~$s_1$.
+
+Finally, the first matching does not read $\cB$. In the second matching, each potential edge queries at most $r$ blocks specified in \eqref{eq:test-block} before reading $\cB$. Applying Lemma~\ref{lem:queries} with $a = r$, $k = r + 1$, and $s = s_1$ yields a block set $\cQ(Y)$ satisfying
+\begin{equation*}
+  \E\card{\cQ(Y)} \Le C_1 := \frac{r}{r + 1} \Bigl(\exp\bigl((r + 1) s_1\bigr) - 1\Bigr),
+\end{equation*}
+uniformly over $Y$, $L$, and the within-block laws of $\cB$.
+\end{proof}
+
+\subsection{Arrival recovery and frozen-table count}\label{subsec:counting}
+
+Alongside $\cB$, let $\cP$ be a random table of permitted actions disjoint from $\cB$ ($\cP \cap \cB = \varnothing$). The joint law of $(\cP, \cB)$ is independent of the seed, while $\cP$ and $\cB$ may depend on each other; we keep the assumptions on $\cB$ from Subsection~\ref{subsec:assignments}. Here both tables are fixed across all states, and for each source $X \in \Omega$ we set
+\begin{equation}\label{eq:frozen}
+  \widehat{U}(X) := \bigl\{\bigl(\delta, \Phi(X + \Delta_a(x, s), \cB)\bigr) : a = (i, \delta),\ (a, x, s) \in \cP\bigr\}.
+\end{equation}
+
+Each permitted action $(a, x, s) \in \cP$ produces one arrival at $Y \in \Omega$ from the source $X = Y - \Delta_a(x, s)$. We record an arrival at $Y$ in three mutually exclusive cases:
+\begin{enumerate}[(1)]
+\item the first matching assigned the color at $Y$;
+\item a proposal assigned the color at the unreserved state $Y$, and the proposing direction has a different row from the incoming action;
+\item the second matching assigned the color at $Y$.
+\end{enumerate}
+We call these records of kinds 1, 2, and 3, respectively, classifying by the assignment rule even if the resulting color coincides with the default color. Each record produces the output $\bigl(X, \delta, \Phi(Y, \cB)\bigr)$, so the number of distinct outputs is at most $\sum_{X \in \Omega} \card{\widehat{U}(X)}$.
+
+For a fixed output $\bigl(X, \delta, (h_*, w, s_*)\bigr)$ with $X = (h_X, z_X, c_X)$, define the indicated row and direction by
+\begin{equation}\label{eq:indicated}
+  j := (h_* - h_X) / \delta, \qquad b := (j, \delta).
+\end{equation}
+
+\begin{lemma}\label{lem:recover}
+At a fixed output $\bigl(X, \delta, (h_*, w, s_*)\bigr)$, a record of kind 1, if present, is the only record. Every record of kind 2 or 3 determines a direction $a = (i, \delta_a)$ with $i \ne j$ such that
+\begin{equation}\label{eq:necessary}
+  (h_*, C_{ab}(z_X, w)) \text{ is marked},
+\end{equation}
+and for each such $a$ there is at most one record of kinds 2 and 3 combined.
+\end{lemma}
+
+\begin{proof}
+For a record of kind 1, the incoming direction must be $b$ and the accepted edge must contain the first-matching line vertex $(h_*, b, \ell_b(z_X), w)$. At most one such edge is accepted; it determines the destination's long coordinate (hence the long increment by injectivity of $A_b$), and the short increment is $s_* - \Sigma c_X$.
+
+For a direction $a = (i, \delta_a)$ with $i \ne j$, consider an arrival in direction $b$ at which $a$ makes the proposal $(h_*, w, s_*)$. By \eqref{eq:vary} and \eqref{eq:proposal}, the arrival parameters are uniquely forced to be
+\begin{equation*}
+  x_b = \frac{w - f_a(z_X)}{\lambda_b - \lambda_a}, \qquad
+  s_b = s_* - \sum_{k \ne i} (c_X)_k,
+\end{equation*}
+and \eqref{eq:double} shows that this proposal requires the mark \eqref{eq:necessary}. In kind 2, choosing $a$ as the proposing direction yields $b$ as the incoming direction and puts $(b, x_b, s_b) \in \cP$, uniquely determining the record.
+
+In kind 3, take $a = (i, \delta)$ to be the actual incoming direction. At the matched destination $Y = (h, z, c)$ we have $h = h_X + i\delta$, so the accepted edge uses $\kappa := h_* - h_X - i\delta \ne 0$ and $j = i + \kappa/\delta$, meaning $b = b_\kappa(a)$ in \eqref{eq:mate}. Because $z - z_X \in A_a \K$, we have $f_a(z) = f_a(z_X)$ and $C_{ab}(z, w) = C_{ab}(z_X, w)$. Since short coordinates outside row $i$ are unchanged, $\Sigma c = s_*$ forces $c_i = s_b$. By \eqref{eq:tests}, this requires the mark \eqref{eq:necessary} and places $(b, x_b, s_b) \in \cB$. Because $\cP \cap \cB = \varnothing$, no record of kind 2 can occur for the same $a$. Moreover, $h$, the full vector $c$, the line $\ell_a(z_X)$, and $(\kappa, w)$ uniquely specify a line vertex of the second matching; its unique accepted edge fixes the long increment, while $c_i - (c_X)_i$ fixes the short increment, so the kind-3 record is unique for $a$.
+
+Finally, if a kind-1 record exists, its line vertex is initially live, so \eqref{eq:forbidden} and the symmetry $C_{ba} = C_{ab}$ of Lemma~\ref{lem:centers} forbid every mark \eqref{eq:necessary} with $i \ne j$, excluding both kinds 2 and 3.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Given $\xi > 0$, choose $s_0$ and $s_1$ as in Lemmas~\ref{lem:first} and~\ref{lem:second}. For all sufficiently large $M$ and a uniform source $X \in \Omega$ independent of the seed and $(\cP, \cB)$,
+\begin{equation}\label{eq:mean-count}
+  \frac{\E\card{\widehat{U}(X)}}{r M L}
+  \Ge \frac{\E\card{\cP}}{r M L} - Tp - r p (1 - \rho) - \binom{r}{2} p^2 - 2\xi - \frac{r(p + r + 1)}{M},
+\end{equation}
+uniformly over $L \Ge 1$ and all allowed laws of $(\cP, \cB)$.
+\end{proposition}
+
+\begin{proof}
+There are $N\card{\cP}$ permitted arrivals in total. To bound losses at unreserved destinations, count discarded arrivals even for actions outside $\cP$. For any fixed action, translation permutes $\Omega$, so each $(h, z)$ occurs equally often as a destination; with the incoming row fixed, Lemma~\ref{lem:first-loss} bounds the expected loss divided by $N$ by \eqref{eq:first-loss}. Summing over all $rML$ actions and normalizing by $NrML$ gives the same upper bound. By Lemma~\ref{lem:second}, each unmatched reserved state loses at most $rML$ arrivals, adding at most $\xi$ to the normalized loss.
+
+It remains to subtract duplicate records sharing the same output. Fix an output as in \eqref{eq:indicated}. At a regular pair $(z_X, w)$, the mark indices \eqref{eq:necessary} for distinct $a$ are pairwise distinct by Lemma~\ref{lem:regular}. If $l \Ge 2$ records produce this output, Lemma~\ref{lem:recover} implies that at least $l$ of these marks are present, so the excess $l - 1$ is bounded by the number of unordered pairs of present marks. By independence, the expected excess is at most $\binom{r}{2} p^2$.
+
+Enlarge the output space to allow all $w \in \K$, giving $N T m M L = N r M L$ possible outputs. By Lemma~\ref{lem:regular}, at most a fraction $(r + 1)/M$ of outputs have $(z_X, w)$ irregular, and each has excess at most $r$ by Lemma~\ref{lem:recover}, adding at most $r(r + 1)/M$ to the normalized loss. Rounding $\card{W}/M \Ge \rho - 1/M$ adds at most $r p / M$ to \eqref{eq:first-loss}. Averaging over $X$ yields \eqref{eq:mean-count}.
+\end{proof}
+
+\subsection{Edge realization and block compression}\label{subsec:realization}
+
+We now connect the state space $\Omega$ to a product of $J = mM$ graphs $H_\nu$ indexed by $\nu = (i, v) \in K \times \K$. Suppose each $H_\nu$ carries a label pair $(P_\nu, \chi_\nu)$ in $F \times [L]$ with $u_\nu := u_*(P_\nu, \chi_\nu) \Ge \tau T L$, where $0 < \tau \Le 1 - \beta$.
+
+Choose mutually independent uniform scalars $\theta_\nu \in F^\times$ across all blocks $\nu$ and mutually independent uniform bijections $\pi_{\nu, a_0} : [L] \to U$ across all pairs $(\nu, a_0) \in (K \times \K) \times F$, with both families independent of each other. At a product word $\mathbf{x} = (x_\nu)_\nu$, set
+\begin{equation*}
+  a_\nu := \theta_\nu P_\nu(x_\nu), \qquad
+  b_\nu := \pi_{\nu, a_\nu}\bigl(\chi_\nu(x_\nu)\bigr), \qquad
+  P'(\mathbf{x}) := \sum_\nu a_\nu.
+\end{equation*}
+For $\nu = (i, v)$, let $z^{(\nu)} \in Z$ vanish outside row $i$ with entry
+\begin{equation}\label{eq:quadratic}
+  z_i^{(\nu)} := \bigl(a_\nu v, (i a_\nu + \zeta a_\nu^2) v\bigr).
+\end{equation}
+Choose an independent uniform shift $\omega$ in the group $\Omega$ of \eqref{eq:states}, and define the state
+\begin{equation}\label{eq:translated}
+  X = X(\mathbf{x}) := \omega + \sum_{\nu = (i, v)} \bigl(i a_\nu, z^{(\nu)}, b_\nu e_i\bigr).
+\end{equation}
+
+For $a = (i, \delta) \in \mathcal{A}$, call the action $(a, \delta v, s)$ of block $\nu = (i, v)$ available at $\mathbf{x}$ if
+\begin{equation}\label{eq:available}
+  s \in \bigl\{\pi_{\nu, a_\nu + \delta}(l) - b_\nu : l \in V_{\delta / \theta_\nu}(x_\nu)\bigr\},
+\end{equation}
+where $V$ is formed from $(P_\nu, \chi_\nu)$. Independently of the preceding choices and mutually independently across all actions in all blocks, draw two independent Bernoulli random variables with success probabilities
+\begin{equation}\label{eq:coins}
+  \frac{\tau T L}{u_\nu} \qquad \text{and} \qquad \frac{\beta}{1 - \tau},
+\end{equation}
+both lying in $[0, 1]$. Place an action in $\cP(\mathbf{x})$ if it is available and its first Bernoulli variable succeeds; place it in $\cB(\mathbf{x})$ if it is not in $\cP(\mathbf{x})$ and its second Bernoulli variable succeeds. With an independent seed from Subsection~\ref{subsec:assignments}, define
+\begin{equation*}
+  \chi'(\mathbf{x}) := \Phi\bigl(X(\mathbf{x}), \cB(\mathbf{x})\bigr),
+\end{equation*}
+identifying $K \times W \times U$ with $[m \card{W} L]$ by any fixed bijection. All random choices (scalars, bijections, shift, Bernoulli variables, and seed) are drawn once for the entire product.
+
+\begin{lemma}\label{lem:realize}
+Every action $(a, \delta v, s) \in \cP(\mathbf{x})$ with $a = (i, \delta)$ is realized by an edge of the product changing $P'$ by $\delta$ and $X$ by $\Delta_a(\delta v, s)$, while changing the tables $\cP$ and $\cB$ only in block $(i, v)$. For a uniform input $\mathbf{x}$ independent of all random choices, each action belongs to $\cP$ with probability $\tau$ and to $\cB$ with probability $\beta$, the table pair $(\cP, \cB)$ has independent blocks and is independent of the seed, and $X$ is uniform in $\Omega$ independently of $(\cP, \cB)$ and the seed.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:available}, block $\nu = (i, v)$ has a neighbor changing $a_\nu$ by $\delta$ and $b_\nu$ by $s$. Because $\mathrm{char}(F) = 2$, the increment in \eqref{eq:quadratic} is
+\begin{equation*}
+  \bigl(\delta v, (i\delta + \zeta \delta^2) v\bigr) = (\delta v, \lambda_a \delta v),
+\end{equation*}
+and the remaining coordinates of \eqref{eq:translated} change by $i\delta$ and $s e_i$, matching \eqref{eq:action}. Every other block keeps both its letter and its random data unchanged.
+
+For a fixed action, condition on $x_\nu$, $\theta_\nu$, and $\pi_{\nu, a_\nu}$. Since $\delta \ne 0$, the bijection $\pi_{\nu, a_\nu + \delta}$ is independent and uniform, so the availability probability is $\card{V_{\delta/\theta_\nu}(x_\nu)} / L$. As $\theta_\nu$ varies, $\delta / \theta_\nu$ is uniform in $F^\times$; averaging over $\theta_\nu$ and $x_\nu$ yields $u_\nu / (T L)$ by \eqref{eq:two}. Thinning with \eqref{eq:coins} gives marginal probabilities $\tau$ for $\cP$ and $(1 - \tau)\beta / (1 - \tau) = \beta$ for $\cB$. Different blocks are mutually independent and independent of the seed, and conditioning on everything except $\omega$ fixes $(\cP, \cB)$ while making $X$ uniform in $\Omega$.
+\end{proof}
+
+Evaluate $\widehat{U}(X)$ in \eqref{eq:frozen} using the frozen tables $\cP(\mathbf{x}), \cB(\mathbf{x})$, and take $C_1$ from Lemma~\ref{lem:second}.
+
+\begin{lemma}\label{lem:transfer}
+The random labeling $(P', \chi')$ satisfies
+\begin{equation}\label{eq:transfer}
+  \E u_*(P', \chi') \Ge \E\card{\widehat{U}(X)} - T L C_1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed random choices and input $\mathbf{x}$, select a realizing neighbor for each permitted action $e \in \cP(\mathbf{x})$ by Lemma~\ref{lem:realize}, writing $\nu(e)$ and $\Delta(e)$ for its block and increment. At that neighbor, the true second label $\chi'$ agrees with the frozen-table value in \eqref{eq:frozen} whenever $\nu(e) \notin \cQ(X + \Delta(e))$, because the tables agree outside $\nu(e)$ and Lemma~\ref{lem:second} holds simultaneously across all tables. Distinct first-label changes $\delta$ produce distinct neighbor first labels, so each exceptional action costs at most one counted pair in \eqref{eq:two}.
+
+Count exceptions over all actions, whether permitted or not. Conditioning on everything except the shift $\omega$ fixes every $\cQ(Y)$ while making each $X + \Delta(e)$ uniform in $\Omega$. Using the fact from \eqref{eq:owner} that each block owns $T L$ actions, the expected number of exceptions over $\omega$ is
+\begin{equation*}
+  \frac{1}{N} \sum_{Y \in \Omega} \sum_e \ind_{\{\nu(e) \in \cQ(Y)\}}
+  = \frac{T L}{N} \sum_{Y \in \Omega} \card{\cQ(Y)}.
+\end{equation*}
+Averaging over the seed bounds this by $T L C_1$ by Lemma~\ref{lem:second}; averaging over uniform $\mathbf{x}$ yields \eqref{eq:transfer}.
+\end{proof}
+
+Combining Proposition~\ref{prop:count} with Lemmas~\ref{lem:realize} and~\ref{lem:transfer} gives the block-compression lemma.
+
+\begin{lemma}\label{lem:reduction}
+Fix $F$, $\sigma > 0$, and $0 < \beta < 1$. There exist positive integers $J, J'$ and a real number $0 < \alpha < 1$ with $J' \Le (1 - \alpha) J$ such that the following holds. For every integer $L \Ge 1$, every $0 < \tau \Le 1 - \beta$, and any $J$ graphs each carrying a label pair in $F \times [L]$ with $u_* \Ge \tau T L$, their Cartesian product carries a label pair $(P', \chi')$ in $F \times [J' L]$ satisfying
+\begin{equation}\label{eq:reduction}
+  u_*(P', \chi') \Ge (\tau - \sigma\alpha) J T L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:realize}, Proposition~\ref{prop:count} holds with $\E\card{\cP} = \tau r M L$, so \eqref{eq:mean-count}, \eqref{eq:transfer}, and $r M L = J T L$ give
+\begin{equation*}
+  \frac{\E u_*(P', \chi')}{J T L}
+  \Ge \tau - T p - r p (1 - \rho) - \binom{r}{2} p^2 - 2\xi - \frac{r(p + r + 1)}{M} - \frac{C_1}{J}.
+\end{equation*}
+For fixed $Q$ and $\beta$, take $m > 2$ to be a large power of $Q$ and set
+\begin{equation*}
+  p := \frac{1}{(m - 1)^2}, \qquad
+  \alpha := 1 - \rho = \frac{\beta}{m - 1 + \beta},
+\end{equation*}
+in agreement with \eqref{eq:balance}. Since $r = mT$, the first three error terms satisfy
+\begin{equation*}
+  T p + r p (1 - \rho) + \binom{r}{2} p^2 = O_Q(m^{-2}),
+\end{equation*}
+whereas $\alpha = \Theta_{Q,\beta}(m^{-1})$. Choose $m$ large enough that this sum is less than $\sigma\alpha / 2$, then choose $\xi < \sigma\alpha / 8$, which fixes $s_0, s_1$ and $C_1$ independently of $L, \tau, M$. Finally choose $M$ large enough that Lemmas~\ref{lem:first} and~\ref{lem:second} and Proposition~\ref{prop:count} hold and the remaining error terms sum to less than $\sigma\alpha / 4$. Setting $J := mM$ and $J' := m\card{W}$ gives $1 \Le J' \Le (1 - \alpha) J$ by \eqref{eq:targets}, and a deterministic realization of $(P', \chi')$ attains~\eqref{eq:reduction}.
+\end{proof}
+
+\subsection{Iteration to arbitrary mean degree}\label{subsec:iteration}
+
+Because the block count $J$ in Lemma~\ref{lem:reduction} does not depend on $L$, we can iterate the compression a fixed number of times to obtain near-tight open-neighborhood labelings for blocks of arbitrarily large mean degree.
+
+\begin{proposition}\label{prop:prefix}
+For every $0 < \eta < 1/4$ there exists an integer $N_1 \Ge 1$ such that, for every integer $b \Ge 1$, the Cartesian product of any $N_1$ graphs satisfying \eqref{eq:block} admits a labeling $\psi$ with $L_\psi$ labels satisfying
+\begin{equation}\label{eq:prefix}
+  u(\psi) \Ge (1 - 2\eta) N_1 b, \qquad
+  L_\psi \Le (1 + \eta) N_1 b.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $Q \Ge 8/\eta$ to be a power of two, set $a := 1 - 2\eta$ and $\sigma := \eta / T$, and apply Lemma~\ref{lem:reduction} with $\beta := \eta$ to obtain $J, J', \alpha$. Consider the following property for positive integers $(n, \ell)$: for every integer $b \Ge 1$ and every product of $n$ graphs satisfying \eqref{eq:block}, there exists a label pair $(P, \chi)$ in $F \times [\ell b]$ with
+\begin{equation}\label{eq:induction}
+  u_*(P, \chi) \Ge (a n + \sigma T \ell) b.
+\end{equation}
+This holds at $(n, \ell) = (1, 1)$ by Lemma~\ref{lem:start}, because $a + \sigma T = 1 - \eta$ and $5/Q < \eta$.
+
+Suppose \eqref{eq:induction} holds at $(n, \ell)$ with $T\ell > n$, and put $\tau := a n / (T\ell) + \sigma$. Then
+\begin{equation*}
+  0 < \tau \Le a + \sigma \Le 1 - \eta.
+\end{equation*}
+Partitioning $Jn$ graphs into $J$ groups of $n$ and applying Lemma~\ref{lem:reduction} with $L = \ell b$ gives a label pair in $F \times [J' \ell b]$ whose $u_*$-count is at least
+\begin{equation*}
+  (\tau - \sigma\alpha) J T \ell b
+  = \bigl(a J n + \sigma T (1 - \alpha) J \ell\bigr) b
+  \Ge (a J n + \sigma T J' \ell) b,
+\end{equation*}
+so \eqref{eq:induction} holds at $(Jn, J'\ell)$. Each step multiplies $T\ell / n$ by $J'/J \Le 1 - \alpha$, so after finitely many steps we reach $T\ell \Le n$ with a final block count $N_1 := n$ independent of $b$. Taking $\psi := (P, \chi)$ gives $u(\psi) \Ge a N_1 b$ by \eqref{eq:capacity} and \eqref{eq:induction}, with label count
+\begin{equation*}
+  L_\psi = Q \ell b = \Bigl(1 + \frac{1}{T}\Bigr) T \ell b \Le (1 + \eta) N_1 b,
+\end{equation*}
+proving \eqref{eq:prefix}.
+\end{proof}

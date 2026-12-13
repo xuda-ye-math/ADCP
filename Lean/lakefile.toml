@@ -1,0 +1,26 @@
+name = "ACPD"
+version = "0.1.0"
+defaultTargets = ["ACPD", "Power", "General", "Mixed", "Supplement", "Covering"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "ACPD"
+
+[[lean_lib]]
+name = "Power"
+
+[[lean_lib]]
+name = "General"
+
+[[lean_lib]]
+name = "Mixed"
+
+[[lean_lib]]
+name = "Supplement"
+
+[[lean_lib]]
+name = "Covering"

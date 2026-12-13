@@ -1,0 +1,71 @@
+import Lean
+import Lean.Replay
+
+/-!
+# Kernel replay of the complete dependencies of the final results
+
+Run with `lake env lean --run verification/Replay.lean` after `lake build`.
+This diagnostic is outside the library. It reads proof terms from the built
+modules, including private data. It collects their transitive dependencies
+and sends them to a fresh kernel environment with trust level zero.
+-/
+
+open Lean
+
+namespace Verification
+
+def roots : Array Name := #[
+  `ACPD.acpd_pathGraph_three, `ACPD.dominationNumber_pathPower_asymptotic,
+  `ACPD.pathGraph_three_asymptotic, `ACPD.averageDegree_eq_mean,
+  `ACPD.dominationNumber_pathPower, `ACPD.dominationNumber_spec,
+  `ACPD.acpd_p3, `ACPD.acpd_p3_ratio, `ACPD.gamma_p3_asymptotic,
+  `ACPD.gamma_lower, `ACPD.frozen_supply, `ACPD.Packing.System.small_population]
+
+def permitted : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+def closure (env : Environment) : IO (Std.HashMap Name ConstantInfo) := do
+  let mut seen : Std.HashMap Name ConstantInfo := {}
+  let mut todo := roots
+  for _ in [:env.constants.map₁.size + 1] do
+    if todo.isEmpty then break
+    let layer := todo
+    todo := #[]
+    for n in layer do
+      if seen.contains n then continue
+      let some c := env.find? n | throw <| IO.userError s!"Missing declaration {n}"
+      if c.isUnsafe || c.isPartial then
+        throw <| IO.userError s!"Non-total declaration {n}"
+      if let .axiomInfo _ := c then
+        unless permitted.contains n do
+          throw <| IO.userError s!"Unexpected axiom {n}"
+      seen := seen.insert n c
+      for m in c.getUsedConstantsAsSet do
+        unless seen.contains m do todo := todo.push m
+      if let .inductInfo i := c then
+        for m in i.all do
+          unless seen.contains m do todo := todo.push m
+  unless todo.isEmpty do throw <| IO.userError "Unfinished dependency traversal"
+  return seen
+
+end Verification
+
+open Verification
+
+def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  let imports ← importModules #[{ module := `ACPD }] {} (trustLevel := 0)
+  let decls ← closure imports
+  IO.println s!"{roots.size} roots, {decls.size} declarations including dependencies."
+  for n in permitted do
+    if let some (.axiomInfo _) := decls[n]? then IO.println s!"Axiom {n}"
+  let fresh ← mkEmptyEnvironment 0
+  let checked ← fresh.toKernelEnv.replay decls
+  for (n, _) in decls do
+    unless (checked.find? n).isSome do
+      throw <| IO.userError s!"Declaration missing after replay {n}"
+  for n in roots do
+    let some (.thmInfo th) := checked.find? n
+      | throw <| IO.userError s!"Expected a theorem at {n}"
+    unless th.type == decls[n]!.type do throw <| IO.userError s!"Type changed at {n}"
+    IO.println s!"Verified {n}"
+  IO.println "Fresh kernel replay passed."

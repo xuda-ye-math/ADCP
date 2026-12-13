@@ -1,0 +1,71 @@
+ACPD.Mixed.connectedDominationNumber_spec {V : Type} {G : SimpleGraph V} [Finite V] (hG : G.Connected) :
+  ∃ S, ACPD.Mixed.IsConnectedDominatingSet G S ∧ S.card = ACPD.Mixed.connectedDominationNumber G
+ACPD.Mixed.dominationNumber_le_connected {V : Type} {G : SimpleGraph V} [Finite V] (hG : G.Connected) :
+  ACPD.dominationNumber G ≤ ACPD.Mixed.connectedDominationNumber G
+ACPD.Mixed.connectedDominationNumber_box_le {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} [Fintype V] [Fintype W]
+  (hG : G.Connected) (hH : H.Connected) :
+  ACPD.Mixed.connectedDominationNumber (G □ H) ≤ ACPD.dominationNumber G * Fintype.card W + Fintype.card V
+ACPD.Mixed.Factor.connectedFrac_sublist {L : List ACPD.Mixed.Factor} {w : ℝ} (hc : ∀ A ∈ L, A.G.Connected)
+  (hm : ∀ A ∈ L, A.mean ≤ w) (hw : 1 ≤ w) (ht : 8 * w ≤ 1 + (ACPD.Mixed.Factor.chain L).mean) :
+  ∃ X,
+    X.Sublist L ∧
+      (ACPD.Mixed.Factor.chain L).mean ≤ (ACPD.Mixed.Factor.chain X).mean + 4 * w ∧
+        (ACPD.Mixed.Factor.chain L).connectedFrac ≤ (ACPD.Mixed.Factor.chain X).frac + 1 / w ^ 2
+ACPD.Mixed.uniform_connected_chain_density (Δ ε : ℝ) (hΔ : 1 ≤ Δ) (he : 0 < ε) :
+  ∃ Λ₀,
+    0 < Λ₀ ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        (∀ A ∈ L, A.G.Connected) →
+          (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ Δ) →
+            Λ₀ ≤ (ACPD.Mixed.Factor.chain L).mean → |(ACPD.Mixed.Factor.chain L).connectedDensity - 1| < ε
+ACPD.Mixed.varying_connected_chain_density.{u_1} {ι : Type u_1} {l : Filter ι} (H : ι → List ACPD.Mixed.Factor) (Δ : ℝ)
+  (hΔ : 1 ≤ Δ) (hc : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, A.G.Connected)
+  (hd : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, ∀ (x : A.V), A.deg x ≤ Δ)
+  (hm : Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).mean) l Filter.atTop) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).connectedDensity) l (nhds 1)
+ACPD.Mixed.connected_bundle {I : Type} [Fintype I] [DecidableEq I] (A : I → ACPD.Mixed.Factor)
+  (hc : ∀ (i : I), (A i).G.Connected) : (ACPD.Mixed.Factor.bundle A).G.Connected
+ACPD.Mixed.uniform_connected_mixed_density (Δ ε : ℝ) (hΔ : 1 ≤ Δ) (he : 0 < ε) :
+  ∃ Λ₀,
+    0 < Λ₀ ∧
+      ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (A : I → ACPD.Mixed.Factor),
+        (∀ (i : I), (A i).G.Connected) →
+          (∀ (i : I) (x : (A i).V), (A i).deg x ≤ Δ) →
+            Λ₀ ≤ ∑ i, (A i).mean →
+              |(1 + ∑ i, (A i).mean) * ↑(ACPD.Mixed.connectedDominationNumber (ACPD.Mixed.Factor.bundle A).G) /
+                      ∏ i, ↑(Fintype.card (A i).V) -
+                    1| <
+                ε
+ACPD.Mixed.varying_connected_mixed_density.{u_1} {ι : Type u_1} {l : Filter ι} {I : ι → Type} [(n : ι) → Fintype (I n)]
+  [(n : ι) → DecidableEq (I n)] (A : (n : ι) → I n → ACPD.Mixed.Factor) (Δ : ℝ) (hΔ : 1 ≤ Δ)
+  (hc : ∀ᶠ (n : ι) in l, ∀ (i : I n), (A n i).G.Connected)
+  (hd : ∀ᶠ (n : ι) in l, ∀ (i : I n) (x : (A n i).V), (A n i).deg x ≤ Δ)
+  (hm : Filter.Tendsto (fun n => ∑ i, (A n i).mean) l Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, (A n i).mean) * ↑(ACPD.Mixed.connectedDominationNumber (ACPD.Mixed.Factor.bundle (A n)).G) /
+        ∏ i, ↑(Fintype.card (A n i).V))
+    l (nhds 1)
+ACPD.Mixed.connected_boxPower {V : Type} (G : SimpleGraph V) (hc : G.Connected) (n : ℕ) : (ACPD.boxPower G n).Connected
+ACPD.Mixed.fixed_connected_power {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) :
+  Filter.Tendsto (ACPD.Mixed.normalizedConnectedDominationDensity G) Filter.atTop (nhds 1)
+ACPD.Mixed.connected_equivalent_domination {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.Mixed.connectedDominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(ACPD.dominationNumber (ACPD.boxPower G n))
+ACPD.Mixed.fixed_connected_asymptotic {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected)
+  (he : 0 < G.edgeSet.ncard) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.Mixed.connectedDominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+'ACPD.Mixed.connectedDominationNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.dominationNumber_le_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connectedDominationNumber_box_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.connectedFrac_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_connected_chain_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_connected_chain_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_connected_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_connected_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_boxPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_connected_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_equivalent_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_connected_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]

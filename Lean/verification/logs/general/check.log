@@ -1,0 +1,350 @@
++ lean --version
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
++ lake --wfail --no-cache build
+✔ [8924/9046] Built ACPD.Cone (1.6s)
+✔ [8925/9046] Built ACPD.Path (2.3s)
+✔ [8926/9046] Built ACPD.Packing (2.4s)
+✔ [8927/9046] Built ACPD.Estimates (2.0s)
+✔ [8928/9046] Built ACPD.Geometry (2.9s)
+✔ [8929/9046] Built ACPD.Masked (2.1s)
+✔ [8930/9046] Built ACPD.Lower (2.5s)
+✔ [8931/9046] Built ACPD.Repair (2.6s)
+✔ [8932/9046] Built ACPD.GraphModel (2.5s)
+✔ [8933/9046] Built ACPD.Drift.Neighbors (2.4s)
+✔ [8934/9046] Built ACPD.Schedule (3.4s)
+✔ [8935/9046] Built ACPD.History (2.8s)
+✔ [8936/9046] Built ACPD.LocalCode (2.7s)
+✔ [8937/9046] Built ACPD.Blocks (2.6s)
+✔ [8938/9046] Built ACPD.Virtual (2.3s)
+✔ [8939/9046] Built ACPD.Step (2.1s)
+✔ [8940/9046] Built ACPD.Overlay (2.0s)
+✔ [8941/9046] Built ACPD.Drift (2.8s)
+✔ [8942/9046] Built ACPD.Degree.Variance (2.8s)
+✔ [8943/9046] Built ACPD.Lift (2.7s)
+✔ [8944/9046] Built ACPD.Bridge (4.6s)
+✔ [8945/9046] Built ACPD.ConeModel (2.5s)
+✔ [8946/9046] Built ACPD.Frozen (2.6s)
+✔ [8947/9046] Built ACPD.MaskedBounds (2.9s)
+✔ [8948/9046] Built ACPD.Process (2.7s)
+✔ [8949/9046] Built ACPD.LiftMean (2.7s)
+✔ [8950/9046] Built ACPD.Palette (2.8s)
+✔ [8951/9046] Built ACPD.Parameters (2.5s)
+✔ [8952/9046] Built ACPD.StepRates (2.0s)
+✔ [8953/9046] Built ACPD.Iteration (2.0s)
+✔ [8954/9046] Built ACPD.Degree.Tests (2.6s)
+✔ [8955/9046] Built ACPD.PackingBound (2.8s)
+✔ [8956/9046] Built ACPD.First (2.1s)
+✔ [8957/9046] Built ACPD.Seed (2.8s)
+✔ [8958/9046] Built ACPD.Degree.Local (2.2s)
+✔ [8959/9046] Built ACPD.PrimaryMean (3.1s)
+✔ [8960/9046] Built ACPD.PaletteRule (3.2s)
+✔ [8961/9046] Built ACPD.RowMean (2.4s)
+✔ [8962/9046] Built ACPD.Main (2.4s)
+✔ [8963/9046] Built ACPD.PaletteGain (2.5s)
+✔ [8964/9046] Built ACPD.Degree (2.8s)
+✔ [8965/9046] Built ACPD.Aggregate (2.5s)
+✔ [8966/9046] Built ACPD.Run (2.5s)
+✔ [8967/9046] Built ACPD.Selection (2.7s)
+✔ [8968/9046] Built ACPD.Existence (2.5s)
+✔ [8969/9046] Built ACPD.Theorem (2.3s)
+✔ [8970/9046] Built ACPD.GraphTheorem (2.3s)
+✔ [8971/9046] Built ACPD (1.0s)
+✔ [8973/9046] Built Power.Basic (2.5s)
+✔ [8974/9046] Built Power.Lower (2.7s)
+✔ [8975/9046] Built Power.Repair (2.8s)
+✔ [8976/9046] Built Power.Lift (2.0s)
+✔ [8977/9046] Built Power.Iteration (3.5s)
+✔ [8978/9046] Built Power.Product (2.4s)
+✔ [8979/9046] Built Power.Cover (2.6s)
+✔ [8980/9046] Built Power.Bridge (3.3s)
+✔ [8981/9046] Built Power.Bipartite (2.5s)
+✔ [8982/9046] Built Power.Path (2.4s)
+✔ [8983/9046] Built Power.Recursive (3.3s)
+✔ [8984/9046] Built Power.GridColor (2.6s)
+✔ [8985/9046] Built Power.GridLower (2.8s)
+✔ [8986/9046] Built General.Interface (2.5s)
+✔ [8987/9046] Built Power.Uniform (2.8s)
+✔ [8988/9046] Built General.Base (2.5s)
+✔ [8989/9046] Built General.LiftBase (2.6s)
+✔ [8990/9046] Built Power (1.0s)
+✔ [8992/9046] Built General.Web (2.3s)
+✔ [8993/9046] Built General.LiftLaw (2.6s)
+✔ [8994/9046] Built General.WebCost (2.2s)
+✔ [8995/9046] Built General.Stars (2.8s)
+✔ [8996/9046] Built General.Lift (2.9s)
+✔ [8997/9046] Built General.Tests (2.6s)
+✔ [8998/9046] Built General.WebSystem (2.9s)
+✔ [8999/9046] Built General.StarsJoint (2.7s)
+✔ [9000/9046] Built General.IterStep (2.8s)
+✔ [9001/9046] Built General.Spread (2.6s)
+✔ [9002/9046] Built General.RealizeBase (2.5s)
+✔ [9003/9046] Built General.WebPick (2.6s)
+✔ [9004/9046] Built General.StarsMate (2.6s)
+✔ [9005/9046] Built General.Iteration (2.6s)
+✔ [9006/9046] Built General.Expense (2.6s)
+✔ [9007/9046] Built General.Variance (3.3s)
+✔ [9008/9046] Built General.RealizeField (2.4s)
+✔ [9009/9046] Built General.WebMean (2.8s)
+✔ [9010/9046] Built General.StarsCount (2.6s)
+✔ [9011/9046] Built General.Rules (2.3s)
+✔ [9012/9046] Built General.Movement (2.7s)
+✔ [9013/9046] Built General.Graph (2.5s)
+✔ [9014/9046] Built General.BackupRate (2.5s)
+✔ [9015/9046] Built General.WebPacking (2.8s)
+✔ [9016/9046] Built General.Realize (3.1s)
+✔ [9017/9046] Built General.BackupTests (2.7s)
+✔ [9018/9046] Built General.Pairs (2.9s)
+✔ [9019/9046] Built General.RecordShort (2.5s)
+✔ [9020/9046] Built General.Queries (2.6s)
+✔ [9021/9046] Built General.Average (2.7s)
+✔ [9022/9046] Built General.BackupSpread (2.5s)
+✔ [9023/9046] Built General.PrimaryTests (2.6s)
+✔ [9024/9046] Built General.RecordBase (2.8s)
+✔ [9025/9046] Built General.BackupMean (2.5s)
+✔ [9026/9046] Built General.QueriesPolicy (2.2s)
+✔ [9027/9046] Built General.PrimaryGate (2.5s)
+✔ [9028/9046] Built General.RecordDecode (2.6s)
+✔ [9029/9046] Built General.PrimaryRate (2.4s)
+✔ [9030/9046] Built General.Backup (2.7s)
+✔ [9031/9046] Built General.RecordRecover (2.3s)
+✔ [9032/9046] Built General.LossMarks (2.4s)
+✔ [9033/9046] Built General.RecordCount (2.4s)
+✔ [9034/9046] Built General.Primary (2.6s)
+✔ [9035/9046] Built General.LossDuplicates (2.4s)
+✔ [9036/9046] Built General.Matchings (2.5s)
+✔ [9037/9046] Built General.Record (2.5s)
+✔ [9038/9046] Built General.QueriesRecord (2.3s)
+✔ [9039/9046] Built General.Selection (2.4s)
+✔ [9040/9046] Built General.Loss (2.8s)
+✔ [9041/9046] Built General.Aggregate (2.7s)
+✔ [9042/9046] Built General.Captured (2.8s)
+✔ [9043/9046] Built General.Freeze (2.7s)
+✔ [9044/9046] Built General.Supply (2.7s)
+✔ [9045/9046] Built General (2.2s)
+Build completed successfully (9046 jobs).
+Project libraries: 120 modules
++ lake env lean -DwarningAsError=true verification/Audit.lean
+ACPD.acpd_pathGraph_three : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph 3)) atTop (𝓝 1)
+ACPD.dominationNumber_pathPower_asymptotic :
+  (fun n => ↑(dominationNumber (pathPower n))) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.pathGraph_three_asymptotic :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph 3) n))) ~[atTop] fun n =>
+    ↑(Fintype.card (Fin 3)) ^ (n + 1) / (2 * ↑n * ↑(SimpleGraph.pathGraph 3).edgeSet.ncard)
+ACPD.acpd_p3 : Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(gamma n) / 3 ^ n) atTop (𝓝 1)
+ACPD.acpd_p3_ratio : Tendsto (fun n => 4 * ↑n * ↑(gamma n) / 3 ^ (n + 1)) atTop (𝓝 1)
+ACPD.gamma_p3_asymptotic : (fun n => ↑(gamma n)) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.gamma_lower (n : ℕ) : 3 ^ n / (2 + 4 * ↑n / 3) ≤ ↑(gamma n)
+ACPD.dominationNumber_pathPower (n : ℕ) : dominationNumber (pathPower n) = gamma n
+ACPD.wordIsoPathPower (n : ℕ) : wordGraph n ≃g pathPower n
+ACPD.averageDegree_eq_mean {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  averageDegree G = 𝔼 v, ↑(G.degree v)
+def ACPD.normalizedDominationDensity : {V : Type} → [Fintype V] → SimpleGraph V → ℕ → ℝ :=
+fun {V} [Fintype V] G n => (1 + ↑n * averageDegree G) * ↑(dominationNumber (boxPower G n)) / ↑(Fintype.card V) ^ n
+def ACPD.averageDegree : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G => 2 * ↑G.edgeSet.ncard / ↑(Fintype.card V)
+def ACPD.IsDominatingSet.{u_1} : {V : Type u_1} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => ⋃ y ∈ S, insert y (G.neighborSet y) = Set.univ
+def ACPD.dominationNumber.{u_1} : {V : Type u_1} → [Finite V] → SimpleGraph V → ℕ :=
+fun {V} [Finite V] G => sInf {k | ∃ S, IsDominatingSet G S ∧ S.card = k}
+'ACPD.acpd_pathGraph_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.pathGraph_three_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.averageDegree_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_p3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Packing.System.small_population' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/PowerAudit.lean
+ACPD.Power.acpd_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+  (hn : NoIsolates G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.acpd_connected_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsBipartite)
+  (hc : G.Connected) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.bipartite_asymptotic {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+  (hn : NoIsolates G) :
+  (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.Power.acpd_tree {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsTree) :
+  Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.dominationNumber_lower {V : Type} (G : SimpleGraph V) [Fintype V] [Nonempty V] (n : ℕ) :
+  ↑(Fintype.card V) ^ n / (1 + ↑(Fintype.card V) + ↑n * averageDegree G) ≤ ↑(dominationNumber (boxPower G n))
+ACPD.Power.acpd_path (m : ℕ) (hm : 2 ≤ m) : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph m)) atTop (𝓝 1)
+ACPD.Power.path_density_limit (m : ℕ) (hm : 2 ≤ m) :
+  Tendsto
+    (fun n => (1 + ↑n * (2 * (↑m - 1) / ↑m)) * ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n)) / ↑m ^ n)
+    atTop (𝓝 1)
+ACPD.Power.path_asymptotic (m : ℕ) (hm : 2 ≤ m) :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n))) ~[atTop] fun n =>
+    ↑m ^ (n + 1) / (2 * ↑n * (↑m - 1))
+ACPD.Power.uniform_path_density (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (n : ℕ) in atTop, ∀ (m : ℕ), 2 ≤ m → |normalizedDominationDensity (SimpleGraph.pathGraph m) n - 1| < δ
+ACPD.Power.varying_path_density (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+  Tendsto (fun n => normalizedDominationDensity (SimpleGraph.pathGraph (m n)) n) atTop (𝓝 1)
+ACPD.Power.varying_path_asymptotic (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph (m n)) n))) ~[atTop] fun n =>
+    ↑(m n) ^ (n + 1) / (2 * ↑n * (↑(m n) - 1))
+ACPD.Power.grid_lower_degree (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+  1 - 1 / (2 + ↑n * averageDegree (SimpleGraph.pathGraph m)) ≤ normalizedDominationDensity (SimpleGraph.pathGraph m) n
+'ACPD.Power.acpd_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.uniform_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.varying_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.varying_path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.grid_lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/GeneralAudit.lean
+ACPD.acpd {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.acpd_explicit {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+  Tendsto
+    (fun n =>
+      (1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card V))) * ↑(dominationNumber (boxPower G n)) /
+        ↑(Fintype.card V) ^ n)
+    atTop (𝓝 1)
+ACPD.dominationNumber_boxPower_asymptotic {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  (he : 0 < G.edgeSet.ncard) :
+  (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.General.supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] : General.Supply F
+ACPD.General.Frame.choose_both {F K A B C : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [Fintype A] [Nonempty A] [Fintype B] [Nonempty B] [Fintype C] [Nonempty C] {q : ℕ}
+  [NeZero q] [CharP F 2] {τ ξ : ℝ} {f : A → Prop} {b : B → Prop} {P : C → Finset (General.Token F q)}
+  (hm : 3 ≤ Fintype.card K) (ht₀ : 0 < τ) (ht : τ < 1)
+  (hf : 𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K))
+  (hb : 𝔼 s, General.Tests.ind (b s) = 1 - General.ratio (Fintype.card K) τ)
+  (hP : ∀ (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P s) = τ) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    ∀ {R : Type} [inst : Field R] [inst_1 : Algebra F R] [inst_2 : Fintype R] [inst_3 : DecidableEq R]
+      (g : General.Frame F K R) (W₀ W : Finset R),
+      M₀ ≤ Fintype.card R →
+        W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊ →
+          W₀.card =
+              ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R) *
+                  (1 - General.markRate (Fintype.card K)) ^ (Fintype.card Fˣ - 1)⌋₊ →
+            ∃ t₀, ∃ t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q)), g.goodHistories f b P W₀ W ξ t₀ t₁
+ACPD.General.Frame.freeze {F K A B C : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [Fintype A] [Nonempty A] [Fintype B] [Nonempty B] [Fintype C] [Nonempty C] {q : ℕ}
+  [NeZero q] {R : Type} [Field R] [Algebra F R] [Fintype R] [DecidableEq R] (g : General.Frame F K R) {f : A → Prop}
+  {b : B → Prop} {P : C → Finset (General.Token F q)} {τ ξ : ℝ} {W₀ W : Finset R} {r t₀ t₁ H : ℕ}
+  (hf : 𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K))
+  (hP : ∀ (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P s) = τ)
+  (hW : W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊) (hh : g.goodHistories f b P W₀ W ξ t₀ t₁)
+  (hsub : W₀ ⊆ W) (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (htime : t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q))) [CharP F 2] {D : ℝ}
+  (hcost :
+    General.debit (Fintype.card K) (Fintype.card Fˣ) (Fintype.card (General.Dir F K)) (Fintype.card R) τ ξ *
+          ↑(Fintype.card (K × R)) +
+        Real.exp ((↑(Fintype.card (General.Dir F K)) + 1) * ↑H) ≤
+      D * ↑(Fintype.card (K × R))) :
+  ∃ π,
+    τ * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q)) - General.expected (g.moves q) π P +
+        ↑(Fintype.card Fˣ) * ↑q * General.queryCost π ≤
+      D * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q))
+ACPD.General.Frame.record_bound {F K R : Type} {q t₀ t₁ r : ℕ} [Field F] [AddCommGroup K] [Module F K] [Field R]
+  [Algebra F R] [Fintype K] [DecidableEq K] [NeZero q] [Fintype F] [DecidableEq F] [Fintype R] [DecidableEq R]
+  [CharP F 2] (g : General.Frame F K R) (u : General.Flags K R) (W₀ W : Finset R) (w₀ : General.Frame.History K R q t₀)
+  (w₁ : General.Frame.History K R q t₁) (U : General.Mask (K × R) F q) (hW : W₀ ⊆ W)
+  (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (Rpol : General.Policy F (K × R) (General.State K R q) q r)
+  (hc : ∀ (Y : General.State K R q), Rpol.color Y U = encode (g.paint u W₀ W w₀ w₁ U Y)) (X : General.State K R q) :
+  ∑ j, ↑(U j).card ≤
+    ↑(General.outcomes (g.moves q) Rpol X U).card +
+        ∑ j, ∑ c, g.loss u W₀ W w₀ w₁ U (j.1, c.1) (((g.moves q).act j c) X) +
+      ∑ o, g.duplicates u X o
+ACPD.General.Web.choose_packing_mean (d m : ℕ) (hm : 0 < m) (C : ℝ) {c ξ : ℝ} (hc : 0 < c) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    0 < H ∧
+      ∀ {X D K R S : Type} [inst : Zero R] [inst_1 : Zero K] [inst_2 : Fintype X] [inst_3 : Fintype D]
+        [inst_4 : Fintype K] [inst_5 : Fintype R] [inst_6 : Fintype S] [Nonempty S] [inst_8 : DecidableEq X]
+        [inst_9 : DecidableEq D] [inst_10 : DecidableEq K] [inst_11 : DecidableEq R] (W : General.Web X D R)
+        (P : S → X → Prop) (L : S → D → X → General.Shade K R → Prop),
+        Fintype.card D = d →
+          Fintype.card K = m →
+            M₀ ≤ Fintype.card R →
+              Fintype.card R ≤ Fintype.card X →
+                𝔼 y, 𝔼 σ, W.pointCost (P σ) (L σ) (c * ↑(Fintype.card R)) y ≤ C * ↑(Fintype.card R) →
+                  (∀ (a : D),
+                      𝔼 y, 𝔼 z, 𝔼 σ, W.lineCost (P σ) (L σ) (c * ↑(Fintype.card R)) a y z ≤ C * ↑(Fintype.card R)) →
+                    (𝔼 σ, 𝔼 w, 𝔼 y, if P σ y ∧ W.pick (P σ) (L σ) w y = none then 1 else 0) ≤ ξ
+ACPD.General.Labels.targets {V F : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype V] [Nonempty V]
+  {G : SimpleGraph V} {b : ℕ} (hs : General.Supply F) (p : V ↪ F) (hμ : 0 < averageDegree G) (hb : 0 < b) {δ : ℝ}
+  (hδ : 0 < δ) (hδ' : δ ≤ averageDegree G) :
+  ∀ᶠ (k : ℕ) in atTop, General.Labels.Target F G (b * Fintype.card F ^ k) (averageDegree G - δ) (averageDegree G + δ)
+ACPD.General.prefix_of_supply {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V}
+  (hs : ∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] [CharP F 2], General.Supply F)
+  (hμ : 0 < averageDegree G) : Power.PrefixSupply G
+ACPD.Power.acpd_of_prefix {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (hμ : 0 < averageDegree G)
+  (h : Power.PrefixSupply G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.acpd_all_bipartite {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (h : G.IsBipartite) :
+  Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+'ACPD.acpd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_boxPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.choose_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Web.choose_packing_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Labels.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.prefix_of_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_all_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/independent/ACPDIndependentGraphProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDIndependentProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDPowerProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/acpd-independent-word-test.lean
+Public statements, axiom reports and independent checks passed.
++ lake env lean -DwarningAsError=true verification/Replay.lean
++ lake env lean --run verification/Replay.lean
+36 roots, 41813 declarations including dependencies.
+Axiom propext
+Axiom Classical.choice
+Axiom Quot.sound
+Verified ACPD.acpd_pathGraph_three
+Verified ACPD.dominationNumber_pathPower_asymptotic
+Verified ACPD.pathGraph_three_asymptotic
+Verified ACPD.averageDegree_eq_mean
+Verified ACPD.dominationNumber_pathPower
+Verified ACPD.dominationNumber_spec
+Verified ACPD.acpd_p3
+Verified ACPD.acpd_p3_ratio
+Verified ACPD.gamma_p3_asymptotic
+Verified ACPD.gamma_lower
+Verified ACPD.frozen_supply
+Verified ACPD.Packing.System.small_population
+Verified ACPD.Power.acpd_bipartite
+Verified ACPD.Power.acpd_connected_bipartite
+Verified ACPD.Power.bipartite_asymptotic
+Verified ACPD.Power.acpd_tree
+Verified ACPD.Power.dominationNumber_lower
+Verified ACPD.Power.acpd_path
+Verified ACPD.Power.path_density_limit
+Verified ACPD.Power.path_asymptotic
+Verified ACPD.Power.uniform_path_density
+Verified ACPD.Power.varying_path_density
+Verified ACPD.Power.varying_path_asymptotic
+Verified ACPD.Power.grid_lower_degree
+Verified ACPD.acpd
+Verified ACPD.acpd_explicit
+Verified ACPD.dominationNumber_boxPower_asymptotic
+Verified ACPD.General.supply
+Verified ACPD.General.Frame.choose_both
+Verified ACPD.General.Frame.freeze
+Verified ACPD.General.Frame.record_bound
+Verified ACPD.General.Web.choose_packing_mean
+Verified ACPD.General.Labels.targets
+Verified ACPD.General.prefix_of_supply
+Verified ACPD.Power.acpd_of_prefix
+Verified ACPD.Power.acpd_all_bipartite
+Fresh kernel replay passed.
++ lake env leanchecker -v ACPD Power General
+leanchecker passed for all 120 modules.

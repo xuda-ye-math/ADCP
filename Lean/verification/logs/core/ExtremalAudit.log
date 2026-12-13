@@ -1,0 +1,122 @@
+ACPD.Mixed.uniform_upper (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    0 < T ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        T ≤ (ACPD.Mixed.Factor.chain L).mean →
+          ∀ (R : ℝ),
+            1 ≤ R →
+              ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
+                (ACPD.Mixed.Factor.chain L).density ≤ (1 + ε) * ACPD.Mixed.upperModel (ACPD.Mixed.Factor.chain L).mean R
+ACPD.Mixed.uniform_lower (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        T ≤ (ACPD.Mixed.Factor.chain L).mean →
+          ∀ (s : ℝ),
+            0 ≤ s →
+              ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean →
+                (1 - ε) * ACPD.Mixed.lowerModel s ≤ (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.uniform_suprema (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (R : ℝ),
+              1 ≤ R →
+                (1 - ε) * ACPD.Mixed.upperModel μ R ≤ sSup (ACPD.Mixed.capRange μ ↑⌊R⌋₊) ∧
+                  sSup (ACPD.Mixed.capRange μ ↑⌊R⌋₊) ≤ sSup (ACPD.Mixed.momentRange μ R) ∧
+                    sSup (ACPD.Mixed.momentRange μ R) ≤ (1 + ε) * ACPD.Mixed.upperModel μ R
+ACPD.Mixed.uniform_infimum (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (s : ℝ),
+              0 ≤ s →
+                (1 - ε) * ACPD.Mixed.lowerModel s ≤ sInf (ACPD.Mixed.momentRange μ (1 + s)) ∧
+                  sInf (ACPD.Mixed.momentRange μ (1 + s)) ≤ (1 + ε) * ACPD.Mixed.lowerModel s
+ACPD.Mixed.moment_supremum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (R : ι → ℝ) (hr : ∀ᶠ (n : ι) in l, 1 ≤ R n) :
+  Filter.Tendsto (fun n => sSup (ACPD.Mixed.momentRange (μ n) (R n)) / (1 + (1 + μ n) * Real.exp (-(μ n / R n)))) l
+    (nhds 1)
+ACPD.Mixed.moment_infimum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (s : ι → ℝ) (hs : ∀ᶠ (n : ι) in l, 0 ≤ s n) :
+  Filter.Tendsto (fun n => sInf (ACPD.Mixed.momentRange (μ n) (1 + s n)) / ACPD.Mixed.lowerModel (s n)) l (nhds 1)
+ACPD.Mixed.cap_supremum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (D : ι → ℕ) (hd : ∀ᶠ (n : ι) in l, 1 ≤ D n) :
+  Filter.Tendsto (fun n => sSup (ACPD.Mixed.capRange (μ n) ↑(D n)) / (1 + (1 + μ n) * Real.exp (-(μ n / ↑(D n))))) l
+    (nhds 1)
+ACPD.Mixed.cap_threshold.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (D : ι → ℕ)
+  (hm : Filter.Tendsto μ l Filter.atTop) (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n))
+  (hd : ∀ᶠ (n : ι) in l, 1 ≤ D n) :
+  ACPD.Mixed.UniformLimit (fun n => ACPD.Mixed.capRange (μ n) ↑(D n)) l ↔
+    Filter.Tendsto (fun n => μ n / ↑(D n) - Real.log (1 + μ n)) l Filter.atTop
+ACPD.Mixed.moment_threshold.{u_1} {ι : Type u_1} {l : Filter ι} (μ s : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (hs : ∀ᶠ (n : ι) in l, 0 ≤ s n) :
+  ACPD.Mixed.UniformLimit (fun n => ACPD.Mixed.momentRange (μ n) (1 + s n)) l ↔ Filter.Tendsto s l (nhds 0)
+ACPD.Mixed.clique_extremal_strong {Λ : ℝ} {D : ℕ} (h : ACPD.Mixed.RationalRate Λ) (hD : 1 ≤ D) (δ : ℝ) (hδ : 0 < δ) :
+  ∃ L,
+    (ACPD.Mixed.Factor.chain L).mean = Λ ∧
+      (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ ↑D) ∧
+        (1 + Λ) * Real.exp (-Λ / ↑D) + (1 - Real.exp (-Λ / ↑D)) ^ 2 - δ ≤ (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.star_extremal (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (s : ℝ), 0 ≤ s → ∃ d ∈ ACPD.Mixed.momentRange μ (1 + s), d ≤ (1 + ε) * ACPD.Mixed.lowerModel s
+ACPD.Mixed.Factor.laplace_chain_le {L : List ACPD.Mixed.Factor} {R p : ℝ} (hR : 0 < R) (hp : 0 ≤ p)
+  (h : ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean) :
+  (ACPD.Mixed.Factor.chain L).laplace p ≤ Real.exp (-(1 - Real.exp (-p * R)) * (ACPD.Mixed.Factor.chain L).mean / R)
+ACPD.Mixed.Factor.density_expo (ε : ℝ) (he : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (θ : ℝ),
+        0 < θ →
+          θ < 1 / 8 →
+            ∀ (R : ℝ),
+              1 ≤ R →
+                ∀ (L : List ACPD.Mixed.Factor),
+                  ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
+                    have t := 1 + (ACPD.Mixed.Factor.chain L).mean;
+                    have K := t / R;
+                    (2 / θ) ^ 2 ≤ K →
+                      (ACPD.Mixed.Factor.chain L).density ≤
+                        (1 + ε) / (1 - 2 * θ) + C / K + K ^ 2 * Real.exp (-(θ ^ 2 / 2) * K) +
+                          t * Real.exp (-(ACPD.Mixed.Factor.chain L).mean / R) * Real.exp (K * Real.exp (-K))
+ACPD.Mixed.Factor.lower_density_bulk (L : List ACPD.Mixed.Factor) {s h c : ℝ} (_hs : 0 ≤ s)
+  (hE : ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean) (hh : 0 < h) (hc : 2 ≤ c) :
+  (1 + (ACPD.Mixed.Factor.chain L).mean) / (1 + (ACPD.Mixed.Factor.chain L).mean + 2 * h) *
+      (2 / c * (1 - 2 * ACPD.Mixed.Factor.energy L / h ^ 2) -
+        (1 + s * (ACPD.Mixed.Factor.chain L).mean) / ((1 + (ACPD.Mixed.Factor.chain L).mean) * c ^ 2)) ≤
+    (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.Factor.lower_density_moment (L : List ACPD.Mixed.Factor) {s : ℝ} (hs : 0 ≤ s)
+  (hE : ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean) :
+  (1 + (ACPD.Mixed.Factor.chain L).mean) /
+      (1 + (ACPD.Mixed.Factor.chain L).mean + s * (ACPD.Mixed.Factor.chain L).mean) ≤
+    (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.Factor.frac_mark_box (A B : ACPD.Mixed.Factor) {p a b : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : 0 ≤ a)
+  (hb : 0 ≤ b)
+  (h :
+    ∀ (T : Finset B.V),
+      (ACPD.Mixed.reserve B T).cost A ≤ a * (ACPD.Mixed.reserve B T).mass + b * (ACPD.Mixed.reserve B T).price) :
+  (A.box B).frac ≤ a + b * p + p * ((1 - p) * B.laplace p) + (1 - p) * A.laplace p * ((1 - p) * B.laplace p)
+'ACPD.Mixed.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_suprema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.cap_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.cap_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.clique_extremal_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.star_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.laplace_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.density_expo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.lower_density_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.lower_density_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.frac_mark_box' depends on axioms: [propext, Classical.choice, Quot.sound]

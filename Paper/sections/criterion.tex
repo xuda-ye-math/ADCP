@@ -1,0 +1,141 @@
+\section{Factor-level criterion for asymptotic optimality}\label{sec:criterion}
+
+Under a second-moment gap excluding low-degree obstructions, the only remaining mechanism that can prevent $\cD(H)$ from converging to $1$ is a subset of high-degree letters in individual factors whose open neighborhoods cover disproportionately many words. For $S \subseteq V(G_i)$, write $N_i(S) := \{v \in V(G_i) : v \sim_{G_i} u \text{ for some } u \in S\}$ for its open neighborhood, and for $r > 0$ and $\delta \Ge 0$ define
+\begin{equation}\label{eq:surplus}
+  a_i(r) := \max_{S \subseteq V(G_i)} \frac{\card{N_i(S)} - r\card{S}}{\card{V(G_i)}}, \qquad
+  \cS_H(r) := \sum_{i=1}^n a_i(r), \qquad
+  \cS_\delta(H) := \cS_H\bigl((1 + \delta) t\bigr).
+\end{equation}
+Each maximum exists and lies in $[0, 1]$, by taking $S = \varnothing$ and noting $\card{N_i(S)} \Le \card{V(G_i)}$. The same product scale $t = 1 + \Lambda$ enters every summand.
+
+\begin{theorem}\label{thm:criterion}
+Consider any sequence of products $H = G_1 \square \cdots \square G_n$ with $\Lambda > 0$ and
+\begin{equation}\label{eq:gap}
+  \frac{\Lambda^2}{E_2(H)} - \log(1 + \Lambda) \longrightarrow +\infty.
+\end{equation}
+Then the following equivalence holds:
+\begin{equation*}
+  \cD(H) \longrightarrow 1
+  \quad\Longleftrightarrow\quad
+  \cS_\delta(H) \longrightarrow 0 \quad \text{for every fixed } \delta > 0.
+\end{equation*}
+\end{theorem}
+
+For example, if all vertex degrees in every factor are at most $t$, then $\card{N_i(S)} \Le t\card{S}$ gives $\cS_\delta(H) = 0$ for every $\delta > 0$. Theorem~\ref{thm:criterion} also permits letters of degree much larger than $t$ provided their neighborhoods contribute $o(1)$ to the sum.
+
+\subsection{Counting typical words in fibers}\label{subsec:fibers}
+
+\begin{lemma}\label{lem:loss}
+For every Cartesian product $H$ and every $\delta > 0$,
+\begin{equation}\label{eq:loss}
+  (1 + \delta) \cD(H) \Ge 1 - \cS_\delta(H) - \frac{8 E_2(H)}{\delta^2 t^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a minimum dominating set of $H$, and set $h := \delta t / 2$ in \eqref{eq:typical}, so $r := (1 + \delta) t = t + 2h$. Call a letter large if its degree exceeds $h$. By Lemma~\ref{lem:typical}, a center with no large letter covers at most $r$ typical words, while a center with at least two large letters covers none.
+
+Group the centers having exactly one large letter by the coordinate $i$ of that letter and by the tuple of all other letters. Within one fiber, let $S \subseteq V(G_i)$ be the set of large letters occurring at these centers. Every typical word they cover lies in this fiber with its $i$th entry in $N_i(S)$, so these centers cover at most $\card{N_i(S)} \Le r\card{S} + \card{V(G_i)} a_i(r)$ typical words by \eqref{eq:surplus}. Summing over all $\card{V(H)}/\card{V(G_i)}$ fibers and all $i$ counts each grouped center once, contributing at most $\card{V(H)}\cS_\delta(H)$ beyond $r$ per center; Lemma~\ref{lem:typical} gives
+\begin{equation*}
+  \card{V(H)}\biggl(1 - \frac{2 E_2(H)}{h^2}\biggr)
+  \Le r \gamma(H) + \card{V(H)} \cS_\delta(H).
+\end{equation*}
+Dividing by $\card{V(H)}$ and substituting $r = (1 + \delta) t$ and $h = \delta t / 2$ yields \eqref{eq:loss}.
+\end{proof}
+
+\subsection{Covering by one coordinate at a time}\label{subsec:peeling}
+
+To prove the reverse bound, we use the sets $S_i$ attaining the maxima in \eqref{eq:surplus} to cover words at the first coordinate hitting $N_i(S_i)$, leaving a residual product on the surviving letters.
+
+\begin{lemma}\label{lem:delete}
+Suppose a graph has mean degree $\mu$ and degree second moment $e$. After deleting a fraction $p < 1$ of its vertices, the remaining induced graph contains a spanning subgraph with mean degree $\mu'$ and degree second moment $e'$ satisfying
+\begin{equation*}
+  \mu' \Ge \mu - 4\sqrt{p e}, \qquad e' \Le 2 e.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If $p \Le 1/2$, keep the full induced subgraph. Its sum of squared degrees does not increase while its order drops by at most a factor of $2$, giving $e' \Le 2e$. Every deleted edge touches at least one deleted vertex, so by Cauchy--Schwarz the total degree sum falls by at most twice the sum of old degrees at deleted vertices, hence by at most $2\sqrt{p e}$ times the original order. If $\mu \Le 2\sqrt{p e}$, nonnegativity of $\mu'$ suffices; otherwise dividing by the smaller remaining order gives $\mu' \Ge \mu - 2\sqrt{p e}$. If $p > 1/2$, take the edgeless spanning subgraph ($\mu' = e' = 0$); Cauchy--Schwarz gives $\mu \Le 4\sqrt{p e}$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:first-coordinate}
+Given a product $A$ and reals $r, M > 0$, there exist a real number $\varrho$ and a product $A'$ satisfying
+\begin{align}
+  0 \Le \varrho &\Le \exp\bigl(-\min(M, \cS_A(r))\bigr), \label{eq:no-hit} \\
+  E_2(A') &\Le 2 E_2(A), \qquad
+  \bar{d}(A') \Ge \bar{d}(A) - 4\sqrt{(M + 1) E_2(A)}, \label{eq:retained}
+\end{align}
+such that for every graph $B$ and every $S \subseteq V(B)$,
+\begin{equation}\label{eq:hit}
+  g(A, B; S) \Le \frac{1 - \varrho}{r} + \varrho\, g(A', B; S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each factor $G_i$ of $A$, choose a maximizing set $S_i \subseteq V(G_i)$ in \eqref{eq:surplus}, and put $U_i := N_i(S_i)$ and $p_i := \card{U_i} / \card{V(G_i)}$. Then $p_i \Ge a_i(r)$ and $r \card{S_i} / \card{V(G_i)} \Le p_i$. Reindex the factors in an arbitrary order and process them consecutively, stopping as soon as the cumulative sum of $p_i$ reaches $M$, or when all factors are exhausted. For the processed indices, \eqref{eq:no-hit} follows from
+\begin{equation*}
+  \min\bigl(M, \cS_A(r)\bigr) \Le \sum_i p_i \Le M + 1, \qquad
+  \varrho := \prod_i (1 - p_i) \Le \exp\biggl(-\sum_i p_i\biggr).
+\end{equation*}
+
+For each processed index $i$, select all words whose earlier entries avoid $U_j$ ($j < i$) and whose $i$th entry lies in $S_i$, with remaining entries and suffix in $B$ arbitrary. Every word first hitting $U_i$ at index $i$ is covered by a move in coordinate $i$, at total relative cost at most
+\begin{equation*}
+  \sum_i \biggl(\prod_{j < i} (1 - p_j)\biggr) \frac{\card{S_i}}{\card{V(G_i)}}
+  \Le \frac{1}{r} \sum_i \biggl(\prod_{j < i} (1 - p_j)\biggr) p_i
+  = \frac{1 - \varrho}{r}.
+\end{equation*}
+If $\varrho = 0$, every word is already covered and we set $A' := A$.
+
+If $\varrho > 0$, delete $U_i$ from each processed factor and pass to the spanning subgraph of Lemma~\ref{lem:delete}, keeping unprocessed factors unchanged. The resulting product $A'$ has order $\varrho \card{V(A)}$ and all its edges belong to $A$, so covering $V(A') \times S$ in $A' \square B$ covers all remaining target words at relative cost $\varrho g(A', B; S)$, giving \eqref{eq:hit}. By Lemma~\ref{lem:delete}, $E_2(A') \Le 2 E_2(A)$, and by Cauchy--Schwarz the total loss in mean degree is at most
+\begin{equation*}
+  4 \sum_i \sqrt{p_i e_i}
+  \Le 4\sqrt{E_2(A) \sum_i p_i}
+  \Le 4\sqrt{(M + 1) E_2(A)},
+\end{equation*}
+proving \eqref{eq:retained}.
+\end{proof}
+
+\subsection{The saving in the cover and proof of Theorem~\ref{thm:criterion}}\label{subsec:saving}
+
+Under \eqref{eq:gap}, set $R := E_2(H) / \Lambda \Ge 1$ and define $K, D_*, p$ by \eqref{eq:scales}. Condition \eqref{eq:gap} implies $\Lambda \to \infty$ and
+\begin{equation}\label{eq:small-moment}
+  K \longrightarrow \infty, \qquad
+  \frac{D_*}{t} = K^{-1/2} \longrightarrow 0, \qquad
+  \frac{E_2(H)}{t^2} \longrightarrow 0, \qquad
+  t e^{-\Lambda / R} \longrightarrow 0.
+\end{equation}
+
+\begin{proposition}\label{prop:saving}
+For each fixed $\delta > 0$ along any sequence with $\Lambda > 0$ satisfying \eqref{eq:gap},
+\begin{equation}\label{eq:saving}
+  \cD(H) \Le 1 - \frac{\delta}{1 + \delta}\bigl(1 - e^{-\cS_\delta(H)}\bigr) + o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $r := (1 + \delta) t$, and fix $M > 0$, an integer $s \Ge 2$, and $0 < \theta < 1/16$ with $4 s \theta \Le 1$. Each factor has mean degree at most $D_*$, and $s(\theta t + D_*) \Le \Lambda$ eventually by \eqref{eq:small-moment}. Form $s$ disjoint groups of factors, closing each as soon as its mean degree reaches $\theta t$. Their surplus sums \eqref{eq:surplus} at threshold $r$ are nonnegative and sum to at most $\cS_\delta(H)$. Take a group with smallest surplus sum as $B$ and let $A$ be the product of all remaining factors. For sufficiently large $t$,
+\begin{equation*}
+  \theta t \Le \bar{d}(B) \Le 2\theta t, \qquad
+  t_A \Ge (1 - 2\theta) t, \qquad
+  \cS_A(r) \Ge (1 - 1/s) \cS_\delta(H).
+\end{equation*}
+Apply Lemma~\ref{lem:first-coordinate} to $A$ with parameters $r, M$ to obtain $\varrho$ and $A'$. By \eqref{eq:retained}, $E_2(A') \Le 2 D_*^2$, and $t_{A'} \Ge (1 - 3\theta) t$ eventually since $4\sqrt{M + 1}\, D_* = o(t)$.
+
+Mark $B$ independently at probability $p$ as in \eqref{eq:mark} and let $S \subseteq V(B)$ be the set of suffixes covered by the marks. Apply \eqref{eq:hit} to $A$ and then Proposition~\ref{prop:partial} to the residual product $A'$ with parameter $2 D_*$ (valid since $E_2(A') \Le (2 D_*)^2$), $k = 6$, and $\eps = \theta$; taking expectations yields
+\begin{equation*}
+  t \E g(A, B; S)
+  \Le \frac{1 - \varrho}{1 + \delta} + \varrho \frac{1 + \theta}{1 - 3\theta}
+      + t C_{\theta, 6} \biggl(\frac{2 D_*}{(1 - 3\theta) t}\biggr)^6 p.
+\end{equation*}
+The last term vanishes by \eqref{eq:power-error} of Lemma~\ref{lem:suffix}, while the first two terms sum to at most $1 - \delta(1 - \varrho)/(1 + \delta) + 8\theta$. At each suffix missed by the marks, place a minimum dominating set in its copy of the original product $A$. By \eqref{eq:mark}, \eqref{eq:suffix-error}--\eqref{eq:both-error} of Lemma~\ref{lem:suffix}, and \eqref{eq:small-moment}, the expected normalized cost of these copies is at most $t p W_B(p) + t W_A(p) W_B(p) = o(1)$.
+
+Set $z := \cS_\delta(H)$. By \eqref{eq:no-hit} and the choice of $B$, using $\min(M, (1 - 1/s) z) \Ge (1 - 1/s) \min(M, z)$ and the $1$-Lipschitz property of $x \mapsto e^{-x}$ on $[0, \infty)$,
+\begin{equation*}
+  \varrho \Le e^{-\min(M, (1 - 1/s) z)} \Le e^{-z} + e^{-M} + \frac{M}{s}.
+\end{equation*}
+Substituting this into the expected total cost gives the right-hand side of \eqref{eq:saving} up to an error of at most $8\theta + e^{-M} + M/s$. Taking $M$ large, then $s$ large, then $\theta$ small makes this error arbitrarily small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+If $\cD(H) \to 1$, then Proposition~\ref{prop:saving} forces $1 - e^{-\cS_\delta(H)} \to 0$, and hence $\cS_\delta(H) \to 0$, for every fixed $\delta > 0$. Conversely, if $\cS_\delta(H) \to 0$ for every $\delta > 0$, then Lemma~\ref{lem:loss} and \eqref{eq:small-moment} give $\liminf \cD(H) \Ge 1 / (1 + \delta)$ while Proposition~\ref{prop:saving} gives $\limsup \cD(H) \Le 1$. Letting $\delta \downarrow 0$ concludes the proof.
+\end{proof}

@@ -1,0 +1,900 @@
++ lean --version
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
++ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
++ /usr/bin/python3 verification/modules.py
+ACPD: 56 modules including entry point
+Power: 58 modules including entry point
+General: 80 modules including entry point
+Mixed: 136 modules including entry point
+209 library modules, 343 local imports.
++ lake --wfail --no-cache build
+✔ [8924/9136] Built ACPD.Binary.Cone.Algebra (1.1s)
+✔ [8925/9136] Built ACPD.Packing.System (3.6s)
+✔ [8926/9136] Built General.Actions.Interface (3.7s)
+✔ [8927/9136] Built ACPD.Binary.Estimates (3.8s)
+✔ [8928/9136] Built ACPD.Binary.Permutations (3.8s)
+✔ [8929/9136] Built ACPD.Foundation.Blocks (3.3s)
+✔ [8930/9136] Built ACPD.P3.Path (3.3s)
+✔ [8931/9136] Built ACPD.Binary.Virtual (3.7s)
+✔ [8932/9136] Built ACPD.Foundation.Graph (3.5s)
+✔ [8933/9136] Built ACPD.Binary.Cone.Action (1.4s)
+✔ [8934/9136] Built ACPD.Packing.Neighbors (3.9s)
+✔ [8935/9136] Built ACPD.Packing.History (4.1s)
+✔ [8936/9136] Built General.Actions.Batch (3.3s)
+✔ [8937/9136] Built ACPD.Packing.Schedule (5.3s)
+✔ [8938/9136] Built General.Actions.Cost (3.2s)
+✔ [8939/9136] Built General.Actions.Parameters (3.3s)
+✔ [8940/9136] Built ACPD.P3.Masked (2.9s)
+✔ [8941/9136] Built ACPD.Foundation.Independence (4.0s)
+✔ [8942/9136] Built ACPD.P3.Repair (3.0s)
+✔ [8943/9136] Built ACPD.P3.Lower (3.4s)
+✔ [8944/9136] Built Mixed.Product.Basic (3.1s)
+✔ [8945/9136] Built ACPD.Binary.Frozen (4.0s)
+✔ [8946/9136] Built Power.Foundation.Paths (2.8s)
+✔ [8947/9136] Built Power.Foundation.Asymptotics (2.9s)
+✔ [8948/9136] Built ACPD.Binary.Cone.Lines (1.3s)
+✔ [8949/9136] Built Power.Foundation.Basic (3.3s)
+✔ [8950/9136] Built ACPD.GraphModel (3.5s)
+✔ [8951/9136] Built ACPD.Packing.Drift (3.6s)
+✔ [8952/9136] Built General.Actions.Recode (3.1s)
+✔ [8953/9136] Built General.Matching.Base (3.2s)
+✔ [8954/9136] Built ACPD.P3.Blocks (3.8s)
+✔ [8955/9136] Built ACPD.P3.LocalCode (3.4s)
+✔ [8956/9136] Built ACPD.P3.Step (2.9s)
+✔ [8957/9136] Built ACPD.P3.Overlay (3.0s)
+✔ [8958/9136] Built Mixed.Bounds.Transform (2.5s)
+✔ [8959/9136] Built Mixed.Labels.Label (3.1s)
+✔ [8960/9136] Built Mixed.Labels.Rate (2.6s)
+✔ [8961/9136] Built ACPD.P3.Bridge (5.5s)
+✔ [8962/9136] Built Mixed.Reserve.Demand (2.9s)
+✔ [8963/9136] Built Mixed.Product.Isomorphism (2.9s)
+✔ [8964/9136] Built ACPD.Binary.Cone.Counts (1.3s)
+✔ [8965/9136] Built Mixed.Connected.Basic (3.2s)
+✔ [8966/9136] Built ACPD.Binary.Cone.Records (1.1s)
+✔ [8967/9136] Built ACPD.Binary.Parameters (3.4s)
+✔ [8968/9136] Built Power.Foundation.Prefixes (2.9s)
+✔ [8969/9136] Built Power.Foundation.Update (3.5s)
+✔ [8970/9136] Built Power.Foundation.Repair (3.6s)
+✔ [8971/9136] Built Power.Bipartite.Iteration (4.9s)
+✔ [8972/9136] Built Power.Foundation.Lower (3.6s)
+✔ [8973/9136] Built ACPD.Packing.Process (3.5s)
+✔ [8974/9136] Built General.Matching.Web (3.3s)
+✔ [8975/9136] Built ACPD.P3.Lift (3.5s)
+✔ [8976/9136] Built Mixed.Labels.LabelLaw (3.2s)
+✔ [8977/9136] Built ACPD.P3.MaskedBounds (4.2s)
+✔ [8978/9136] Built Mixed.Reserve.Size (3.3s)
+✔ [8979/9136] Built ACPD.Binary.Cone (871ms)
+✔ [8980/9136] Built Mixed.Product.Reindex (2.0s)
+✔ [8981/9136] Built Power.Foundation.Count (2.7s)
+✔ [8982/9136] Built Power.Foundation.Product (3.3s)
+✔ [8983/9136] Built Power.Bipartite.Repair (4.1s)
+✔ [8984/9136] Built ACPD.Packing.Bound (4.4s)
+✔ [8985/9136] Built General.Matching.WebCost (2.9s)
+✔ [8986/9136] Built General.Geometry.Stars (3.3s)
+✔ [8987/9136] Built ACPD.P3.LiftMean (3.8s)
+✔ [8988/9136] Built Mixed.Labels.Lift (4.1s)
+✔ [8989/9136] Built Mixed.Reserve.Cost (3.3s)
+✔ [8990/9136] Built ACPD.P3.StepRates (4.1s)
+✔ [8991/9136] Built ACPD.P3.Iteration (3.9s)
+✔ [8992/9136] Built ACPD.Binary.ConeModel (3.3s)
+✔ [8993/9136] Built ACPD.Binary.Geometry (3.8s)
+✔ [8994/9136] Built Mixed.Product.Moments (3.1s)
+✔ [8995/9136] Built General.Powers.LiftBase (3.3s)
+✔ [8996/9136] Built Power.Bipartite.Cover (3.2s)
+✔ [8997/9136] Built Power.Foundation.Recursive (4.2s)
+✔ [8998/9136] Built Power.Bipartite.Bridge (4.8s)
+✔ [8999/9136] Built General.Geometry.StarsJoint (3.1s)
+✔ [9000/9136] Built General.Matching.WebSystem (3.7s)
+✔ [9001/9136] Built General.Probability.Tests (3.4s)
+✔ [9002/9136] Built ACPD.P3.Seed (3.3s)
+✔ [9003/9136] Built ACPD.Binary.Palette (3.4s)
+✔ [9004/9136] Built Mixed.Bounds.Laplace (3.2s)
+✔ [9005/9136] Built Mixed.Surplus.Definitions (3.1s)
+✔ [9006/9136] Built Mixed.Reserve.RepairCore (2.0s)
+✔ [9007/9136] Built Mixed.Product.Powers (3.6s)
+✔ [9008/9136] Built Mixed.Product.Groups (3.4s)
+✔ [9009/9136] Built General.Powers.LiftLaw (2.7s)
+✔ [9010/9136] Built General.Geometry.StarsMate (3.6s)
+✔ [9011/9136] Built General.Matching.WebPick (3.2s)
+✔ [9012/9136] Built Mixed.Labels.StartCount (3.4s)
+✔ [9013/9136] Built General.Probability.Spread (3.1s)
+✔ [9014/9136] Built General.Probability.RealizeBase (2.9s)
+✔ [9015/9136] Built ACPD.P3.Main (2.9s)
+✔ [9016/9136] Built ACPD.Binary.First (2.5s)
+✔ [9017/9136] Built ACPD.Binary.Degree.Tests (4.1s)
+✔ [9018/9136] Built Mixed.Surplus.ResidualMass (2.7s)
+✔ [9019/9136] Built Mixed.Bounds.ExpoTail (3.2s)
+✔ [9020/9136] Built Mixed.Surplus.Count (3.0s)
+✔ [9021/9136] Built Mixed.Product.Lower (3.2s)
+✔ [9022/9136] Built Mixed.Reserve.Repair (2.9s)
+✔ [9023/9136] Built Mixed.Surplus.Split (3.2s)
+✔ [9024/9136] Built Mixed.Connected.Product (3.1s)
+✔ [9025/9136] Built General.Geometry.StarsCount (2.9s)
+✔ [9026/9136] Built General.Powers.Lift (4.0s)
+✔ [9027/9136] Built General.Actions.Movement (3.1s)
+✔ [9028/9136] Built General.Policy.Rules (3.2s)
+✔ [9029/9136] Built General.Matching.WebMean (3.3s)
+✔ [9030/9136] Built Mixed.Labels.Start (3.1s)
+✔ [9031/9136] Built General.Probability.Variance (4.1s)
+✔ [9032/9136] Built General.Policy.Expense (3.3s)
+✔ [9033/9136] Built General.Probability.RealizeField (2.8s)
+✔ [9034/9136] Built ACPD.Binary.PaletteRule (3.9s)
+✔ [9035/9136] Built ACPD.Binary.RowMean (3.5s)
+✔ [9036/9136] Built ACPD.Binary.PrimaryMean (3.5s)
+✔ [9037/9136] Built ACPD.Binary.Degree.Local (3.5s)
+✔ [9038/9136] Built Mixed.Surplus.ResidualMoments (3.3s)
+✔ [9039/9136] Built Mixed.Bounds.BulkWeight (3.3s)
+✔ [9040/9136] Built Mixed.Examples.CliqueIsolated (3.3s)
+✔ [9041/9136] Built Mixed.Bounds.BulkMoments (3.1s)
+✔ [9042/9136] Built Mixed.Surplus.ResidualCover (3.4s)
+✔ [9043/9136] Built Mixed.Bounds.Mark (3.1s)
+✔ [9044/9136] Built General.Powers.IterStep (3.2s)
+✔ [9045/9136] Built General.Counting.RecordShort (3.3s)
+✔ [9046/9136] Built General.Policy.Queries (3.5s)
+✔ [9047/9136] Built General.Backup.Tests (3.1s)
+✔ [9048/9136] Built General.Geometry.Pairs (3.4s)
+✔ [9049/9136] Built General.Matching.WebPacking (3.6s)
+✔ [9050/9136] Built General.Backup.Rate (3.1s)
+✔ [9051/9136] Built General.Probability.Realize (3.9s)
+✔ [9052/9136] Built ACPD.Binary.PaletteGain (3.6s)
+✔ [9053/9136] Built ACPD.Binary.Degree.Bound (3.8s)
+✔ [9054/9136] Built Mixed.Examples.CliqueRows (2.9s)
+✔ [9055/9136] Built Mixed.Bounds.BulkTypical (3.1s)
+✔ [9056/9136] Built Mixed.Surplus.Residual (4.0s)
+✔ [9057/9136] Built General.Powers.Iteration (3.0s)
+✔ [9058/9136] Built General.Counting.RecordBase (3.1s)
+✔ [9059/9136] Built General.Backup.Spread (3.2s)
+✔ [9060/9136] Built General.Primary.Tests (3.6s)
+✔ [9061/9136] Built General.Matching.Average (3.3s)
+✔ [9062/9136] Built ACPD.Binary.Aggregate (2.9s)
+✔ [9063/9136] Built ACPD.Binary.Run (3.2s)
+✔ [9064/9136] Built Mixed.Surplus.High (2.9s)
+✔ [9065/9136] Built Mixed.Bounds.BulkGeometry (2.8s)
+✔ [9066/9136] Built Mixed.Examples.Clique (3.6s)
+✔ [9067/9136] Built Mixed.Surplus.Peel (3.1s)
+✔ [9068/9136] Built General.Powers.Graph (3.1s)
+✔ [9069/9136] Built General.Policy.QueriesPolicy (3.3s)
+✔ [9070/9136] Built General.Counting.RecordDecode (3.1s)
+✔ [9071/9136] Built General.Backup.Mean (3.1s)
+✔ [9072/9136] Built General.Primary.Gate (3.1s)
+✔ [9073/9136] Built ACPD.Binary.Selection (3.2s)
+✔ [9074/9136] Built Mixed.Surplus.Lower (2.8s)
+✔ [9075/9136] Built Mixed.Bounds.Bulk (3.4s)
+✔ [9076/9136] Built General.Counting.RecordRecover (2.8s)
+✔ [9077/9136] Built Mixed.Examples.StarRows (3.8s)
+✔ [9078/9136] Built General.Backup.MeanDegree (3.5s)
+✔ [9079/9136] Built General.Primary.Rate (3.1s)
+✔ [9080/9136] Built ACPD.Binary.Existence (2.0s)
+✔ [9081/9136] Built Mixed.Examples.StarCover (3.3s)
+✔ [9082/9136] Built General.Counting.RecordCount (3.9s)
+✔ [9083/9136] Built General.Counting.LossMarks (3.2s)
+✔ [9084/9136] Built General.Primary.MeanDegree (3.2s)
+✔ [9085/9136] Built ACPD.Theorem (3.3s)
+✔ [9086/9136] Built Power.Bipartite.Lift (3.9s)
+✔ [9087/9136] Built General.Counting.Record (3.3s)
+✔ [9088/9136] Built General.Counting.LossDuplicates (3.0s)
+✔ [9089/9136] Built General.Policy.Matchings (3.3s)
+✔ [9090/9136] Built ACPD.GraphTheorem (3.1s)
+✔ [9091/9136] Built Power.Bipartite.Fixed (3.1s)
+✔ [9092/9136] Built General.Policy.QueriesRecord (2.9s)
+✔ [9093/9136] Built General.Counting.Loss (3.2s)
+✔ [9094/9136] Built ACPD (3.0s)
+✔ [9096/9136] Built General.Policy.Selection (3.2s)
+✔ [9097/9136] Built Power.Bipartite.Recursive (2.8s)
+✔ [9098/9136] Built Power.Path (2.7s)
+✔ [9099/9136] Built General.Policy.Aggregate (3.3s)
+✔ [9100/9136] Built Power.Grid.Color (3.0s)
+✔ [9101/9136] Built Power.Grid.Lower (3.4s)
+✔ [9102/9136] Built General.Policy.Captured (3.3s)
+✔ [9103/9136] Built Power.Grid.Uniform (2.9s)
+✔ [9104/9136] Built General.Policy.Freeze (3.1s)
+✔ [9105/9136] Built Power (2.1s)
+✔ [9107/9136] Built General.Policy.Supply (2.8s)
+✔ [9108/9136] Built General (2.4s)
+✔ [9110/9136] Built Mixed.Labels.Step (2.7s)
+✔ [9111/9136] Built Mixed.Labels.Stage (2.7s)
+✔ [9112/9136] Built Mixed.Labels.Iteration (2.9s)
+✔ [9113/9136] Built Mixed.Reserve.Bound (2.8s)
+✔ [9114/9136] Built Mixed.Examples.HammingBound (3.2s)
+✔ [9115/9136] Built Mixed.Results.Limit (3.5s)
+✔ [9116/9136] Built Mixed.Bounds.Expo (3.7s)
+✔ [9117/9136] Built Mixed.Results.Fixed (2.9s)
+✔ [9118/9136] Built Mixed.Examples.Hamming (3.2s)
+✔ [9119/9136] Built Mixed.Extremal.Range (3.4s)
+✔ [9120/9136] Built Mixed.Connected.Limit (4.2s)
+✔ [9121/9136] Built Mixed.Examples.Grid (3.2s)
+✔ [9122/9136] Built Mixed.Surplus.Savings (3.2s)
+✔ [9123/9136] Built Mixed.Examples.Star (3.6s)
+✔ [9124/9136] Built Mixed.Extremal.LowerModel (3.4s)
+✔ [9125/9136] Built Mixed.Connected.Power (3.0s)
+✔ [9126/9136] Built Mixed.Extremal.Envelope (3.0s)
+✔ [9127/9136] Built Mixed.Surplus.SavingsBound (2.9s)
+✔ [9128/9136] Built Mixed.Extremal.Rounding (3.0s)
+✔ [9129/9136] Built Mixed.Surplus.SavingsLoss (3.1s)
+✔ [9130/9136] Built Mixed.Extremal.Upper (3.0s)
+✔ [9131/9136] Built Mixed.Surplus.Budget (2.6s)
+✔ [9132/9136] Built Mixed.Extremal.Threshold (3.0s)
+✔ [9133/9136] Built Mixed.Surplus.Criterion (2.9s)
+✔ [9134/9136] Built Mixed.Extremal.Infimum (2.6s)
+✔ [9135/9136] Built Mixed (2.2s)
+Build completed successfully (9136 jobs).
+Project libraries: 209 modules
++ lake env lean -DwarningAsError=true verification/Audit.lean
+ACPD.acpd_pathGraph_three : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph 3)) atTop (𝓝 1)
+ACPD.dominationNumber_pathPower_asymptotic :
+  (fun n => ↑(dominationNumber (pathPower n))) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.pathGraph_three_asymptotic :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph 3) n))) ~[atTop] fun n =>
+    ↑(Fintype.card (Fin 3)) ^ (n + 1) / (2 * ↑n * ↑(SimpleGraph.pathGraph 3).edgeSet.ncard)
+ACPD.acpd_p3 : Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(gamma n) / 3 ^ n) atTop (𝓝 1)
+ACPD.acpd_p3_ratio : Tendsto (fun n => 4 * ↑n * ↑(gamma n) / 3 ^ (n + 1)) atTop (𝓝 1)
+ACPD.gamma_p3_asymptotic : (fun n => ↑(gamma n)) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.gamma_lower (n : ℕ) : 3 ^ n / (2 + 4 * ↑n / 3) ≤ ↑(gamma n)
+ACPD.dominationNumber_pathPower (n : ℕ) : dominationNumber (pathPower n) = gamma n
+ACPD.wordIsoPathPower (n : ℕ) : wordGraph n ≃g pathPower n
+ACPD.averageDegree_eq_mean {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  averageDegree G = 𝔼 v, ↑(G.degree v)
+def ACPD.normalizedDominationDensity : {V : Type} → [Fintype V] → SimpleGraph V → ℕ → ℝ :=
+fun {V} [Fintype V] G n => (1 + ↑n * averageDegree G) * ↑(dominationNumber (boxPower G n)) / ↑(Fintype.card V) ^ n
+def ACPD.averageDegree : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G => 2 * ↑G.edgeSet.ncard / ↑(Fintype.card V)
+def ACPD.IsDominatingSet.{u_1} : {V : Type u_1} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => ⋃ y ∈ S, insert y (G.neighborSet y) = Set.univ
+def ACPD.dominationNumber.{u_1} : {V : Type u_1} → [Finite V] → SimpleGraph V → ℕ :=
+fun {V} [Finite V] G => sInf {k | ∃ S, IsDominatingSet G S ∧ S.card = k}
+'ACPD.acpd_pathGraph_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.pathGraph_three_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.averageDegree_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_p3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Packing.System.small_population' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/PowerAudit.lean
+ACPD.Power.acpd_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+  (hn : NoIsolates G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.acpd_all_bipartite {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (h : G.IsBipartite) :
+  Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.acpd_connected_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsBipartite)
+  (hc : G.Connected) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.bipartite_asymptotic {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+  (hn : NoIsolates G) :
+  (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.Power.acpd_tree {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsTree) :
+  Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.dominationNumber_lower {V : Type} (G : SimpleGraph V) [Fintype V] [Nonempty V] (n : ℕ) :
+  ↑(Fintype.card V) ^ n / (1 + ↑(Fintype.card V) + ↑n * averageDegree G) ≤ ↑(dominationNumber (boxPower G n))
+ACPD.Power.acpd_path (m : ℕ) (hm : 2 ≤ m) : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph m)) atTop (𝓝 1)
+ACPD.Power.path_density_limit (m : ℕ) (hm : 2 ≤ m) :
+  Tendsto
+    (fun n => (1 + ↑n * (2 * (↑m - 1) / ↑m)) * ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n)) / ↑m ^ n)
+    atTop (𝓝 1)
+ACPD.Power.path_asymptotic (m : ℕ) (hm : 2 ≤ m) :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n))) ~[atTop] fun n =>
+    ↑m ^ (n + 1) / (2 * ↑n * (↑m - 1))
+ACPD.Power.uniform_path_density (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (n : ℕ) in atTop, ∀ (m : ℕ), 2 ≤ m → |normalizedDominationDensity (SimpleGraph.pathGraph m) n - 1| < δ
+ACPD.Power.varying_path_density (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+  Tendsto (fun n => normalizedDominationDensity (SimpleGraph.pathGraph (m n)) n) atTop (𝓝 1)
+ACPD.Power.varying_path_asymptotic (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph (m n)) n))) ~[atTop] fun n =>
+    ↑(m n) ^ (n + 1) / (2 * ↑n * (↑(m n) - 1))
+ACPD.Power.grid_lower_degree (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+  1 - 1 / (2 + ↑n * averageDegree (SimpleGraph.pathGraph m)) ≤ normalizedDominationDensity (SimpleGraph.pathGraph m) n
+'ACPD.Power.acpd_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_all_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.uniform_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.varying_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.varying_path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.grid_lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/GeneralAudit.lean
+ACPD.acpd {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.acpd_explicit {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+  Tendsto
+    (fun n =>
+      (1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card V))) * ↑(dominationNumber (boxPower G n)) /
+        ↑(Fintype.card V) ^ n)
+    atTop (𝓝 1)
+ACPD.dominationNumber_boxPower_asymptotic {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  (he : 0 < G.edgeSet.ncard) :
+  (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.General.supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] : General.Supply F
+ACPD.General.Frame.choose_both {F K : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [CharP F 2] {τ ξ : ℝ} (hm : 3 ≤ Fintype.card K) (ht₀ : 0 < τ) (ht : τ < 1) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    ∀ {R : Type} [inst : Field R] [inst_1 : Algebra F R] [inst_2 : Fintype R] [inst_3 : DecidableEq R]
+      (g : General.Frame F K R) (W₀ W : Finset R),
+      M₀ ≤ Fintype.card R →
+        W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊ →
+          W₀.card =
+              ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R) *
+                  (1 - General.markRate (Fintype.card K)) ^ (Fintype.card Fˣ - 1)⌋₊ →
+            ∀ {q : ℕ} [NeZero q] {A B C : Type} [inst_5 : Fintype A] [Nonempty A] [inst_7 : Fintype B] [Nonempty B]
+              [inst_9 : Fintype C] [Nonempty C] {f : A → Prop} {b : B → Prop}
+              {P : K × R → C → Finset (General.Token F q)},
+              𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K) →
+                𝔼 s, General.Tests.ind (b s) = 1 - General.ratio (Fintype.card K) τ →
+                  (∀ (j : K × R) (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P j s) = τ) →
+                    ∃ t₀,
+                      ∃ t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q)),
+                        g.goodHistories f b P W₀ W ξ t₀ t₁
+ACPD.General.Frame.freeze {F K A B C : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [Fintype A] [Nonempty A] [Fintype B] [Nonempty B] [Fintype C] [Nonempty C] {q : ℕ}
+  [NeZero q] {R : Type} [Field R] [Algebra F R] [Fintype R] [DecidableEq R] (g : General.Frame F K R) {f : A → Prop}
+  {b : B → Prop} {P : K × R → C → Finset (General.Token F q)} {τ ξ : ℝ} {W₀ W : Finset R} {r t₀ t₁ H : ℕ}
+  (hf : 𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K))
+  (hP : ∀ (j : K × R) (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P j s) = τ)
+  (hW : W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊) (hh : g.goodHistories f b P W₀ W ξ t₀ t₁)
+  (hsub : W₀ ⊆ W) (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (htime : t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q))) [CharP F 2] {D : ℝ}
+  (hcost :
+    General.debit (Fintype.card K) (Fintype.card Fˣ) (Fintype.card (General.Dir F K)) (Fintype.card R) τ ξ *
+          ↑(Fintype.card (K × R)) +
+        Real.exp ((↑(Fintype.card (General.Dir F K)) + 1) * ↑H) ≤
+      D * ↑(Fintype.card (K × R))) :
+  ∃ π,
+    τ * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q)) - General.envMean (g.moves q) π P +
+        ↑(Fintype.card Fˣ) * ↑q * General.queryCost π ≤
+      D * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q))
+ACPD.General.Frame.record_bound {F K R : Type} {q t₀ t₁ r : ℕ} [Field F] [AddCommGroup K] [Module F K] [Field R]
+  [Algebra F R] [Fintype K] [DecidableEq K] [NeZero q] [Fintype F] [DecidableEq F] [Fintype R] [DecidableEq R]
+  [CharP F 2] (g : General.Frame F K R) (u : General.Flags K R) (W₀ W : Finset R) (w₀ : General.Frame.History K R q t₀)
+  (w₁ : General.Frame.History K R q t₁) (U : General.Mask (K × R) F q) (hW : W₀ ⊆ W)
+  (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (Rpol : General.Policy F (K × R) (General.State K R q) q r)
+  (hc : ∀ (Y : General.State K R q), Rpol.color Y U = encode (g.paint u W₀ W w₀ w₁ U Y)) (X : General.State K R q) :
+  ∑ j, ↑(U j).card ≤
+    ↑(General.outcomes (g.moves q) Rpol X U).card +
+        ∑ j, ∑ c, g.loss u W₀ W w₀ w₁ U (j.1, c.1) (((g.moves q).act j c) X) +
+      ∑ o, g.duplicates u X o
+ACPD.General.Web.choose_packing_mean (d m : ℕ) (hm : 0 < m) (C : ℝ) {c ξ : ℝ} (hc : 0 < c) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    0 < H ∧
+      ∀ {X D K R S : Type} [inst : Zero R] [inst_1 : Zero K] [inst_2 : Fintype X] [inst_3 : Fintype D]
+        [inst_4 : Fintype K] [inst_5 : Fintype R] [inst_6 : Fintype S] [Nonempty S] [inst_8 : DecidableEq X]
+        [inst_9 : DecidableEq D] [inst_10 : DecidableEq K] [inst_11 : DecidableEq R] (W : General.Web X D R)
+        (P : S → X → Prop) (L : S → D → X → General.Shade K R → Prop),
+        Fintype.card D = d →
+          Fintype.card K = m →
+            M₀ ≤ Fintype.card R →
+              Fintype.card R ≤ Fintype.card X →
+                𝔼 y, 𝔼 σ, W.pointCost (P σ) (L σ) (c * ↑(Fintype.card R)) y ≤ C * ↑(Fintype.card R) →
+                  (∀ (a : D),
+                      𝔼 y, 𝔼 z, 𝔼 σ, W.lineCost (P σ) (L σ) (c * ↑(Fintype.card R)) a y z ≤ C * ↑(Fintype.card R)) →
+                    (𝔼 σ, 𝔼 w, 𝔼 y, if P σ y ∧ W.pick (P σ) (L σ) w y = none then 1 else 0) ≤ ξ
+ACPD.General.Labels.targets {V F : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype V] [Nonempty V]
+  {G : SimpleGraph V} {b : ℕ} (hs : General.Supply F) (p : V ↪ F) (hμ : 0 < averageDegree G) (hb : 0 < b) {δ : ℝ}
+  (hδ : 0 < δ) (hδ' : δ ≤ averageDegree G) :
+  ∀ᶠ (k : ℕ) in atTop, General.Labels.Target F G (b * Fintype.card F ^ k) (averageDegree G - δ) (averageDegree G + δ)
+ACPD.General.prefix_of_supply {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V}
+  (hs : ∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] [CharP F 2], General.Supply F)
+  (hμ : 0 < averageDegree G) : Power.PrefixSupply G
+ACPD.Power.acpd_of_prefix {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (hμ : 0 < averageDegree G)
+  (h : Power.PrefixSupply G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+'ACPD.acpd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_boxPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.choose_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Web.choose_packing_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Labels.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.prefix_of_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/MixedAudit.lean
+ACPD.General.batch_supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] : ACPD.General.BatchSupply F
+ACPD.Mixed.uniform_prefix {η : ℝ} (hη : 0 < η) (hsmall : η < 1 / 4) : ∃ N, 0 < N ∧ ACPD.Mixed.Prefix η N
+ACPD.Mixed.demand_bound (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (R : ℝ),
+        1 ≤ R →
+          ∀ (L : List ACPD.Mixed.Factor),
+            ACPD.Mixed.Limited L R →
+              ∀ (D : ACPD.Mixed.Demand),
+                D.cost (ACPD.Mixed.Factor.chain L) ≤
+                  (1 + ε) / (1 + (ACPD.Mixed.Factor.chain L).mean) * D.mass +
+                    C * (R / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k * D.price
+ACPD.Mixed.reserve_limited (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (R : ℝ),
+        1 ≤ R →
+          ∀ (L : List ACPD.Mixed.Factor),
+            ACPD.Mixed.Limited L R →
+              ∀ (B : ACPD.Mixed.Factor),
+                ((ACPD.Mixed.Factor.chain L).box B).frac ≤
+                  (1 + ε) / (1 + (ACPD.Mixed.Factor.chain L).mean) +
+                    C * (R / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k * B.frac
+ACPD.Mixed.uniform_chain_scale (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (D : ℝ),
+        1 ≤ D →
+          ∀ (L : List ACPD.Mixed.Factor),
+            (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ D) →
+              (1 + (ACPD.Mixed.Factor.chain L).mean) * (D / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k < δ →
+                |(ACPD.Mixed.Factor.chain L).density - 1| < ε
+ACPD.Mixed.varying_chain_scale.{u_1} {ι : Type u_1} {l : Filter ι} (H : ι → List ACPD.Mixed.Factor) (D : ι → ℝ) (k : ℕ)
+  (hD : ∀ᶠ (n : ι) in l, 1 ≤ D n) (hc : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, ∀ (x : A.V), A.deg x ≤ D n)
+  (hs :
+    Filter.Tendsto
+      (fun n => (1 + (ACPD.Mixed.Factor.chain (H n)).mean) * (D n / (1 + (ACPD.Mixed.Factor.chain (H n)).mean)) ^ k) l
+      (nhds 0)) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).density) l (nhds 1)
+ACPD.Mixed.uniform_mixed_density (D ε : ℝ) (hD : 1 ≤ D) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (A : I → ACPD.Mixed.Factor),
+        (∀ (i : I) (x : (A i).V), (A i).deg x ≤ D) →
+          M ≤ ∑ i, (A i).mean →
+            |(1 + ∑ i, (A i).mean) * ↑(ACPD.dominationNumber (ACPD.Mixed.Factor.bundle A).G) /
+                    ∏ i, ↑(Fintype.card (A i).V) -
+                  1| <
+              ε
+ACPD.Mixed.varying_mixed_density.{u_1} {ι : Type u_1} {l : Filter ι} {I : ι → Type} [(n : ι) → Fintype (I n)]
+  [(n : ι) → DecidableEq (I n)] (A : (n : ι) → I n → ACPD.Mixed.Factor) (D : ℝ) (hD : 1 ≤ D)
+  (hc : ∀ᶠ (n : ι) in l, ∀ (i : I n) (x : (A n i).V), (A n i).deg x ≤ D)
+  (hm : Filter.Tendsto (fun n => ∑ i, (A n i).mean) l Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, (A n i).mean) * ↑(ACPD.dominationNumber (ACPD.Mixed.Factor.bundle (A n)).G) /
+        ∏ i, ↑(Fintype.card (A n i).V))
+    l (nhds 1)
+ACPD.Mixed.fixed_power {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+  Filter.Tendsto (ACPD.normalizedDominationDensity G) Filter.atTop (nhds 1)
+ACPD.Mixed.fixed_asymptotic {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) (he : 0 < G.edgeSet.ncard) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.dominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.Mixed.uniform_grid_density (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (I : Type) [inst : Fintype I] (m : I → ℕ),
+      N ≤ Fintype.card I →
+        (∀ (i : I), 2 ≤ m i) →
+          |(1 + ∑ i, 2 * (↑(m i) - 1) / ↑(m i)) * ↑(ACPD.dominationNumber (ACPD.Mixed.gridGraph m)) / ∏ i, ↑(m i) - 1| <
+            ε
+ACPD.Mixed.varying_grid_density {I : ℕ → Type} [(n : ℕ) → Fintype (I n)] (m : (n : ℕ) → I n → ℕ)
+  (hm : ∀ (n : ℕ) (i : I n), 2 ≤ m n i) (hn : Filter.Tendsto (fun n => Fintype.card (I n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, 2 * (↑(m n i) - 1) / ↑(m n i)) * ↑(ACPD.dominationNumber (ACPD.Mixed.gridGraph (m n))) / ∏ i, ↑(m n i))
+    Filter.atTop (nhds 1)
+ACPD.Mixed.uniform_hamming_density (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (q : ℕ), 2 ≤ q → |(1 + ↑n * (↑q - 1)) * ↑(ACPD.dominationNumber (ACPD.boxPower ⊤ n)) / ↑q ^ n - 1| < ε
+ACPD.Mixed.varying_hamming_density (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
+  Filter.Tendsto (fun n => (1 + ↑n * (↑(q n) - 1)) * ↑(ACPD.dominationNumber (ACPD.boxPower ⊤ n)) / ↑(q n) ^ n)
+    Filter.atTop (nhds 1)
+ACPD.Mixed.uniform_mixed_hamming_density (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (I : Type) [inst : Fintype I] (q : I → ℕ),
+        (∀ (i : I), 0 < q i) →
+          (∀ (i : I), K * (↑(q i) - 1) ≤ ∑ j, (↑(q j) - 1)) →
+            |(1 + ∑ i, (↑(q i) - 1)) * ↑(ACPD.dominationNumber (ACPD.Mixed.hammingGraph q)) / ∏ i, ↑(q i) - 1| < ε
+ACPD.Mixed.varying_mixed_hamming_density {I : ℕ → Type} [(n : ℕ) → Fintype (I n)] (q : (n : ℕ) → I n → ℕ)
+  (hq : ∀ (n : ℕ) (i : I n), 0 < q n i)
+  (hsmall :
+    Filter.Tendsto (fun n => ↑(Finset.univ.sup fun i => q n i - 1) / ∑ i, (↑(q n i) - 1)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto
+    (fun n => (1 + ∑ i, (↑(q n i) - 1)) * ↑(ACPD.dominationNumber (ACPD.Mixed.hammingGraph (q n))) / ∏ i, ↑(q n i))
+    Filter.atTop (nhds 1)
+'ACPD.General.batch_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.demand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.reserve_limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_chain_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_chain_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_grid_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_grid_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_mixed_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_mixed_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/ExtremalAudit.lean
+ACPD.Mixed.uniform_upper (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    0 < T ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        T ≤ (ACPD.Mixed.Factor.chain L).mean →
+          ∀ (R : ℝ),
+            1 ≤ R →
+              ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
+                (ACPD.Mixed.Factor.chain L).density ≤ (1 + ε) * ACPD.Mixed.upperModel (ACPD.Mixed.Factor.chain L).mean R
+ACPD.Mixed.uniform_lower (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        T ≤ (ACPD.Mixed.Factor.chain L).mean →
+          ∀ (s : ℝ),
+            0 ≤ s →
+              ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean →
+                (1 - ε) * ACPD.Mixed.lowerModel s ≤ (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.uniform_suprema (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (R : ℝ),
+              1 ≤ R →
+                (1 - ε) * ACPD.Mixed.upperModel μ R ≤ sSup (ACPD.Mixed.capRange μ ↑⌊R⌋₊) ∧
+                  sSup (ACPD.Mixed.capRange μ ↑⌊R⌋₊) ≤ sSup (ACPD.Mixed.momentRange μ R) ∧
+                    sSup (ACPD.Mixed.momentRange μ R) ≤ (1 + ε) * ACPD.Mixed.upperModel μ R
+ACPD.Mixed.uniform_infimum (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (s : ℝ),
+              0 ≤ s →
+                (1 - ε) * ACPD.Mixed.lowerModel s ≤ sInf (ACPD.Mixed.momentRange μ (1 + s)) ∧
+                  sInf (ACPD.Mixed.momentRange μ (1 + s)) ≤ (1 + ε) * ACPD.Mixed.lowerModel s
+ACPD.Mixed.moment_supremum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (R : ι → ℝ) (hr : ∀ᶠ (n : ι) in l, 1 ≤ R n) :
+  Filter.Tendsto (fun n => sSup (ACPD.Mixed.momentRange (μ n) (R n)) / (1 + (1 + μ n) * Real.exp (-(μ n / R n)))) l
+    (nhds 1)
+ACPD.Mixed.moment_infimum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (s : ι → ℝ) (hs : ∀ᶠ (n : ι) in l, 0 ≤ s n) :
+  Filter.Tendsto (fun n => sInf (ACPD.Mixed.momentRange (μ n) (1 + s n)) / ACPD.Mixed.lowerModel (s n)) l (nhds 1)
+ACPD.Mixed.cap_supremum.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (D : ι → ℕ) (hd : ∀ᶠ (n : ι) in l, 1 ≤ D n) :
+  Filter.Tendsto (fun n => sSup (ACPD.Mixed.capRange (μ n) ↑(D n)) / (1 + (1 + μ n) * Real.exp (-(μ n / ↑(D n))))) l
+    (nhds 1)
+ACPD.Mixed.cap_threshold.{u_1} {ι : Type u_1} {l : Filter ι} (μ : ι → ℝ) (D : ι → ℕ)
+  (hm : Filter.Tendsto μ l Filter.atTop) (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n))
+  (hd : ∀ᶠ (n : ι) in l, 1 ≤ D n) :
+  ACPD.Mixed.UniformLimit (fun n => ACPD.Mixed.capRange (μ n) ↑(D n)) l ↔
+    Filter.Tendsto (fun n => μ n / ↑(D n) - Real.log (1 + μ n)) l Filter.atTop
+ACPD.Mixed.moment_threshold.{u_1} {ι : Type u_1} {l : Filter ι} (μ s : ι → ℝ) (hm : Filter.Tendsto μ l Filter.atTop)
+  (hq : ∀ᶠ (n : ι) in l, ACPD.Mixed.RationalRate (μ n)) (hs : ∀ᶠ (n : ι) in l, 0 ≤ s n) :
+  ACPD.Mixed.UniformLimit (fun n => ACPD.Mixed.momentRange (μ n) (1 + s n)) l ↔ Filter.Tendsto s l (nhds 0)
+ACPD.Mixed.clique_extremal_strong {Λ : ℝ} {D : ℕ} (h : ACPD.Mixed.RationalRate Λ) (hD : 1 ≤ D) (δ : ℝ) (hδ : 0 < δ) :
+  ∃ L,
+    (ACPD.Mixed.Factor.chain L).mean = Λ ∧
+      (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ ↑D) ∧
+        (1 + Λ) * Real.exp (-Λ / ↑D) + (1 - Real.exp (-Λ / ↑D)) ^ 2 - δ ≤ (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.star_extremal (ε : ℝ) (he : 0 < ε) :
+  ∃ T,
+    1 ≤ T ∧
+      ∀ (μ : ℝ),
+        T ≤ μ →
+          ACPD.Mixed.RationalRate μ →
+            ∀ (s : ℝ), 0 ≤ s → ∃ d ∈ ACPD.Mixed.momentRange μ (1 + s), d ≤ (1 + ε) * ACPD.Mixed.lowerModel s
+ACPD.Mixed.Factor.laplace_chain_le {L : List ACPD.Mixed.Factor} {R p : ℝ} (hR : 0 < R) (hp : 0 ≤ p)
+  (h : ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean) :
+  (ACPD.Mixed.Factor.chain L).laplace p ≤ Real.exp (-(1 - Real.exp (-p * R)) * (ACPD.Mixed.Factor.chain L).mean / R)
+ACPD.Mixed.Factor.density_expo (ε : ℝ) (he : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (θ : ℝ),
+        0 < θ →
+          θ < 1 / 8 →
+            ∀ (R : ℝ),
+              1 ≤ R →
+                ∀ (L : List ACPD.Mixed.Factor),
+                  ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
+                    have t := 1 + (ACPD.Mixed.Factor.chain L).mean;
+                    have K := t / R;
+                    (2 / θ) ^ 2 ≤ K →
+                      (ACPD.Mixed.Factor.chain L).density ≤
+                        (1 + ε) / (1 - 2 * θ) + C / K + K ^ 2 * Real.exp (-(θ ^ 2 / 2) * K) +
+                          t * Real.exp (-(ACPD.Mixed.Factor.chain L).mean / R) * Real.exp (K * Real.exp (-K))
+ACPD.Mixed.Factor.lower_density_bulk (L : List ACPD.Mixed.Factor) {s h c : ℝ} (_hs : 0 ≤ s)
+  (hE : ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean) (hh : 0 < h) (hc : 2 ≤ c) :
+  (1 + (ACPD.Mixed.Factor.chain L).mean) / (1 + (ACPD.Mixed.Factor.chain L).mean + 2 * h) *
+      (2 / c * (1 - 2 * ACPD.Mixed.Factor.energy L / h ^ 2) -
+        (1 + s * (ACPD.Mixed.Factor.chain L).mean) / ((1 + (ACPD.Mixed.Factor.chain L).mean) * c ^ 2)) ≤
+    (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.Factor.lower_density_moment (L : List ACPD.Mixed.Factor) {s : ℝ} (hs : 0 ≤ s)
+  (hE : ACPD.Mixed.Factor.energy L ≤ (1 + s) * (ACPD.Mixed.Factor.chain L).mean) :
+  (1 + (ACPD.Mixed.Factor.chain L).mean) /
+      (1 + (ACPD.Mixed.Factor.chain L).mean + s * (ACPD.Mixed.Factor.chain L).mean) ≤
+    (ACPD.Mixed.Factor.chain L).density
+ACPD.Mixed.Factor.frac_mark_box (A B : ACPD.Mixed.Factor) {p a b : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : 0 ≤ a)
+  (hb : 0 ≤ b)
+  (h :
+    ∀ (T : Finset B.V),
+      (ACPD.Mixed.reserve B T).cost A ≤ a * (ACPD.Mixed.reserve B T).mass + b * (ACPD.Mixed.reserve B T).price) :
+  (A.box B).frac ≤ a + b * p + p * ((1 - p) * B.laplace p) + (1 - p) * A.laplace p * ((1 - p) * B.laplace p)
+'ACPD.Mixed.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_suprema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.cap_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.cap_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.clique_extremal_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.star_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.laplace_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.density_expo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.lower_density_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.lower_density_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.frac_mark_box' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/SurplusAudit.lean
+ACPD.Mixed.Factor.lower_density_surplus_delta (L : List ACPD.Mixed.Factor) {δ : ℝ} (hδ : 0 < δ) :
+  1 - 8 / δ ^ 2 * (ACPD.Mixed.Factor.energy L / (1 + (ACPD.Mixed.Factor.chain L).mean) ^ 2) ≤
+    (1 + δ) * (ACPD.Mixed.Factor.chain L).density +
+      ACPD.Mixed.Factor.totalSurplus L ((1 + δ) * (1 + (ACPD.Mixed.Factor.chain L).mean))
+ACPD.Mixed.Factor.surplus_spec (A : ACPD.Mixed.Factor) (r : ℝ) :
+  ∃ S, (↑(A.openSet S).card - r * ↑S.card) / ↑(Fintype.card A.V) = A.surplus r
+ACPD.Mixed.Factor.split_surplus (L : List ACPD.Mixed.Factor) (r : ℝ) {D b : ℝ} {N : ℕ} (hL : ∀ A ∈ L, A.mean ≤ D)
+  (hb : 0 < b) (hN : 0 < N) (h : ↑N * (b + D) ≤ (ACPD.Mixed.Factor.chain L).mean) (hD : 0 ≤ D) :
+  ∃ U S,
+    L.Perm (U ++ S) ∧
+      b ≤ (ACPD.Mixed.Factor.chain S).mean ∧
+        (ACPD.Mixed.Factor.chain S).mean ≤ b + D ∧
+          ACPD.Mixed.Factor.totalSurplus S r * ↑N ≤ ACPD.Mixed.Factor.totalSurplus L r
+ACPD.Mixed.Factor.residual (A : ACPD.Mixed.Factor) (S : Finset A.V) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
+  (hp : A.mass (A.openSet S) < 1) :
+  ∃ B,
+    B.second ≤ A.second / (1 - ρ) ∧
+      A.mean ≤ B.mean + 2 / ρ * √(A.mass (A.openSet S) * A.second) ∧
+        ∀ (P Q Z : ACPD.Mixed.Factor) (T : Finset Z.V),
+          (ACPD.Mixed.reserve Z T).cost (P.box (A.box Q)) ≤
+            A.mass S + (1 - A.mass (A.openSet S)) * (ACPD.Mixed.reserve Z T).cost (P.box (B.box Q))
+ACPD.Mixed.residual_product (L : List ACPD.Mixed.Factor) {a ρ r M : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
+  (ha : 0 < a) (hM : 0 ≤ M) :
+  ∃ T q,
+    0 ≤ q ∧
+      q ≤ Real.exp (-min M (ACPD.Mixed.Factor.totalSurplus L r)) ∧
+        ACPD.Mixed.Factor.energy T ≤ ACPD.Mixed.Factor.energy L / (1 - ρ) ∧
+          (ACPD.Mixed.Factor.chain L).mean ≤
+              (ACPD.Mixed.Factor.chain T).mean + a * ACPD.Mixed.Factor.energy L + (M + 1) / (a * ρ ^ 2) ∧
+            ∀ (Z : ACPD.Mixed.Factor) (V : Finset Z.V),
+              r * (ACPD.Mixed.reserve Z V).cost (ACPD.Mixed.Factor.chain L) ≤
+                1 - q + q * r * (ACPD.Mixed.reserve Z V).cost (ACPD.Mixed.Factor.chain T)
+ACPD.Mixed.Savings.bound (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 16) :
+  ∃ C,
+    0 < C ∧
+      ∀ (M : ℝ),
+        0 ≤ M →
+          ∀ (N : ℕ),
+            0 < N →
+              4 * ↑N * θ ≤ 1 →
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    ∀ (R : ℝ),
+                      1 ≤ R →
+                        ∀ (L : List ACPD.Mixed.Factor),
+                          ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
+                            have t := 1 + (ACPD.Mixed.Factor.chain L).mean;
+                            have K := t / R;
+                            have H := ACPD.Mixed.Factor.totalSurplus L ((1 + δ) * t);
+                            ((4 * M + 5) / θ) ^ 2 ≤ K →
+                              (ACPD.Mixed.Factor.chain L).density ≤
+                                1 - δ / (1 + δ) * (1 - Real.exp (-min M (H * (↑N - 1) / ↑N))) + 8 * θ + C / K +
+                                    K ^ 2 * Real.exp (-(θ ^ 2 / 2) * K) +
+                                  t * Real.exp (-(ACPD.Mixed.Factor.chain L).mean / R) * Real.exp (K * Real.exp (-K))
+ACPD.Mixed.Budget.savings.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} {R : ι → ℝ}
+  (h : ACPD.Mixed.Budget L R l) {δ ε : ℝ} (hδ : 0 < δ) (he : 0 < ε) :
+  ∀ᶠ (n : ι) in l,
+    (ACPD.Mixed.Factor.chain (L n)).density ≤ 1 - δ / (1 + δ) * (1 - Real.exp (-ACPD.Mixed.excessAt (L n) δ)) + ε
+ACPD.Mixed.surplus_criterion.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} {R : ι → ℝ}
+  (h : ACPD.Mixed.Budget L R l) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
+    ∀ (δ : ℝ), 0 < δ → Filter.Tendsto (fun n => ACPD.Mixed.excessAt (L n) δ) l (nhds 0)
+ACPD.Mixed.surplus_criterion_energy.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor}
+  (hm : Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).mean) l Filter.atTop)
+  (hc :
+    Filter.Tendsto
+      (fun n =>
+        (ACPD.Mixed.Factor.chain (L n)).mean ^ 2 / ACPD.Mixed.Factor.energy (L n) -
+          Real.log (1 + (ACPD.Mixed.Factor.chain (L n)).mean))
+      l Filter.atTop) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
+    ∀ (δ : ℝ),
+      0 < δ →
+        Filter.Tendsto
+          (fun n => ACPD.Mixed.Factor.totalSurplus (L n) ((1 + δ) * (1 + (ACPD.Mixed.Factor.chain (L n)).mean))) l
+          (nhds 0)
+'ACPD.Mixed.Factor.lower_density_surplus_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.surplus_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.split_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.residual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Savings.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Budget.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.surplus_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.surplus_criterion_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/ConnectedAudit.lean
+ACPD.Mixed.connectedDominationNumber_spec {V : Type} {G : SimpleGraph V} [Finite V] (hG : G.Connected) :
+  ∃ S, ACPD.Mixed.IsConnectedDominatingSet G S ∧ S.card = ACPD.Mixed.connectedDominationNumber G
+ACPD.Mixed.dominationNumber_le_connected {V : Type} {G : SimpleGraph V} [Finite V] (hG : G.Connected) :
+  ACPD.dominationNumber G ≤ ACPD.Mixed.connectedDominationNumber G
+ACPD.Mixed.connectedDominationNumber_box_le {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} [Fintype V] [Fintype W]
+  (hG : G.Connected) (hH : H.Connected) :
+  ACPD.Mixed.connectedDominationNumber (G □ H) ≤ ACPD.dominationNumber G * Fintype.card W + Fintype.card V
+ACPD.Mixed.Factor.connectedFrac_sublist {L : List ACPD.Mixed.Factor} {w : ℝ} (hc : ∀ A ∈ L, A.G.Connected)
+  (hm : ∀ A ∈ L, A.mean ≤ w) (hw : 1 ≤ w) (ht : 8 * w ≤ 1 + (ACPD.Mixed.Factor.chain L).mean) :
+  ∃ X,
+    X.Sublist L ∧
+      (ACPD.Mixed.Factor.chain L).mean ≤ (ACPD.Mixed.Factor.chain X).mean + 4 * w ∧
+        (ACPD.Mixed.Factor.chain L).connectedFrac ≤ (ACPD.Mixed.Factor.chain X).frac + 1 / w ^ 2
+ACPD.Mixed.uniform_connected_chain_density (D ε : ℝ) (hD : 1 ≤ D) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        (∀ A ∈ L, A.G.Connected) →
+          (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ D) →
+            M ≤ (ACPD.Mixed.Factor.chain L).mean → |(ACPD.Mixed.Factor.chain L).connectedDensity - 1| < ε
+ACPD.Mixed.varying_connected_chain_density.{u_1} {ι : Type u_1} {l : Filter ι} (H : ι → List ACPD.Mixed.Factor) (D : ℝ)
+  (hD : 1 ≤ D) (hc : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, A.G.Connected)
+  (hd : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, ∀ (x : A.V), A.deg x ≤ D)
+  (hm : Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).mean) l Filter.atTop) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).connectedDensity) l (nhds 1)
+ACPD.Mixed.connected_bundle {I : Type} [Fintype I] [DecidableEq I] (A : I → ACPD.Mixed.Factor)
+  (hc : ∀ (i : I), (A i).G.Connected) : (ACPD.Mixed.Factor.bundle A).G.Connected
+ACPD.Mixed.uniform_connected_mixed_density (D ε : ℝ) (hD : 1 ≤ D) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (A : I → ACPD.Mixed.Factor),
+        (∀ (i : I), (A i).G.Connected) →
+          (∀ (i : I) (x : (A i).V), (A i).deg x ≤ D) →
+            M ≤ ∑ i, (A i).mean →
+              |(1 + ∑ i, (A i).mean) * ↑(ACPD.Mixed.connectedDominationNumber (ACPD.Mixed.Factor.bundle A).G) /
+                      ∏ i, ↑(Fintype.card (A i).V) -
+                    1| <
+                ε
+ACPD.Mixed.varying_connected_mixed_density.{u_1} {ι : Type u_1} {l : Filter ι} {I : ι → Type} [(n : ι) → Fintype (I n)]
+  [(n : ι) → DecidableEq (I n)] (A : (n : ι) → I n → ACPD.Mixed.Factor) (D : ℝ) (hD : 1 ≤ D)
+  (hc : ∀ᶠ (n : ι) in l, ∀ (i : I n), (A n i).G.Connected)
+  (hd : ∀ᶠ (n : ι) in l, ∀ (i : I n) (x : (A n i).V), (A n i).deg x ≤ D)
+  (hm : Filter.Tendsto (fun n => ∑ i, (A n i).mean) l Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, (A n i).mean) * ↑(ACPD.Mixed.connectedDominationNumber (ACPD.Mixed.Factor.bundle (A n)).G) /
+        ∏ i, ↑(Fintype.card (A n i).V))
+    l (nhds 1)
+ACPD.Mixed.connected_boxPower {V : Type} (G : SimpleGraph V) (hc : G.Connected) (n : ℕ) : (ACPD.boxPower G n).Connected
+ACPD.Mixed.fixed_connected_power {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) :
+  Filter.Tendsto (ACPD.Mixed.normalizedConnectedDominationDensity G) Filter.atTop (nhds 1)
+ACPD.Mixed.connected_equivalent_domination {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.Mixed.connectedDominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(ACPD.dominationNumber (ACPD.boxPower G n))
+ACPD.Mixed.fixed_connected_asymptotic {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected)
+  (he : 0 < G.edgeSet.ncard) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.Mixed.connectedDominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+'ACPD.Mixed.connectedDominationNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.dominationNumber_le_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connectedDominationNumber_box_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.connectedFrac_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_connected_chain_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_connected_chain_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_connected_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_connected_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_boxPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_connected_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.connected_equivalent_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_connected_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -DwarningAsError=true verification/independent/ACPDGeneralIntegrity.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDGeneralProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDIndependentGraphProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDIndependentProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDMixedProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/ACPDPowerProbe.lean
++ lake env lean -DwarningAsError=true verification/independent/acpd-independent-word-test.lean
+Public statements, axiom reports and independent checks passed.
++ lake env lean -DwarningAsError=true verification/Replay.lean
++ lake env lean --run verification/Replay.lean
+90 roots, 59100 declarations including dependencies.
+Axiom propext
+Axiom Classical.choice
+Axiom Quot.sound
+Verified ACPD.acpd_pathGraph_three
+Verified ACPD.dominationNumber_pathPower_asymptotic
+Verified ACPD.pathGraph_three_asymptotic
+Verified ACPD.averageDegree_eq_mean
+Verified ACPD.dominationNumber_pathPower
+Verified ACPD.dominationNumber_spec
+Verified ACPD.acpd_p3
+Verified ACPD.acpd_p3_ratio
+Verified ACPD.gamma_p3_asymptotic
+Verified ACPD.gamma_lower
+Verified ACPD.frozen_supply
+Verified ACPD.Packing.System.small_population
+Verified ACPD.Power.acpd_bipartite
+Verified ACPD.Power.acpd_connected_bipartite
+Verified ACPD.Power.bipartite_asymptotic
+Verified ACPD.Power.acpd_tree
+Verified ACPD.Power.dominationNumber_lower
+Verified ACPD.Power.acpd_path
+Verified ACPD.Power.path_density_limit
+Verified ACPD.Power.path_asymptotic
+Verified ACPD.Power.uniform_path_density
+Verified ACPD.Power.varying_path_density
+Verified ACPD.Power.varying_path_asymptotic
+Verified ACPD.Power.grid_lower_degree
+Verified ACPD.acpd
+Verified ACPD.acpd_explicit
+Verified ACPD.dominationNumber_boxPower_asymptotic
+Verified ACPD.General.supply
+Verified ACPD.General.Frame.choose_both
+Verified ACPD.General.Frame.freeze
+Verified ACPD.General.Frame.record_bound
+Verified ACPD.General.Web.choose_packing_mean
+Verified ACPD.General.Labels.targets
+Verified ACPD.General.prefix_of_supply
+Verified ACPD.Power.acpd_of_prefix
+Verified ACPD.Power.acpd_all_bipartite
+Verified ACPD.General.batch_supply
+Verified ACPD.Mixed.uniform_prefix
+Verified ACPD.Mixed.demand_bound
+Verified ACPD.Mixed.reserve_limited
+Verified ACPD.Mixed.uniform_chain_scale
+Verified ACPD.Mixed.varying_chain_scale
+Verified ACPD.Mixed.uniform_mixed_density
+Verified ACPD.Mixed.varying_mixed_density
+Verified ACPD.Mixed.fixed_power
+Verified ACPD.Mixed.fixed_asymptotic
+Verified ACPD.Mixed.uniform_grid_density
+Verified ACPD.Mixed.varying_grid_density
+Verified ACPD.Mixed.uniform_hamming_density
+Verified ACPD.Mixed.varying_hamming_density
+Verified ACPD.Mixed.uniform_mixed_hamming_density
+Verified ACPD.Mixed.varying_mixed_hamming_density
+Verified ACPD.Mixed.uniform_upper
+Verified ACPD.Mixed.uniform_lower
+Verified ACPD.Mixed.uniform_suprema
+Verified ACPD.Mixed.uniform_infimum
+Verified ACPD.Mixed.moment_supremum
+Verified ACPD.Mixed.moment_infimum
+Verified ACPD.Mixed.cap_supremum
+Verified ACPD.Mixed.cap_threshold
+Verified ACPD.Mixed.moment_threshold
+Verified ACPD.Mixed.clique_extremal_strong
+Verified ACPD.Mixed.star_extremal
+Verified ACPD.Mixed.Factor.laplace_chain_le
+Verified ACPD.Mixed.Factor.density_expo
+Verified ACPD.Mixed.Factor.lower_density_bulk
+Verified ACPD.Mixed.Factor.lower_density_moment
+Verified ACPD.Mixed.Factor.frac_mark_box
+Verified ACPD.Mixed.Factor.lower_density_surplus_delta
+Verified ACPD.Mixed.Factor.surplus_spec
+Verified ACPD.Mixed.Factor.split_surplus
+Verified ACPD.Mixed.Factor.residual
+Verified ACPD.Mixed.residual_product
+Verified ACPD.Mixed.Savings.bound
+Verified ACPD.Mixed.Budget.savings
+Verified ACPD.Mixed.surplus_criterion
+Verified ACPD.Mixed.surplus_criterion_energy
+Verified ACPD.Mixed.connectedDominationNumber_spec
+Verified ACPD.Mixed.dominationNumber_le_connected
+Verified ACPD.Mixed.connectedDominationNumber_box_le
+Verified ACPD.Mixed.Factor.connectedFrac_sublist
+Verified ACPD.Mixed.uniform_connected_chain_density
+Verified ACPD.Mixed.varying_connected_chain_density
+Verified ACPD.Mixed.connected_bundle
+Verified ACPD.Mixed.uniform_connected_mixed_density
+Verified ACPD.Mixed.varying_connected_mixed_density
+Verified ACPD.Mixed.connected_boxPower
+Verified ACPD.Mixed.fixed_connected_power
+Verified ACPD.Mixed.connected_equivalent_domination
+Verified ACPD.Mixed.fixed_connected_asymptotic
+Fresh kernel replay passed.
++ lake env leanchecker -v ACPD Power General Mixed
+leanchecker passed for all 209 modules.

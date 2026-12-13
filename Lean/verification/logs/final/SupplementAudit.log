@@ -1,0 +1,130 @@
+ACPD.Mixed.image_repetitions {X E : Type} [Fintype X] [Fintype E] [DecidableEq X] [DecidableEq E] [AddCommGroup E]
+  (S : Finset X) :
+  ↑S.card ≤ (Finset.univ.expect fun φ => ↑(Finset.image φ S).card) + ↑S.card * (↑S.card - 1) / (2 * ↑(Fintype.card E))
+ACPD.Mixed.Label.start_five {H : ACPD.Mixed.Factor} (F : Type) [Field F] [Fintype F] [DecidableEq F] {b : ℕ} [NeZero b]
+  (ha : H.admissible b) : ACPD.Mixed.HasLabel H F b ((1 - 5 / ↑(Fintype.card F)) * ↑b)
+ACPD.Mixed.uniform_reduction (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] {σ β : ℝ} (hσ : 0 < σ)
+  (hβ : 0 < β) (hβ' : β < 1) :
+  ∃ J J' α,
+    0 < J ∧
+      0 < J' ∧
+        0 < α ∧
+          α < 1 ∧
+            ↑J' ≤ (1 - α) * ↑J ∧
+              ∀ (L : ℕ),
+                0 < L →
+                  ∀ (τ : ℝ),
+                    0 < τ →
+                      τ ≤ 1 - β →
+                        ∀ (B : Fin J → ACPD.Mixed.Factor),
+                          (∀ (j : Fin J), ACPD.Mixed.HasLabel (B j) F L (τ * (↑(Fintype.card Fˣ) * ↑L))) →
+                            ACPD.Mixed.HasLabel (ACPD.Mixed.Factor.bundle B) F (J' * L)
+                              ((τ - σ * α) * (↑J * (↑(Fintype.card Fˣ) * ↑L)))
+ACPD.Mixed.prescribed_suffixes (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (D : ℝ),
+        1 ≤ D →
+          ∀ (L : List ACPD.Mixed.Factor),
+            ACPD.Mixed.Limited L D →
+              ∀ (B : ACPD.Mixed.Factor) (S : Finset B.V),
+                ((ACPD.Mixed.Factor.chain L).box B).coverFraction (Finset.univ ×ˢ S) ≤
+                  (1 + ε) / (1 + (ACPD.Mixed.Factor.chain L).mean) * (↑S.card / ↑(Fintype.card B.V)) +
+                    C * (D / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k * B.coverFraction S
+ACPD.Mixed.finite_cap (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (D : ℝ),
+        1 ≤ D →
+          ∀ (L : List ACPD.Mixed.Factor),
+            (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ D) →
+              (1 + (ACPD.Mixed.Factor.chain L).mean) / (1 + (ACPD.Mixed.Factor.chain L).mean + D) ≤
+                  (ACPD.Mixed.Factor.chain L).density ∧
+                (ACPD.Mixed.Factor.chain L).density ≤
+                  1 + ε + C * (1 + (ACPD.Mixed.Factor.chain L).mean) * (D / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k
+ACPD.Mixed.hamming_small_max.{u_1} {ι : Type u_1} {l : Filter ι} {I : ι → Type} [(n : ι) → Fintype (I n)]
+  (q : (n : ι) → I n → ℕ) (hq : ∀ (n : ι) (i : I n), 0 < q n i)
+  (hsmall : Filter.Tendsto (fun n => ↑(Finset.univ.sup fun i => q n i - 1) / (1 + ∑ i, (↑(q n i) - 1))) l (nhds 0)) :
+  Filter.Tendsto
+    (fun n => (1 + ∑ i, (↑(q n i) - 1)) * ↑(ACPD.dominationNumber (ACPD.Mixed.hammingGraph (q n))) / ∏ i, ↑(q n i)) l
+    (nhds 1)
+ACPD.Mixed.gap_criterion.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor}
+  (h :
+    Filter.Tendsto
+      (fun n =>
+        (ACPD.Mixed.Factor.chain (L n)).mean ^ 2 / ACPD.Mixed.Factor.energy (L n) -
+          Real.log (1 + (ACPD.Mixed.Factor.chain (L n)).mean))
+      l Filter.atTop) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
+    ∀ (δ : ℝ), 0 < δ → Filter.Tendsto (fun n => ACPD.Mixed.surplusAt (L n) δ) l (nhds 0)
+ACPD.Mixed.Factor.clark_suen (A B : ACPD.Mixed.Factor) :
+  ACPD.dominationNumber A.G * ACPD.dominationNumber B.G ≤ 2 * ACPD.dominationNumber (A.box B).G
+ACPD.Mixed.Factor.improve_chain (L : List ACPD.Mixed.Factor) (hm : 0 < (ACPD.Mixed.Factor.chain L).mean)
+  (ht : 7 / 8 < (ACPD.Mixed.Factor.chain L).frac) :
+  ∃ K,
+    (ACPD.Mixed.Factor.chain K).mean = (ACPD.Mixed.Factor.chain L).mean ∧
+      ACPD.Mixed.Factor.energy K = ACPD.Mixed.Factor.energy L ∧
+        (∀ (D : ℝ), 0 ≤ D → (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ D) → ∀ B ∈ K, ∀ (y : B.V), B.deg y ≤ D) ∧
+          (ACPD.Mixed.Factor.chain L).density < (ACPD.Mixed.Factor.chain K).density
+ACPD.Mixed.sSup_capRange_notMem {μ : ℝ} {D : ℕ} (hq : ACPD.Mixed.RationalRate μ) (hm : 0 < μ) (hd : 8 * μ ≤ ↑D) :
+  sSup (ACPD.Mixed.capRange μ ↑D) ∉ ACPD.Mixed.capRange μ ↑D
+ACPD.Mixed.sSup_momentRange_notMem {μ R : ℝ} (hq : ACPD.Mixed.RationalRate μ) (hm : 0 < μ) (hr : 8 * μ ≤ ↑⌊R⌋₊) :
+  sSup (ACPD.Mixed.momentRange μ R) ∉ ACPD.Mixed.momentRange μ R
+ACPD.Mixed.Cube.six : 4 * ACPD.Mixed.Cube.g 6 < 1
+ACPD.Mixed.Cube.doubled (n : ℕ) : 2 * ACPD.Mixed.Cube.g (2 * n + 1) ≤ ACPD.Mixed.Cube.g n
+ACPD.Mixed.strict_cube (n : ℕ) (h : 3 ≤ n) :
+  ACPD.dominationNumber (ACPD.boxPower ⊤ n) < ACPD.dominationNumber (ACPD.boxPower ⊤ (n + 1))
+ACPD.Mixed.moment_minimizer_saturates {μ R : ℝ} (hμ : 3 < μ) {L : List ACPD.Mixed.Factor}
+  (hm : (ACPD.Mixed.Factor.chain L).mean = μ) (hE : ACPD.Mixed.Factor.energy L ≤ R * μ)
+  (hmin : (ACPD.Mixed.Factor.chain L).density = sInf (ACPD.Mixed.momentRange μ R)) : ACPD.Mixed.Factor.energy L = R * μ
+ACPD.Mixed.moment_inf_not_mem_irrational {μ R : ℝ} (hμ : 3 < μ) (hR : Irrational R) :
+  sInf (ACPD.Mixed.momentRange μ R) ∉ ACPD.Mixed.momentRange μ R
+ACPD.Mixed.degree_tail_limsup.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} [l.NeBot]
+  (hm : Filter.Tendsto (fun i => (ACPD.Mixed.Factor.chain (L i)).mean) l Filter.atTop)
+  (ht :
+    Filter.Tendsto
+      (fun D => Filter.limsup (fun i => ACPD.Mixed.Factor.degreeTail (L i) D / (ACPD.Mixed.Factor.chain (L i)).mean) l)
+      Filter.atTop (nhds 0)) :
+  Filter.limsup (fun i => (ACPD.Mixed.Factor.chain (L i)).density) l ≤ 1
+ACPD.Mixed.neighbor_jump_liminf.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor}
+  (hm : Filter.Tendsto (fun i => (ACPD.Mixed.Factor.chain (L i)).mean) l Filter.atTop)
+  (hj :
+    ∀ (δ : ℝ),
+      0 < δ →
+        Filter.Tendsto
+          (fun i =>
+            Finset.univ.expect fun x =>
+              if δ < ACPD.Mixed.Factor.wordJump (L i) x / (ACPD.Mixed.Factor.chain (L i)).mean then 1 else 0)
+          l (nhds 0)) :
+  1 ≤ Filter.liminf (fun i => ↑(ACPD.Mixed.Factor.chain (L i)).density) l
+ACPD.Mixed.uniform_moment_density {p : ℝ} (hp : 0 < p) (C ε : ℝ) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (L : List ACPD.Mixed.Factor),
+        M ≤ (ACPD.Mixed.Factor.chain L).mean →
+          ACPD.Mixed.Factor.degreeMoment L (2 + p) ≤ C * (ACPD.Mixed.Factor.chain L).mean →
+            |(ACPD.Mixed.Factor.chain L).density - 1| < ε
+ACPD.Mixed.varying_moment_density.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} {p C : ℝ}
+  (hp : 0 < p) (hm : Filter.Tendsto (fun i => (ACPD.Mixed.Factor.chain (L i)).mean) l Filter.atTop)
+  (h : ∀ᶠ (i : ι) in l, ACPD.Mixed.Factor.degreeMoment (L i) (2 + p) ≤ C * (ACPD.Mixed.Factor.chain (L i)).mean) :
+  Filter.Tendsto (fun i => (ACPD.Mixed.Factor.chain (L i)).density) l (nhds 1)
+'ACPD.Mixed.image_repetitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Label.start_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.prescribed_suffixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.finite_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.hamming_small_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.gap_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.clark_suen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Factor.improve_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.sSup_capRange_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.sSup_momentRange_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Cube.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Cube.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.strict_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_minimizer_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.moment_inf_not_mem_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.degree_tail_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.neighbor_jump_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_moment_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_moment_density' depends on axioms: [propext, Classical.choice, Quot.sound]

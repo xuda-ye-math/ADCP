@@ -1,0 +1,88 @@
+Power.acpd_path : ∀ (m : ℕ), 2 ≤ m → Tendsto (normalizedDominationDensity (pathGraph m)) atTop (𝓝 1)
+Power.path_asymptotic : ∀ (m : ℕ),
+  2 ≤ m → (fun n => ↑(dominationNumber (boxPower (pathGraph m) n))) ~[atTop] fun n => ↑m ^ (n + 1) / (2 * ↑n * (↑m - 1))
+@Power.acpd_bipartite : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nonempty V],
+  G.IsBipartite → Power.NoIsolates G → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+@Power.bipartite_asymptotic : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nonempty V],
+  G.IsBipartite →
+    Power.NoIsolates G →
+      (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+        ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+@Power.acpd_connected_bipartite : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nontrivial V],
+  G.IsBipartite → G.Connected → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+@Power.acpd_tree : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nontrivial V],
+  G.IsTree → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+'ACPD.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.lift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.prefix_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.density_upper_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_of_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_average_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPowerAudit.treeLeading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPowerAudit.pathRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+positive control found ACPD.acpd_p3 and ACPD.frozen_supply under ACPD.acpd_pathGraph_three
+ACPD.Power.acpd_path: 731 project declarations; required chain present, P3 absent
+ACPD.Power.path_density_limit: 740 project declarations; required chain present, P3 absent
+project modules for path_asymptotic: [ACPD.Aggregate,
+ ACPD.Blocks,
+ ACPD.Cone,
+ ACPD.ConeModel,
+ ACPD.Degree,
+ ACPD.Drift,
+ ACPD.Estimates,
+ ACPD.Existence,
+ ACPD.First,
+ ACPD.Frozen,
+ ACPD.Geometry,
+ ACPD.GraphModel,
+ ACPD.GraphTheorem,
+ ACPD.History,
+ ACPD.LocalCode,
+ ACPD.Packing,
+ ACPD.PackingBound,
+ ACPD.Palette,
+ ACPD.PaletteGain,
+ ACPD.PaletteRule,
+ ACPD.Parameters,
+ ACPD.PrimaryMean,
+ ACPD.Process,
+ ACPD.RowMean,
+ ACPD.Run,
+ ACPD.Schedule,
+ ACPD.Selection,
+ ACPD.Virtual,
+ Power.Basic,
+ Power.Bipartite,
+ Power.Bridge,
+ Power.Cover,
+ Power.Iteration,
+ Power.Lift,
+ Power.Lower,
+ Power.Path,
+ Power.Product,
+ Power.Repair,
+ ACPD.Degree.Local,
+ ACPD.Degree.Tests,
+ ACPD.Degree.Variance,
+ ACPD.Drift.Neighbors]
+declarations from ACPD.GraphTheorem: [ACPD.averageDegree,
+ ACPD.averageDegree_eq_mean,
+ ACPD.normalizedDominationDensity,
+ ACPD.averageDegree._proof_1,
+ ACPD.averageDegree.eq_1,
+ ACPD.normalizedDominationDensity._proof_1,
+ ACPD.normalizedDominationDensity.eq_1]
+ACPD.Power.path_asymptotic: 741 project declarations; required chain present, P3 absent
+ACPD.Power.acpd_bipartite: 730 project declarations; required chain present, P3 absent
+ACPD.Power.bipartite_asymptotic: 733 project declarations; required chain present, P3 absent
+ACPD.Power.acpd_connected_bipartite: 731 project declarations; required chain present, P3 absent
+ACPD.Power.acpd_tree: 732 project declarations; required chain present, P3 absent

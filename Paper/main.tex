@@ -1,0 +1,95 @@
+\documentclass{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[amsmath,thmmarks,framed]{ntheorem}
+\usepackage{authblk}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage[section]{placeins}
+\usepackage[hyphens]{url}
+\AtBeginDocument{\def\UrlBigBreaks{\do\/\do\-\do\.}\def\UrlBreaks{\do\/\do\-\do\.}\def\UrlNoBreaks{\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}}
+\Urlmuskip=0mu plus 1mu
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+\usepackage[colorlinks=true,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Asymptotic domination in Cartesian products of graphs},
+  pdfauthor={Xuda Ye}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theorembodyfont{\normalfont}
+\newtheorem{remark}{Remark}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill$\square$\parfillskip=0pt\finalhyphendemerits=0\par\medskip}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\title{Asymptotic Domination in Cartesian Products of Graphs}
+\author{Xuda Ye}
+\affil{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the domination number $\gamma(H)$ of a Cartesian product $H = G_1 \square \cdots \square G_n$ of finite simple graphs with total average degree $\Lambda = \sum_{i=1}^n \bar{d}(G_i)$ is uniformly asymptotic to its sphere-covering scale whenever the factor maximum degrees are uniformly bounded and $\Lambda \to \infty$:
+\begin{equation*}
+  \frac{(1 + \Lambda)\gamma(H)}{\card{V(H)}} \longrightarrow 1.
+\end{equation*}
+This determines the asymptotic domination number of every fixed graph power, and the underlying prefix--suffix bound yields asymptotically optimal radius-one covering codes uniformly over all alphabet sizes $q \Ge 2$ as the code length $n \to \infty$, including non-prime powers. For growing factor degrees, we determine sharp uniform asymptotics for the extremal densities under a second-moment bound and, under a second-moment gap, characterize when the normalized density tends to one, whereas varying connected base graphs can realize any prescribed sequence of nonnegative densities up to a vanishing error.
+
+\medskip
+\noindent\textbf{Keywords:} domination number, Cartesian product of graphs, covering codes, non-prime-power alphabets, hypergraph matching, Lean~4.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 05C69, 05C76, 94B05, 05D40.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/matching}
+\input{sections/compression}
+\input{sections/products}
+\input{sections/extrema}
+\input{sections/criterion}
+\input{sections/examples}
+
+\appendix
+\input{sections/verification}
+\FloatBarrier
+
+\bibliographystyle{plainnat}
+{\setlength{\bibsep}{3.5pt plus 0.5pt}\interlinepenalty=10000
+\bibliography{references}}
+\end{document}

@@ -1,0 +1,113 @@
+ACPD.General.batch_supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] : ACPD.General.BatchSupply F
+ACPD.Mixed.uniform_prefix {η : ℝ} (hη : 0 < η) (hsmall : η < 1 / 4) : ∃ N, 0 < N ∧ ACPD.Mixed.Prefix η N
+ACPD.Mixed.demand_bound (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (R : ℝ),
+        1 ≤ R →
+          ∀ (L : List ACPD.Mixed.Factor),
+            ACPD.Mixed.Limited L R →
+              ∀ (D : ACPD.Mixed.Demand),
+                D.cost (ACPD.Mixed.Factor.chain L) ≤
+                  (1 + ε) / (1 + (ACPD.Mixed.Factor.chain L).mean) * D.mass +
+                    C * (R / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k * D.price
+ACPD.Mixed.reserve_limited (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (R : ℝ),
+        1 ≤ R →
+          ∀ (L : List ACPD.Mixed.Factor),
+            ACPD.Mixed.Limited L R →
+              ∀ (B : ACPD.Mixed.Factor),
+                ((ACPD.Mixed.Factor.chain L).box B).frac ≤
+                  (1 + ε) / (1 + (ACPD.Mixed.Factor.chain L).mean) +
+                    C * (R / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k * B.frac
+ACPD.Mixed.uniform_chain_scale (ε : ℝ) (he : 0 < ε) (k : ℕ) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (D : ℝ),
+        1 ≤ D →
+          ∀ (L : List ACPD.Mixed.Factor),
+            (∀ A ∈ L, ∀ (x : A.V), A.deg x ≤ D) →
+              (1 + (ACPD.Mixed.Factor.chain L).mean) * (D / (1 + (ACPD.Mixed.Factor.chain L).mean)) ^ k < δ →
+                |(ACPD.Mixed.Factor.chain L).density - 1| < ε
+ACPD.Mixed.varying_chain_scale.{u_1} {ι : Type u_1} {l : Filter ι} (H : ι → List ACPD.Mixed.Factor) (D : ι → ℝ) (k : ℕ)
+  (hD : ∀ᶠ (n : ι) in l, 1 ≤ D n) (hc : ∀ᶠ (n : ι) in l, ∀ A ∈ H n, ∀ (x : A.V), A.deg x ≤ D n)
+  (hs :
+    Filter.Tendsto
+      (fun n => (1 + (ACPD.Mixed.Factor.chain (H n)).mean) * (D n / (1 + (ACPD.Mixed.Factor.chain (H n)).mean)) ^ k) l
+      (nhds 0)) :
+  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (H n)).density) l (nhds 1)
+ACPD.Mixed.uniform_mixed_density (D ε : ℝ) (hD : 1 ≤ D) (he : 0 < ε) :
+  ∃ M,
+    0 < M ∧
+      ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (A : I → ACPD.Mixed.Factor),
+        (∀ (i : I) (x : (A i).V), (A i).deg x ≤ D) →
+          M ≤ ∑ i, (A i).mean →
+            |(1 + ∑ i, (A i).mean) * ↑(ACPD.dominationNumber (ACPD.Mixed.Factor.bundle A).G) /
+                    ∏ i, ↑(Fintype.card (A i).V) -
+                  1| <
+              ε
+ACPD.Mixed.varying_mixed_density.{u_1} {ι : Type u_1} {l : Filter ι} {I : ι → Type} [(n : ι) → Fintype (I n)]
+  [(n : ι) → DecidableEq (I n)] (A : (n : ι) → I n → ACPD.Mixed.Factor) (D : ℝ) (hD : 1 ≤ D)
+  (hc : ∀ᶠ (n : ι) in l, ∀ (i : I n) (x : (A n i).V), (A n i).deg x ≤ D)
+  (hm : Filter.Tendsto (fun n => ∑ i, (A n i).mean) l Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, (A n i).mean) * ↑(ACPD.dominationNumber (ACPD.Mixed.Factor.bundle (A n)).G) /
+        ∏ i, ↑(Fintype.card (A n i).V))
+    l (nhds 1)
+ACPD.Mixed.fixed_power {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+  Filter.Tendsto (ACPD.normalizedDominationDensity G) Filter.atTop (nhds 1)
+ACPD.Mixed.fixed_asymptotic {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) (he : 0 < G.edgeSet.ncard) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.dominationNumber (ACPD.boxPower G n))) fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.Mixed.uniform_grid_density (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (I : Type) [inst : Fintype I] (m : I → ℕ),
+      N ≤ Fintype.card I →
+        (∀ (i : I), 2 ≤ m i) →
+          |(1 + ∑ i, 2 * (↑(m i) - 1) / ↑(m i)) * ↑(ACPD.dominationNumber (ACPD.Mixed.gridGraph m)) / ∏ i, ↑(m i) - 1| <
+            ε
+ACPD.Mixed.varying_grid_density {I : ℕ → Type} [(n : ℕ) → Fintype (I n)] (m : (n : ℕ) → I n → ℕ)
+  (hm : ∀ (n : ℕ) (i : I n), 2 ≤ m n i) (hn : Filter.Tendsto (fun n => Fintype.card (I n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto
+    (fun n =>
+      (1 + ∑ i, 2 * (↑(m n i) - 1) / ↑(m n i)) * ↑(ACPD.dominationNumber (ACPD.Mixed.gridGraph (m n))) / ∏ i, ↑(m n i))
+    Filter.atTop (nhds 1)
+ACPD.Mixed.uniform_hamming_density (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (q : ℕ), 2 ≤ q → |(1 + ↑n * (↑q - 1)) * ↑(ACPD.dominationNumber (ACPD.boxPower ⊤ n)) / ↑q ^ n - 1| < ε
+ACPD.Mixed.varying_hamming_density (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
+  Filter.Tendsto (fun n => (1 + ↑n * (↑(q n) - 1)) * ↑(ACPD.dominationNumber (ACPD.boxPower ⊤ n)) / ↑(q n) ^ n)
+    Filter.atTop (nhds 1)
+ACPD.Mixed.uniform_mixed_hamming_density (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (I : Type) [inst : Fintype I] (q : I → ℕ),
+        (∀ (i : I), 0 < q i) →
+          (∀ (i : I), K * (↑(q i) - 1) ≤ ∑ j, (↑(q j) - 1)) →
+            |(1 + ∑ i, (↑(q i) - 1)) * ↑(ACPD.dominationNumber (ACPD.Mixed.hammingGraph q)) / ∏ i, ↑(q i) - 1| < ε
+ACPD.Mixed.varying_mixed_hamming_density {I : ℕ → Type} [(n : ℕ) → Fintype (I n)] (q : (n : ℕ) → I n → ℕ)
+  (hq : ∀ (n : ℕ) (i : I n), 0 < q n i)
+  (hsmall :
+    Filter.Tendsto (fun n => ↑(Finset.univ.sup fun i => q n i - 1) / ∑ i, (↑(q n i) - 1)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto
+    (fun n => (1 + ∑ i, (↑(q n i) - 1)) * ↑(ACPD.dominationNumber (ACPD.Mixed.hammingGraph (q n))) / ∏ i, ↑(q n i))
+    Filter.atTop (nhds 1)
+'ACPD.General.batch_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.demand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.reserve_limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_chain_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_chain_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_mixed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.fixed_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_grid_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_grid_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_mixed_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_mixed_hamming_density' depends on axioms: [propext, Classical.choice, Quot.sound]

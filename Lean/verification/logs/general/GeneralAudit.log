@@ -1,0 +1,95 @@
+ACPD.acpd {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.acpd_explicit {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V) :
+  Tendsto
+    (fun n =>
+      (1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card V))) * ↑(dominationNumber (boxPower G n)) /
+        ↑(Fintype.card V) ^ n)
+    atTop (𝓝 1)
+ACPD.dominationNumber_boxPower_asymptotic {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  (he : 0 < G.edgeSet.ncard) :
+  (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+    ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+ACPD.General.supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] : General.Supply F
+ACPD.General.Frame.choose_both {F K A B C : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [Fintype A] [Nonempty A] [Fintype B] [Nonempty B] [Fintype C] [Nonempty C] {q : ℕ}
+  [NeZero q] [CharP F 2] {τ ξ : ℝ} {f : A → Prop} {b : B → Prop} {P : C → Finset (General.Token F q)}
+  (hm : 3 ≤ Fintype.card K) (ht₀ : 0 < τ) (ht : τ < 1)
+  (hf : 𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K))
+  (hb : 𝔼 s, General.Tests.ind (b s) = 1 - General.ratio (Fintype.card K) τ)
+  (hP : ∀ (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P s) = τ) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    ∀ {R : Type} [inst : Field R] [inst_1 : Algebra F R] [inst_2 : Fintype R] [inst_3 : DecidableEq R]
+      (g : General.Frame F K R) (W₀ W : Finset R),
+      M₀ ≤ Fintype.card R →
+        W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊ →
+          W₀.card =
+              ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R) *
+                  (1 - General.markRate (Fintype.card K)) ^ (Fintype.card Fˣ - 1)⌋₊ →
+            ∃ t₀, ∃ t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q)), g.goodHistories f b P W₀ W ξ t₀ t₁
+ACPD.General.Frame.freeze {F K A B C : Type} [Field F] [AddCommGroup K] [Module F K] [Fintype K] [DecidableEq K]
+  [Fintype F] [DecidableEq F] [Fintype A] [Nonempty A] [Fintype B] [Nonempty B] [Fintype C] [Nonempty C] {q : ℕ}
+  [NeZero q] {R : Type} [Field R] [Algebra F R] [Fintype R] [DecidableEq R] (g : General.Frame F K R) {f : A → Prop}
+  {b : B → Prop} {P : C → Finset (General.Token F q)} {τ ξ : ℝ} {W₀ W : Finset R} {r t₀ t₁ H : ℕ}
+  (hf : 𝔼 s, General.Tests.ind (f s) = General.markRate (Fintype.card K))
+  (hP : ∀ (e : General.Token F q), 𝔼 s, General.Tests.ind (e ∈ P s) = τ)
+  (hW : W.card = ⌊General.ratio (Fintype.card K) τ * ↑(Fintype.card R)⌋₊) (hh : g.goodHistories f b P W₀ W ξ t₀ t₁)
+  (hsub : W₀ ⊆ W) (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (htime : t₁ ≤ H * (Fintype.card K * Fintype.card (General.State K R q))) [CharP F 2] {D : ℝ}
+  (hcost :
+    General.debit (Fintype.card K) (Fintype.card Fˣ) (Fintype.card (General.Dir F K)) (Fintype.card R) τ ξ *
+          ↑(Fintype.card (K × R)) +
+        Real.exp ((↑(Fintype.card (General.Dir F K)) + 1) * ↑H) ≤
+      D * ↑(Fintype.card (K × R))) :
+  ∃ π,
+    τ * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q)) - General.expected (g.moves q) π P +
+        ↑(Fintype.card Fˣ) * ↑q * General.queryCost π ≤
+      D * (↑(Fintype.card (K × R)) * (↑(Fintype.card Fˣ) * ↑q))
+ACPD.General.Frame.record_bound {F K R : Type} {q t₀ t₁ r : ℕ} [Field F] [AddCommGroup K] [Module F K] [Field R]
+  [Algebra F R] [Fintype K] [DecidableEq K] [NeZero q] [Fintype F] [DecidableEq F] [Fintype R] [DecidableEq R]
+  [CharP F 2] (g : General.Frame F K R) (u : General.Flags K R) (W₀ W : Finset R) (w₀ : General.Frame.History K R q t₀)
+  (w₁ : General.Frame.History K R q t₁) (U : General.Mask (K × R) F q) (hW : W₀ ⊆ W)
+  (encode : General.Paint K R q → Fin r) (henc : Set.InjOn encode {z | z.2.1 ∈ W})
+  (Rpol : General.Policy F (K × R) (General.State K R q) q r)
+  (hc : ∀ (Y : General.State K R q), Rpol.color Y U = encode (g.paint u W₀ W w₀ w₁ U Y)) (X : General.State K R q) :
+  ∑ j, ↑(U j).card ≤
+    ↑(General.outcomes (g.moves q) Rpol X U).card +
+        ∑ j, ∑ c, g.loss u W₀ W w₀ w₁ U (j.1, c.1) (((g.moves q).act j c) X) +
+      ∑ o, g.duplicates u X o
+ACPD.General.Web.choose_packing_mean (d m : ℕ) (hm : 0 < m) (C : ℝ) {c ξ : ℝ} (hc : 0 < c) (hξ : 0 < ξ) :
+  ∃ H M₀,
+    0 < H ∧
+      ∀ {X D K R S : Type} [inst : Zero R] [inst_1 : Zero K] [inst_2 : Fintype X] [inst_3 : Fintype D]
+        [inst_4 : Fintype K] [inst_5 : Fintype R] [inst_6 : Fintype S] [Nonempty S] [inst_8 : DecidableEq X]
+        [inst_9 : DecidableEq D] [inst_10 : DecidableEq K] [inst_11 : DecidableEq R] (W : General.Web X D R)
+        (P : S → X → Prop) (L : S → D → X → General.Shade K R → Prop),
+        Fintype.card D = d →
+          Fintype.card K = m →
+            M₀ ≤ Fintype.card R →
+              Fintype.card R ≤ Fintype.card X →
+                𝔼 y, 𝔼 σ, W.pointCost (P σ) (L σ) (c * ↑(Fintype.card R)) y ≤ C * ↑(Fintype.card R) →
+                  (∀ (a : D),
+                      𝔼 y, 𝔼 z, 𝔼 σ, W.lineCost (P σ) (L σ) (c * ↑(Fintype.card R)) a y z ≤ C * ↑(Fintype.card R)) →
+                    (𝔼 σ, 𝔼 w, 𝔼 y, if P σ y ∧ W.pick (P σ) (L σ) w y = none then 1 else 0) ≤ ξ
+ACPD.General.Labels.targets {V F : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype V] [Nonempty V]
+  {G : SimpleGraph V} {b : ℕ} (hs : General.Supply F) (p : V ↪ F) (hμ : 0 < averageDegree G) (hb : 0 < b) {δ : ℝ}
+  (hδ : 0 < δ) (hδ' : δ ≤ averageDegree G) :
+  ∀ᶠ (k : ℕ) in atTop, General.Labels.Target F G (b * Fintype.card F ^ k) (averageDegree G - δ) (averageDegree G + δ)
+ACPD.General.prefix_of_supply {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V}
+  (hs : ∀ (F : Type) [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] [CharP F 2], General.Supply F)
+  (hμ : 0 < averageDegree G) : Power.PrefixSupply G
+ACPD.Power.acpd_of_prefix {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (hμ : 0 < averageDegree G)
+  (h : Power.PrefixSupply G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+ACPD.Power.acpd_all_bipartite {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (h : G.IsBipartite) :
+  Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+'ACPD.acpd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_boxPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.choose_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Frame.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Web.choose_packing_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.Labels.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.General.prefix_of_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Power.acpd_all_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]

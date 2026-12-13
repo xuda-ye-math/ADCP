@@ -1,0 +1,21 @@
+@ACPD.acpd : ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  Tendsto (ACPD.normalizedDominationDensity G) atTop (𝓝 1)
+@ACPD.acpd_explicit : ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  Tendsto
+    (fun n =>
+      (1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card V))) * ↑(ACPD.dominationNumber (ACPD.boxPower G n)) /
+        ↑(Fintype.card V) ^ n)
+    atTop (𝓝 1)
+@ACPD.dominationNumber_boxPower_asymptotic : ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  0 < G.edgeSet.ncard →
+    (fun n => ↑(ACPD.dominationNumber (ACPD.boxPower G n))) ~[atTop] fun n =>
+      ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+'ACPD.acpd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_boxPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.min_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.normalized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.leading_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralProbe.normalizations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

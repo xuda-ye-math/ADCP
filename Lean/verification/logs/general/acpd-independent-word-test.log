@@ -1,0 +1,157 @@
+@[reducible] def ACPD.Word : ℕ → Type :=
+fun n => Fin n → Fin 3
+def ACPD.Adj : {n : ℕ} → ACPD.Word n → ACPD.Word n → Prop :=
+fun {n} x y => ∃ i, (x i = 1 ↔ y i ≠ 1) ∧ ∀ (j : Fin n), j ≠ i → x j = y j
+def ACPD.Touch : {n : ℕ} → ACPD.Word n → ACPD.Word n → Prop :=
+fun {n} x y => x = y ∨ ACPD.Adj x y
+def ACPD.Dominates : {n : ℕ} → Finset (ACPD.Word n) → Prop :=
+fun {n} S => ∀ (x : ACPD.Word n), ∃ y ∈ S, ACPD.Touch x y
+def ACPD.gamma : ℕ → ℕ :=
+fun n => Nat.find (ACPD.domExists n)
+def ACPD.density : ℕ → ℝ :=
+fun n => (1 + 4 * ↑n / 3) * ↑(ACPD.gamma n) / 3 ^ n
+theorem ACPD.acpd_p3 : Filter.Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(ACPD.gamma n) / 3 ^ n) Filter.atTop (nhds 1) :=
+ACPD.acpd_of_frozen ACPD.frozen_supply
+theorem ACPD.acpd_p3_ratio : Filter.Tendsto (fun n => 4 * ↑n * ↑(ACPD.gamma n) / 3 ^ (n + 1)) Filter.atTop (nhds 1) :=
+ACPD.ratio_of_acpd ACPD.acpd_p3
+ACPD.gamma_p3_asymptotic :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.gamma n)) fun n => 3 ^ (n + 1) / (4 * ↑n)
+def Asymptotics.IsEquivalent.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [NormedAddCommGroup β] → Filter α → (α → β) → (α → β) → Prop :=
+fun {α} {β} [NormedAddCommGroup β] l u v => (u - v) =o[l] v
+'ACPD.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_p3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACPD.acpd_p3 :
+  @Filter.Tendsto.{0, 0} Nat Real
+    (fun (n : Nat) =>
+      @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 4)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                (@Nat.cast.{0} Real Real.instNatCast n))
+              (@OfNat.ofNat.{0} Real (nat_lit 3)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))))
+          (@Nat.cast.{0} Real Real.instNatCast (ACPD.gamma n)))
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+          (@OfNat.ofNat.{0} Real (nat_lit 3)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          n))
+    (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (@nhds.{0} Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+ACPD.gamma_p3_asymptotic :
+  @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+    (fun (n : Nat) => @Nat.cast.{0} Real Real.instNatCast (ACPD.gamma n)) fun (n : Nat) =>
+    @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+        (@OfNat.ofNat.{0} Real (nat_lit 3)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfNat.ofNat.{0} Real (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+        (@Nat.cast.{0} Real Real.instNatCast n))
+'IndependentWordCheck.cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.zero_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentWordCheck.ratio_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported ACPD modules (45) [ACPD.Path,
+ ACPD.Repair,
+ ACPD.Lower,
+ ACPD.Bridge,
+ ACPD.Masked,
+ ACPD.Step,
+ ACPD.MaskedBounds,
+ ACPD.Iteration,
+ ACPD.Overlay,
+ ACPD.Virtual,
+ ACPD.Frozen,
+ ACPD.Blocks,
+ ACPD.LocalCode,
+ ACPD.Lift,
+ ACPD.LiftMean,
+ ACPD.StepRates,
+ ACPD.Seed,
+ ACPD.Main,
+ ACPD.Packing,
+ ACPD.History,
+ ACPD.Cone,
+ ACPD.Geometry,
+ ACPD.ConeModel,
+ ACPD.Palette,
+ ACPD.First,
+ ACPD.PaletteRule,
+ ACPD.PaletteGain,
+ ACPD.Degree.Variance,
+ ACPD.Degree.Tests,
+ ACPD.RowMean,
+ ACPD.Estimates,
+ ACPD.Aggregate,
+ ACPD.PrimaryMean,
+ ACPD.Degree.Local,
+ ACPD.Degree,
+ ACPD.Drift.Neighbors,
+ ACPD.Drift,
+ ACPD.Schedule,
+ ACPD.Process,
+ ACPD.PackingBound,
+ ACPD.Run,
+ ACPD.Selection,
+ ACPD.Parameters,
+ ACPD.Existence,
+ ACPD.Theorem]
+Module ConstantInfo count 1193, axiom/unsafe/partial/sorry/opaque flags [ACPD.Packing.target._unsafe_rec,
+ ACPD.Packing.System.play._unsafe_rec,
+ ACPD.Packing.System.picked._unsafe_rec,
+ ACPD.Packing.System.deps._unsafe_rec,
+ ACPD.Packing.System.choice._unsafe_rec]
+Additional name prefixes (0), first 20 []
+ACPD.gamma in ACPD.Path
+ACPD.acpd_p3 in ACPD.Theorem
+ACPD.acpd_p3_ratio in ACPD.Theorem
+ACPD.gamma_p3_asymptotic in ACPD.Theorem
+ACPD.frozen_supply in ACPD.Existence
+Nat.find in Mathlib.Data.Nat.Find
+Nat.instPreorder in Mathlib.Data.Nat.Basic
+Filter.Tendsto in Mathlib.Order.Filter.Defs
+Filter.atTop in Mathlib.Order.Filter.AtTopBot.Defs
+nhds in Mathlib.Topology.Defs.Filter
+Real.pseudoMetricSpace in Mathlib.Topology.MetricSpace.Pseudo.Defs
+Asymptotics.IsEquivalent in Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+SimpleGraph.pathGraph in Mathlib.Combinatorics.SimpleGraph.Hasse
+Nat.dist in Mathlib.Data.Nat.Dist
+Set.ncard in Mathlib.Data.Set.Card
+Metric.tendsto_atTop in Mathlib.Topology.MetricSpace.Pseudo.Defs
+ACPD.Packing.target._unsafe_rec axiom=false unsafe=false partial=true implementationOfSafeDefinition=true
+ACPD.Packing.System.play._unsafe_rec axiom=false unsafe=false partial=true implementationOfSafeDefinition=true
+ACPD.Packing.System.picked._unsafe_rec axiom=false unsafe=false partial=true implementationOfSafeDefinition=true
+ACPD.Packing.System.deps._unsafe_rec axiom=false unsafe=false partial=true implementationOfSafeDefinition=true
+ACPD.Packing.System.choice._unsafe_rec axiom=false unsafe=false partial=true implementationOfSafeDefinition=true
+Direct traversal: 33779 constants, axioms [propext, Quot.sound, Classical.choice], unsafe or partial []

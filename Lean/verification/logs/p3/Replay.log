@@ -1,0 +1,17 @@
+12 roots, 34149 declarations including dependencies.
+Axiom propext
+Axiom Classical.choice
+Axiom Quot.sound
+Verified ACPD.acpd_pathGraph_three
+Verified ACPD.dominationNumber_pathPower_asymptotic
+Verified ACPD.pathGraph_three_asymptotic
+Verified ACPD.averageDegree_eq_mean
+Verified ACPD.dominationNumber_pathPower
+Verified ACPD.dominationNumber_spec
+Verified ACPD.acpd_p3
+Verified ACPD.acpd_p3_ratio
+Verified ACPD.gamma_p3_asymptotic
+Verified ACPD.gamma_lower
+Verified ACPD.frozen_supply
+Verified ACPD.Packing.System.small_population
+Fresh kernel replay passed.

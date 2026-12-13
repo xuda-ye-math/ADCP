@@ -1,0 +1,34 @@
+ACPD.acpd_pathGraph_three : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph 3)) atTop (𝓝 1)
+ACPD.dominationNumber_pathPower_asymptotic :
+  (fun n => ↑(dominationNumber (pathPower n))) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.pathGraph_three_asymptotic :
+  (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph 3) n))) ~[atTop] fun n =>
+    ↑(Fintype.card (Fin 3)) ^ (n + 1) / (2 * ↑n * ↑(SimpleGraph.pathGraph 3).edgeSet.ncard)
+ACPD.acpd_p3 : Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(gamma n) / 3 ^ n) atTop (𝓝 1)
+ACPD.acpd_p3_ratio : Tendsto (fun n => 4 * ↑n * ↑(gamma n) / 3 ^ (n + 1)) atTop (𝓝 1)
+ACPD.gamma_p3_asymptotic : (fun n => ↑(gamma n)) ~[atTop] fun n => 3 ^ (n + 1) / (4 * ↑n)
+ACPD.gamma_lower (n : ℕ) : 3 ^ n / (2 + 4 * ↑n / 3) ≤ ↑(gamma n)
+ACPD.dominationNumber_pathPower (n : ℕ) : dominationNumber (pathPower n) = gamma n
+ACPD.wordIsoPathPower (n : ℕ) : wordGraph n ≃g pathPower n
+ACPD.averageDegree_eq_mean {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  averageDegree G = 𝔼 v, ↑(G.degree v)
+def ACPD.normalizedDominationDensity : {V : Type} → [Fintype V] → SimpleGraph V → ℕ → ℝ :=
+fun {V} [Fintype V] G n => (1 + ↑n * averageDegree G) * ↑(dominationNumber (boxPower G n)) / ↑(Fintype.card V) ^ n
+def ACPD.averageDegree : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G => 2 * ↑G.edgeSet.ncard / ↑(Fintype.card V)
+def ACPD.IsDominatingSet.{u_1} : {V : Type u_1} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => ⋃ y ∈ S, insert y (G.neighborSet y) = Set.univ
+def ACPD.dominationNumber.{u_1} : {V : Type u_1} → [Finite V] → SimpleGraph V → ℕ :=
+fun {V} [Finite V] G => sInf {k | ∃ S, IsDominatingSet G S ∧ S.card = k}
+'ACPD.acpd_pathGraph_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.pathGraph_three_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.averageDegree_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_pathPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.dominationNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.acpd_p3_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_p3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Packing.System.small_population' depends on axioms: [propext, Classical.choice, Quot.sound]

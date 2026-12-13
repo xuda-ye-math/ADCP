@@ -1,0 +1,165 @@
+ACPD.Mixed.Hubs.power_limit {A : ℕ → ACPD.Mixed.Factor} {C a c : ℝ} {b : ℕ → ℝ} (ha : 0 < a) (hC : 0 < C)
+  (hm : Filter.Tendsto (fun n => (A n).mean) Filter.atTop (nhds 2)) (he : ∀ᶠ (n : ℕ) in Filter.atTop, (A n).second ≤ C)
+  (hb : Filter.Tendsto (fun n => b n / ↑n) Filter.atTop (nhds (2 * a))) (T S : (n : ℕ) → Finset (A n).V)
+  (ht : Filter.Tendsto (fun n => ↑n * (A n).mass (T n)) Filter.atTop (nhds c))
+  (hd : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (x : (A n).V), (A n).deg x ≤ b n + 1)
+  (hj : ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (x y : (A n).V), (A n).G.Adj x y → ACPD.Mixed.Hubs.cut n < (A n).deg y → x ∈ T n)
+  (hp : Filter.Tendsto (fun n => ↑n * (A n).mass ((A n).openSet (S n))) Filter.atTop (nhds c))
+  (hs : ∀ᶠ (n : ℕ) in Filter.atTop, b n * (A n).mass (S n) ≤ (A n).mass ((A n).openSet (S n))) :
+  Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (A n).G n) Filter.atTop (nhds (ACPD.Mixed.Hubs.profile a c))
+ACPD.Mixed.varying_trees {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (m N : ℕ → ℕ)
+  (hm : Filter.Tendsto (fun n => ↑(m n) / ↑n) Filter.atTop (nhds (2 * a)))
+  (hN : Filter.Tendsto (fun n => ↑(N n) / (↑n * ↑(m n))) Filter.atTop (nhds (1 / c))) :
+  (∀ (n : ℕ), (ACPD.Mixed.Broom.tree (m n) (N n)).G.IsTree) ∧
+    (∀ᶠ (n : ℕ) in Filter.atTop,
+        Fintype.card (ACPD.Mixed.Broom.tree (m n) (N n)).V = N n ∧
+          (ACPD.Mixed.Broom.tree (m n) (N n)).deg (ACPD.Mixed.Broom.center (m n) (N n)) = ↑(m n)) ∧
+      (∃ B, 0 < B ∧ ∀ (n : ℕ), (ACPD.Mixed.Broom.tree (m n) (N n)).second ≤ B) ∧
+        Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Broom.tree (m n) (N n)).G n) Filter.atTop
+          (nhds (Real.exp (-c) + (1 - Real.exp (-c)) * min 1 (1 / a)))
+ACPD.Mixed.exists_varying_trees {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
+  ∃ G,
+    (∀ (n : ℕ), (G n).G.IsTree) ∧
+      (∃ B, 0 < B ∧ ∀ (n : ℕ), (G n).second ≤ B) ∧
+        Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (G n).G n) Filter.atTop
+          (nhds (Real.exp (-c) + (1 - Real.exp (-c)) * min 1 (1 / a)))
+ACPD.Mixed.positive_slack_necessary :
+  (∀ (n : ℕ), (ACPD.Mixed.Slack.graph n).G.IsTree) ∧
+    Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (ACPD.Mixed.Slack.rows n)).mean) Filter.atTop Filter.atTop ∧
+      Filter.Tendsto
+          (fun n =>
+            (ACPD.Mixed.Factor.chain (ACPD.Mixed.Slack.rows n)).mean ^ 2 /
+                ACPD.Mixed.Factor.energy (ACPD.Mixed.Slack.rows n) -
+              Real.log (1 + (ACPD.Mixed.Factor.chain (ACPD.Mixed.Slack.rows n)).mean))
+          Filter.atTop Filter.atTop ∧
+        (∀ (δ : ℝ), 0 < δ → ∀ᶠ (n : ℕ) in Filter.atTop, ACPD.Mixed.surplusAt (ACPD.Mixed.Slack.rows n) δ = 0) ∧
+          Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Slack.graph n).G n) Filter.atTop
+              (nhds 1) ∧
+            Filter.Tendsto (fun n => ACPD.Mixed.surplusAt (ACPD.Mixed.Slack.rows n) 0) Filter.atTop (nhds 1)
+ACPD.Mixed.zero_slack_criterion_fails :
+  ¬∀ (L : ℕ → List ACPD.Mixed.Factor),
+      Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).mean) Filter.atTop Filter.atTop →
+        Filter.Tendsto
+            (fun n =>
+              (ACPD.Mixed.Factor.chain (L n)).mean ^ 2 / ACPD.Mixed.Factor.energy (L n) -
+                Real.log (1 + (ACPD.Mixed.Factor.chain (L n)).mean))
+            Filter.atTop Filter.atTop →
+          Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) Filter.atTop (nhds 1) →
+            Filter.Tendsto (fun n => ACPD.Mixed.Factor.totalSurplus (L n) (1 + (ACPD.Mixed.Factor.chain (L n)).mean))
+              Filter.atTop (nhds 0)
+ACPD.Mixed.SameDegreeData.joint {W : Type} [Fintype W] {G H : SimpleGraph W} (h : ACPD.Mixed.SameDegreeData G H)
+  (i j : ℕ) :
+  {x | G.degree x = i ∧ ACPD.Mixed.largestNeighbor G x = j}.card =
+    {x | H.degree x = i ∧ ACPD.Mixed.largestNeighbor H x = j}.card
+ACPD.Mixed.equal_degree_data {a c : ℝ} (ha : 1 < a) (ha' : a < 2) (hc : 0 < c) :
+  (∀ (n : ℕ),
+      (ACPD.Mixed.Paired.Sizes.graphs a c false n).Connected ∧
+        (ACPD.Mixed.Paired.Sizes.graphs a c true n).Connected ∧
+          ACPD.Mixed.SameDegreeData (ACPD.Mixed.Paired.Sizes.graphs a c false n)
+            (ACPD.Mixed.Paired.Sizes.graphs a c true n)) ∧
+    Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Paired.Sizes.graphs a c false n) n)
+        Filter.atTop (nhds 1) ∧
+      Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Paired.Sizes.graphs a c true n) n)
+          Filter.atTop (nhds (Real.exp (-c) + (1 - Real.exp (-c)) / a)) ∧
+        Real.exp (-c) + (1 - Real.exp (-c)) / a < 1
+ACPD.Mixed.Bridge.connected (m : ℕ) [NeZero m] : (ACPD.Mixed.Bridge.joined m).Connected
+ACPD.Mixed.Bridge.average_eq (m : ℕ) [NeZero m] : ACPD.averageDegree (ACPD.Mixed.Bridge.joined m) = (↑m + 1) / 2
+ACPD.Mixed.Bridge.path_upper (m : ℕ) [NeZero m] (hm : 2 ≤ m) (n : ℕ) :
+  (ACPD.Mixed.Bridge.words (ACPD.Mixed.Bridge.path m) n).frac ≤ 1 / (2 * ↑n + 1) + 2 * ↑n / ↑m
+ACPD.Mixed.Bridge.lower_simple (m n : ℕ) (hm : 3 ≤ m) (hn : 1 ≤ n) :
+  1 - 2 / ↑n - 8 * (3 / 4) ^ n ≤ ACPD.Mixed.Bridge.centered m n
+ACPD.Mixed.Bridge.upper_simple {ε : ℝ} (he : 0 < ε) :
+  ∃ B,
+    ∀ (m n : ℕ),
+      2 ≤ m →
+        ACPD.Mixed.Bridge.centered m n ≤
+          (1 + ε) ^ 2 * (1 + 2 / (↑m - 1)) + B * ((↑n + 1) * (3 / 4) ^ n) + 2 * ((↑n ^ 2 + ↑n) * (1 / 2) ^ n)
+ACPD.Mixed.Bridge.bridge_density.{u_1} {ι : Type u_1} {l : Filter ι} {m n : ι → ℕ}
+  (hm : Filter.Tendsto m l Filter.atTop) (hn : Filter.Tendsto n l Filter.atTop) :
+  Filter.Tendsto
+    (fun a =>
+      ACPD.normalizedDominationDensity (ACPD.Mixed.Bridge.joined (m a)) (n a) -
+        (1 + ↑(n a) * (↑(m a) + 1) / 2) / (2 ^ n a * (2 * ↑(n a) + 1)))
+    l (nhds 1)
+ACPD.Mixed.Bridge.finite_iff {m : ℕ → ℕ} (hm : Filter.Tendsto m Filter.atTop Filter.atTop) (c : ℝ) :
+  Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Bridge.joined (m n)) n) Filter.atTop
+      (nhds (1 + c)) ↔
+    Filter.Tendsto (fun n => ↑(m n) / 2 ^ n) Filter.atTop (nhds (4 * c))
+ACPD.Mixed.Bridge.divergent_iff {m : ℕ → ℕ} (hm : Filter.Tendsto m Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (ACPD.Mixed.Bridge.joined (m n)) n) Filter.atTop
+      Filter.atTop ↔
+    Filter.Tendsto (fun n => ↑(m n) / 2 ^ n) Filter.atTop Filter.atTop
+ACPD.Mixed.Bridge.zero_surplus {m : ℕ → ℕ} [∀ (n : ℕ), NeZero (m n)] (hm : Filter.Tendsto m Filter.atTop Filter.atTop) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (δ : ℝ), 0 ≤ δ → ACPD.Mixed.surplusAt (ACPD.Mixed.Bridge.factors m n) δ = 0
+ACPD.Mixed.Bridge.energy_ratio {m : ℕ → ℕ} [∀ (n : ℕ), NeZero (m n)] (hm : Filter.Tendsto m Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => ACPD.Mixed.Factor.energy (ACPD.Mixed.Bridge.factors m n) / (↑n * ↑(m n) ^ 2)) Filter.atTop
+    (nhds (1 / 2))
+ACPD.Mixed.Bridge.gap_negative {m : ℕ → ℕ} [∀ (n : ℕ), NeZero (m n)] {b : ℝ} (hb : 0 < b)
+  (h : ∀ᶠ (n : ℕ) in Filter.atTop, b ≤ ↑(m n) / 2 ^ n) :
+  Filter.Tendsto
+    (fun n =>
+      (ACPD.Mixed.Factor.chain (ACPD.Mixed.Bridge.factors m n)).mean ^ 2 /
+          ACPD.Mixed.Factor.energy (ACPD.Mixed.Bridge.factors m n) -
+        Real.log (1 + (ACPD.Mixed.Factor.chain (ACPD.Mixed.Bridge.factors m n)).mean))
+    Filter.atTop Filter.atBot
+ACPD.Mixed.Bridge.limit_example (c : ℝ) (hc : 0 < c) :
+  ∃ A,
+    ACPD.Mixed.Bridge.Properties A ∧
+      Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (A n).G n) Filter.atTop (nhds (1 + c))
+ACPD.Mixed.Bridge.divergent_example :
+  ∃ A,
+    ACPD.Mixed.Bridge.Properties A ∧
+      Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (A n).G n) Filter.atTop Filter.atTop
+ACPD.Mixed.tree_limit {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1) :
+  ∃ G,
+    (∀ (n : ℕ), (G n).G.IsTree) ∧
+      (∀ (n : ℕ), n ≤ Fintype.card (G n).V) ∧
+        (∃ B, 0 < B ∧ ∀ (n : ℕ), (G n).second ≤ B) ∧
+          Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (G n).G n) Filter.atTop (nhds r)
+ACPD.Mixed.uniform_tree_approximation {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (r : ℝ), 0 ≤ r → r ≤ 1 → ∃ A, A.G.IsTree ∧ n ≤ Fintype.card A.V ∧ |ACPD.normalizedDominationDensity A.G n - r| < ε
+ACPD.Mixed.Bridge.uniform_bridge_approximation {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (r : ℝ),
+      1 ≤ r →
+        ∃ m,
+          n ≤ m ∧
+            (ACPD.Mixed.Bridge.joined m).Connected ∧
+              |ACPD.normalizedDominationDensity (ACPD.Mixed.Bridge.joined m) n - r| < ε
+ACPD.Mixed.uniform_connected_values {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (r : ℝ),
+      0 ≤ r →
+        ∃ A,
+          A.G.Connected ∧
+            max 2 n ≤ Fintype.card A.V ∧ (r ≤ 1 → A.G.IsTree) ∧ |ACPD.normalizedDominationDensity A.G n - r| < ε
+ACPD.Mixed.prescribed_connected_values (r : ℕ → ℝ) (hr : ∀ (n : ℕ), 0 ≤ r n) :
+  ∃ A,
+    (∀ (n : ℕ), (A n).G.Connected ∧ max 2 n ≤ Fintype.card (A n).V ∧ (r n ≤ 1 → (A n).G.IsTree)) ∧
+      Filter.Tendsto (fun n => ACPD.normalizedDominationDensity (A n).G n - r n) Filter.atTop (nhds 0)
+'ACPD.Mixed.Hubs.power_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.varying_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.exists_varying_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.positive_slack_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.zero_slack_criterion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.SameDegreeData.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.equal_degree_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.average_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.lower_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.upper_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.bridge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.divergent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.zero_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.energy_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.gap_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.limit_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.divergent_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.tree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_tree_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.Bridge.uniform_bridge_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.uniform_connected_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ACPD.Mixed.prescribed_connected_values' depends on axioms: [propext, Classical.choice, Quot.sound]
