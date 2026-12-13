@@ -1,12 +1,12 @@
 import General.Matching.Base
 
 /-!
-# Abstract parallel classes of lines (Section 4.3)
+# Abstract parallel classes of lines (Section 5.3)
 
 Use one potential linear hypergraph for either matching. A vertex is a point
 or a line of a specified direction carrying a shade `(κ, w) : Shade K 𝕂`.
 Only offers with zero final pad are eligible, making the padded offer count
-`(|K| · |X|) (|K| · |𝕂|)`, matching Section 3's `Π = b_* N M`.
+`(|K| · |X|) (|K| · |𝕂|)`, matching Section 4's `Π = b_* N M`.
 -/
 
 noncomputable section

@@ -54,7 +54,7 @@ theorem finish [CharP F 2] (hc : Combine F) {η : ℝ} (hη : 0 < η) (hsmall : 
   rw [Nat.cast_one, mul_one]
   exact ((lt_div_iff₀ (by positivity)).mp hs).le
 
-/-- The block count `N₁` is independent of `b` and every factor order (Section 4.6, Proposition 2). -/
+/-- The block count `N₁` is independent of `b` and every factor order (Section 5.6, Proposition 2). -/
 def Prefix (η : ℝ) (N₁ : ℕ) :=
   ∀ {b : ℕ}, 0 < b → ∀ H : List Factor, H.length = N₁ → (∀ A ∈ H, A.admissible b) →
   ∃ (Q : Type) (_ : Fintype Q) (_ : Nonempty Q) (_ : DecidableEq Q) (ψ : (chain H).V → Q),

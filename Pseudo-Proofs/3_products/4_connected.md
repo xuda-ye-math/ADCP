@@ -41,19 +41,23 @@ The first set dominates $A \square B$ via moves in $A$, and it induces a connect
 <a id="3_products/4_connected::cor::limit"></a>`cor::limit` << [def::connected](#3_products/4_connected::def::connected), [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system)
 
 **Corollary (Connected domination in bounded-degree products).**
-For connected factors with a fixed common maximum degree bound $\Delta \ge 1$, uniformly as $\Lambda \to \infty$,
+For connected factors with a fixed common maximum degree bound $\Delta \ge 1$, uniformly as $\bar{d}(H) \to \infty$,
 
 $$
-\frac{t_H \gamma_c(H)}{|V(H)|} \longrightarrow 1.
+\frac{\bigl(1 + \bar{d}(H)\bigr) \gamma_c(H)}{|V(H)|} \longrightarrow 1.
 $$
 
 In particular, $\gamma_c(G^{\square n}) \sim \gamma(G^{\square n})$ as $n \to \infty$ for every fixed connected graph $G$.
 
 **Proof.**
-A Cartesian product of connected graphs is connected by induction using [layer](#3_products/4_connected::lem::layer). Given connected factors of maximum degree at most $\Delta \ge 1$, for sufficiently large $\Lambda$ form two disjoint groups of factors, closing each as soon as its total average degree reaches $t_H^{2 / 3}$; each group has average degree in $[t_H^{2 / 3}, t_H^{2 / 3} + \Delta]$ and therefore order at least $1 + t_H^{2 / 3}$. Letting $B$ be the product of both groups leaves a remaining product $A$ with $|V(B)| \ge (1 + t_H^{2 / 3})^2$ and $t_A \ge t_H - 2(t_H^{2 / 3} + \Delta) \sim t_H$. By [layer](#3_products/4_connected::lem::layer) and [mixed](3_limits.md#3_products/3_limits::thm::mixed), uniformly as $\Lambda \to \infty$,
+A Cartesian product of connected graphs is connected by induction using [layer](#3_products/4_connected::lem::layer). Given connected factors of maximum degree at most $\Delta \ge 1$, for sufficiently large $\bar{d}(H)$ form two disjoint groups of factors, closing each as soon as its average degree reaches $\bar{d}(H)^{2 / 3}$; each group has average degree in $[\bar{d}(H)^{2 / 3}, \bar{d}(H)^{2 / 3} + \Delta]$ and therefore order at least $1 + \bar{d}(H)^{2 / 3}$.
+
+Letting $B$ be the product of both groups leaves a remaining product $A$ with $|V(B)| \ge (1 + \bar{d}(H)^{2 / 3})^2$ and $\bar{d}(A) \ge \bar{d}(H) - 2(\bar{d}(H)^{2 / 3} + \Delta)$, so $1 + \bar{d}(A) \sim 1 + \bar{d}(H)$. By [layer](#3_products/4_connected::lem::layer) and [mixed](3_limits.md#3_products/3_limits::thm::mixed), uniformly as $\bar{d}(H) \to \infty$,
 
 $$
-\mathcal{D}(H) \le \frac{t_H \gamma_c(H)}{|V(H)|} \le \frac{t_H}{t_A} \mathcal{D}(A) + \frac{t_H}{(1 + t_H^{2 / 3})^2} \longrightarrow 1.
+\mathcal{D}(H)
+\le \frac{\bigl(1 + \bar{d}(H)\bigr) \gamma_c(H)}{|V(H)|}
+\le \frac{1 + \bar{d}(H)}{1 + \bar{d}(A)} \mathcal{D}(A) + \frac{1 + \bar{d}(H)}{(1 + \bar{d}(H)^{2 / 3})^2} \longrightarrow 1.
 $$
 
 For powers of a fixed connected graph $G$, if $|V(G)| = 1$ then $\gamma_c(G^{\square n}) = \gamma(G^{\square n}) = 1$; otherwise $\bar{d}(G) > 0$, so dividing the asymptotic estimates for $\gamma_c(G^{\square n})$ and $\gamma(G^{\square n})$ (using part 1 of [powers](3_limits.md#3_products/3_limits::cor::powers)) yields $\gamma_c(G^{\square n}) \sim \gamma(G^{\square n})$. $\blacksquare$

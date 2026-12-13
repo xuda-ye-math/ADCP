@@ -1,13 +1,13 @@
 import General.Actions.Interface
 
-/-! # Block action capacity `T L = |Fˣ| L` and mean query transfer cost `T L C₁` (Section 4.5, Lemma 13) -/
+/-! # Block action capacity `T L = |Fˣ| L` and mean query transfer cost `T L C₁` (Section 5.5, Lemma 13) -/
 
 noncomputable section
 namespace ADCP.General.Labels
 open Finset
 open scoped Classical BigOperators
 
-/-- Number of actions `T L = |Fˣ| L` owned by a single block (Section 4.2, eq. (4.8) (`eq:owner`)). -/
+/-- Number of actions `T L = |Fˣ| L` owned by a single block (Section 5.2, eq. (5.8) (`eq:owner`)). -/
 def capacity (F : Type) [Field F] [Fintype F] [DecidableEq F] (L : ℕ) : ℝ :=
   Fintype.card Fˣ * (L : ℝ)
 

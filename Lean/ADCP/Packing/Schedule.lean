@@ -1,9 +1,9 @@
 import ADCP.Packing.System
 
 /-!
-# Deterministic degree trajectory `D_j` (Section 3)
+# Deterministic degree trajectory `D_j` (Section 4)
 
-The trajectory `D_j` decays at most reciprocally as in Section 3, eq. (3.3) (`eq:time`).
+The trajectory `D_j` decays at most reciprocally as in Section 4, eq. (4.3) (`eq:time`).
 The finite bound `target_bounds` uses the explicit denominator `N + 2 k j` (under `2 k ≤ N`),
 guaranteeing a fixed contribution from each dyadic interval of offers so we can stop
 after `s N` offers with `s` independent of `N` and `B`.
@@ -15,7 +15,7 @@ open Finset
 variable {k N B : ℕ} {c : ℝ}
 
 /-- The degree trajectory `D_j` stays positive and obeys the finite reciprocal lower bound
-`c N B ≤ (N + 2 k j) D_j` (Section 3, eq. (3.3) (`eq:time`)). -/
+`c N B ≤ (N + 2 k j) D_j` (Section 4, eq. (4.3) (`eq:time`)). -/
 theorem target_bounds (hk : 1 ≤ k) (hn : 2*k ≤ N) (hB : 0 < B)
     (hc : 0 < c) (hc' : c ≤ 1) (j : ℕ) :
     let D_j := target k (N*B) (c * B) j

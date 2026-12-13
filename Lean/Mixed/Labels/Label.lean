@@ -2,11 +2,11 @@ import General.Actions.Interface
 import Mixed.Product.Basic
 
 /-!
-# Two-part labeling `(P, χ)` on a graph factor (Section 4.1)
+# Two-part labeling `(P, χ)` on a graph factor (Section 5.1)
 
 A token `(δ, s) : Token F L` records a nonzero first-label increment `δ ∈ Fˣ`
 and a second label `s ∈ Fin L` at the neighbor. Distinct tokens at `x` yield
-distinct joint labels `(P(y), χ(y))`, giving `u_*(P, χ) ≤ u(P, χ)` (eq. (4.3) (`eq:capacity`)).
+distinct joint labels `(P(y), χ(y))`, giving `u_*(P, χ) ≤ u(P, χ)` (eq. (5.3) (`eq:capacity`)).
 -/
 
 noncomputable section
@@ -14,7 +14,7 @@ namespace ADCP.Mixed
 open Finset General
 open scoped Classical BigOperators
 
-/-- A label pair `(P, χ)` in `F × Fin L` on the vertices of `H` (Section 4.1). -/
+/-- A label pair `(P, χ)` in `F × Fin L` on the vertices of `H` (Section 5.1). -/
 structure Label (H : Factor) (F : Type) (L : ℕ) where
   phase : H.V → F
   label : H.V → Fin L
@@ -34,7 +34,7 @@ lemma mem_seen {x : H.V} {a : Token F L} :
       ψ.phase y = ψ.phase x + (a.1 : F) ∧ ψ.label y = a.2 := by
   simp only [seen, mem_filter, mem_univ, true_and]
 
-/-- Mean seen count `u_*(P, χ) = 𝔼_x[∑_{δ ∈ Fˣ} |V_δ(x)|]` (Section 4.1, eq. (4.2) (`eq:two`)). -/
+/-- Mean seen count `u_*(P, χ) = 𝔼_x[∑_{δ ∈ Fˣ} |V_δ(x)|]` (Section 5.1, eq. (5.2) (`eq:two`)). -/
 def weight : ℝ := 𝔼 x, ((ψ.seen x).card : ℝ)
 
 lemma weight_le_joint : ψ.weight ≤ H.weight (fun x => (ψ.phase x, ψ.label x)) := by

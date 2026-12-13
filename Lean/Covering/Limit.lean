@@ -2,7 +2,7 @@ import Covering.UnitBalls
 import Mixed.Examples.Hamming
 
 /-!
-# Radius-one covering codes over arbitrary alphabets `q ≥ 2` (Section 5.2, Corollary 3(a))
+# Radius-one covering codes over arbitrary alphabets `q ≥ 2` (Section 6.2, Corollary 3(a))
 
 A code is an arbitrary subset of `[q]^n` in the Hamming metric, with no
 linearity or algebraic structure assumed. A single length threshold `n₀`

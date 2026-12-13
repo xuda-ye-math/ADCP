@@ -1,10 +1,10 @@
 import Mixed.Surplus.Budget
 
 /-!
-# Factor-level surplus criterion for asymptotic optimality (Section 7, Theorem 7)
+# Factor-level surplus criterion for asymptotic optimality (Section 8, Theorem 7)
 
-Under the second-moment gap `Λ^2 / E₂(H) - log(1 + Λ) → +∞`, the sum of
-individual factor open-neighborhood surpluses `S_δ(H) = S_H((1 + δ) t)`
+Under the second-moment gap `d̄(H)^2 / E₂(H) - log(1 + d̄(H)) → +∞`, the sum of
+individual factor open-neighborhood surpluses `S_δ(H) = S_H((1 + δ) (1 + d̄(H)))`
 characterizes convergence `D(H) → 1`.
 -/
 
@@ -15,7 +15,7 @@ open scoped Classical BigOperators
 open Filter Real Factor
 open scoped Topology
 
-/-- Factor-level surplus sum `S_δ(H) = S_H((1 + δ) t)` (Section 7, eq. (7.1) (`eq:surplus`)). -/
+/-- Factor-level surplus sum `S_δ(H) = S_H((1 + δ) (1 + d̄(H)))` (Section 8, eq. (8.1) (`eq:surplus`)). -/
 def surplusAt (L : List Factor) (δ : ℝ) : ℝ :=
   totalSurplus L ((1+δ)*(1+(chain L).mean))
 
@@ -25,7 +25,7 @@ abbrev excessAt (L : List Factor) (δ : ℝ) : ℝ :=
 
 variable {ι : Type*} {l : Filter ι} {L : ι → List Factor} {R : ι → ℝ}
 
-/-- Proposition 7 (Section 7.3, eq. (7.8) (`eq:saving`)): asymptotic saving from `S_δ(H)`. -/
+/-- Proposition 7 (Section 8.3, eq. (8.8) (`eq:saving`)): asymptotic saving from `S_δ(H)`. -/
 theorem Budget.savings (h : Budget L R l) {δ ε : ℝ} (hδ : 0 < δ) (he : 0 < ε) :
     ∀ᶠ n in l, (chain (L n)).density ≤
       1 - δ/(1+δ)*(1-exp (-surplusAt (L n) δ)) + ε := by

@@ -2,7 +2,7 @@ import Supplement.Paired.Data
 import Supplement.Paired.Limits
 
 /-!
-# Connected graphs with identical local degree data and different limits (Section 8.3, Proposition 11)
+# Connected graphs with identical local degree data and different limits (Section 9.3, Proposition 11)
 
 Both sequences `G_n` and `G'_n` share identical degree sequences, identical
 edge counts for every pair of endpoint degrees, and identical joint distributions

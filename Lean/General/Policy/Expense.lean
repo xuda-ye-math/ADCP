@@ -1,7 +1,7 @@
 import General.Probability.RealizeBase
 
 /-!
-# Bounding the total loss of the block-compression policy (Section 4.5, Lemma 14)
+# Bounding the total loss of the block-compression policy (Section 5.5, Lemma 14)
 
 The terms from missing palette entries and duplicate mark pairs are bounded by
 multiples of the mark probability `p = 1/(m - 1)^2` depending only on `T = |Fˣ|`.

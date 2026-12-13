@@ -75,7 +75,7 @@ def averageDegree (G : SimpleGraph V) : ℝ :=
 
 /-- The normalized domination density `D(G^{□ n}) = (1 + n d̄(G)) γ(G^{□ n}) / |V(G)|^n`
 of the Cartesian power `G^{□ n}` (Section 1, eq. (1.1) (`eq:density`);
-Section 5.2, eq. (5.11) (`eq:adcp`)). -/
+Section 6.2, eq. (6.11) (`eq:adcp`)). -/
 def normalizedDominationDensity (G : SimpleGraph V) (n : ℕ) : ℝ :=
   (1 + n * averageDegree G) * dominationNumber (boxPower G n) / (Fintype.card V : ℝ)^n
 

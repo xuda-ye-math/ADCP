@@ -3,12 +3,13 @@ import Mixed.Bounds.Mark
 import Mixed.Reserve.Bound
 
 /-!
-# Upper bound under a second-moment budget `E₂(H) ≤ R Λ` (Section 6.2, Lemma 18 & Proposition 5)
+# Upper bound under a second-moment budget `E₂(H) ≤ R μ` (Section 7.2, Lemma 18 & Proposition 5)
 
-Split at a prefix `U` of mean at least `(1 - 2θ) t`, where `t = 1 + Λ`. The
-auxiliary real scale `Dstar = √(R t)` (`D_*` in eq. (6.7) (`eq:scales`)) bounds every single
-factor mean, so the suffix `S` still has mean at least `θ t`. A sixth power in
-Proposition 3 absorbs the marking cost `t p (D_*/t)^6 ≤ K^{-1}`.
+Split at a prefix `U` of mean at least `(1 - 2θ) (1 + μ)`, where `μ = d̄(H)` and
+`t = 1 + μ` in the Lean proof. The auxiliary real scale `Dstar = √(R (1 + μ))`
+(`D_*` in eq. (7.7) (`eq:scales`)) bounds every single factor mean, so the suffix
+`S` still has mean at least `θ (1 + μ)`. A sixth power in Proposition 3 absorbs
+the marking cost `(1 + μ) p (D_* / (1 + μ))^6 ≤ K^{-1}`.
 -/
 
 noncomputable section
@@ -76,8 +77,8 @@ theorem repair_cost (hC : 0 < C) (hθ : θ < 1/8) (ht : 0 < t) (hv : 0 < v)
 
 end Expo
 
-/-- Finite upper bound in the large-`K` regime (`K = t / R`, `D_* = √(R t)`)
-used to prove Proposition 5 (Section 6.2). -/
+/-- Finite upper bound in the large-`K` regime (`K = (1 + μ) / R`, `D_* = √(R (1 + μ))`)
+used to prove Proposition 5 (Section 7.2). -/
 theorem density_expo (ε : ℝ) (he : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ θ : ℝ, 0 < θ → θ < 1/8 → ∀ R : ℝ, 1 ≤ R →
       ∀ L : List Factor, energy L ≤ R * (chain L).mean →

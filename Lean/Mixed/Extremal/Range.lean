@@ -1,12 +1,12 @@
 import Mixed.Results.Limit
 
 /-!
-# Extremal classes `C(Λ, D)` and `M(Λ, R)` and envelope curves (Section 6, Theorem 5)
+# Extremal classes `C(μ, D)` and `M(μ, R)` and envelope curves (Section 7, Theorem 5)
 
-`momentRange Λ R` is the set of attainable densities `D(H)` over `M(Λ, R)`
-(`E₂(H) ≤ R Λ`, eq. (6.1) (`eq:budget`)), and `capRange Λ D` is the set over `C(Λ, D)`
-(pointwise factor degree cap `D`). The envelope curves `upperModel Λ R = u(Λ, R)`
-and `lowerModel s = f(s)` match eq. (6.2) (`eq:curves`).
+`momentRange μ R` is the set of attainable densities `D(H)` over `M(μ, R)`
+(`E₂(H) ≤ R μ`, eq. (7.1) (`eq:budget`)), and `capRange μ D` is the set over `C(μ, D)`
+(pointwise factor degree cap `D`). The envelope curves `upperModel μ R = φ(μ, R)`
+and `lowerModel s = f(s)` match eq. (7.2) (`eq:curves`).
 -/
 
 noncomputable section

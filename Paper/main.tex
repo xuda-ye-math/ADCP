@@ -12,7 +12,6 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[numbers,square,comma,sort&compress]{natbib}
-\usepackage[section]{placeins}
 \usepackage[hyphens]{url}
 \AtBeginDocument{\def\UrlBigBreaks{\do\/\do\-\do\.}\def\UrlBreaks{\do\/\do\-\do\.}\def\UrlNoBreaks{\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}}
 \Urlmuskip=0mu plus 1mu
@@ -67,9 +66,9 @@
 \maketitle
 
 \begin{abstract}
-We prove that the domination number $\gamma(H)$ of a Cartesian product $H = G_1 \square \cdots \square G_n$ of finite simple graphs with total average degree $\Lambda = \sum_{i=1}^n \bar{d}(G_i)$ is uniformly asymptotic to its sphere-covering scale whenever the factor maximum degrees are uniformly bounded and $\Lambda \to \infty$:
+We prove that the domination number $\gamma(H)$ of a Cartesian product $H = G_1 \square \cdots \square G_n$ of finite simple graphs with average degree $\bar{d}(H) = \sum_{i=1}^n \bar{d}(G_i)$ is uniformly asymptotic to its sphere-covering scale whenever the factor maximum degrees are uniformly bounded and $\bar{d}(H) \to \infty$:
 \begin{equation*}
-  \frac{(1 + \Lambda)\gamma(H)}{\card{V(H)}} \longrightarrow 1.
+  \frac{(1 + \bar{d}(H))\gamma(H)}{\card{V(H)}} \longrightarrow 1.
 \end{equation*}
 This determines the asymptotic domination number of every fixed graph power, and the underlying prefix--suffix bound yields asymptotically optimal radius-one covering codes uniformly over all alphabet sizes $q \Ge 2$ as the code length $n \to \infty$, including non-prime powers. For growing factor degrees, we determine asymptotic extremal densities under a second-moment bound and characterize convergence to one under a second-moment gap, while varying connected base graphs can approximate any prescribed sequence of nonnegative densities with vanishing error.
 
@@ -82,6 +81,7 @@ This determines the asymptotic domination number of every fixed graph power, and
 
 \input{sections/introduction}
 \input{sections/related}
+\input{sections/notation}
 \input{sections/matching}
 \input{sections/compression}
 \input{sections/products}
@@ -89,7 +89,6 @@ This determines the asymptotic domination number of every fixed graph power, and
 \input{sections/criterion}
 \input{sections/examples}
 \input{sections/verification}
-\FloatBarrier
 \input{sections/conclusion}
 
 \bibliographystyle{plainnat}

@@ -17,7 +17,7 @@ namespace ADCP.Mixed
 open General Filter
 open scoped Classical
 
-/-- Block-compression lemma (Section 4.5, Lemma 14): `J`, `J'`, and `0 < α < 1`
+/-- Block-compression lemma (Section 5.5, Lemma 14): `J`, `J'`, and `0 < α < 1`
 with `J' ≤ (1 - α) J` are fixed before the second-label alphabet size `L ≥ 1`
 and the input rate `0 < τ ≤ 1 - β`. -/
 theorem uniform_reduction (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2]

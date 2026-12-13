@@ -1,6 +1,6 @@
 \section{Factor-level criterion for asymptotic optimality}\label{sec:criterion}
 
-Under a second-moment gap excluding low-degree obstructions, the only remaining mechanism that can prevent $\cD(H)$ from converging to $1$ is a subset of high-degree letters in individual factors whose open neighborhoods cover disproportionately many words. For $S \subseteq V(G_i)$, define its open neighborhood
+Corollary~\ref{cor:thresholds} determines when $\cD(H) \to 1$ holds uniformly over all products in $\cC(\mu, D)$ or $\cM(\mu, R)$, yet individual sequences with unbounded ratio $E_2(H)/\bar{d}(H)$ can still satisfy $\cD(H) \to 1$. Under a second-moment gap excluding low-degree obstructions, the only remaining mechanism that can prevent $\cD(H)$ from converging to $1$ is a subset of high-degree letters in individual factors whose open neighborhoods cover disproportionately many words. For $S \subseteq V(G_i)$, define its open neighborhood
 \begin{equation*}
   N_i(S) := \{v \in V(G_i) : v \sim_{G_i} u \text{ for some } u \in S\},
 \end{equation*}
@@ -8,14 +8,14 @@ and for $r > 0$ and $\delta \Ge 0$ set
 \begin{equation}\label{eq:surplus}
   a_i(r) := \max_{S \subseteq V(G_i)} \frac{\card{N_i(S)} - r\card{S}}{\card{V(G_i)}}, \qquad
   \cS_H(r) := \sum_{i=1}^n a_i(r), \qquad
-  \cS_\delta(H) := \cS_H\bigl((1 + \delta) t\bigr).
+  \cS_\delta(H) := \cS_H\bigl((1 + \delta)(1 + \bar{d}(H))\bigr).
 \end{equation}
-Each maximum exists and lies in $[0, 1]$, by taking $S = \varnothing$ and noting $\card{N_i(S)} \Le \card{V(G_i)}$. The same product scale $t = 1 + \Lambda$ enters every summand.
+Each maximum exists and lies in $[0, 1]$, by taking $S = \varnothing$ and noting $\card{N_i(S)} \Le \card{V(G_i)}$. The same product scale $1 + \bar{d}(H)$ enters every summand.
 
 \begin{theorem}\label{thm:criterion}
-Consider any sequence of products $H = G_1 \square \cdots \square G_n$ with $\Lambda > 0$ and
+Consider any sequence of products $H = G_1 \square \cdots \square G_n$ with $\bar{d}(H) > 0$ and
 \begin{equation}\label{eq:gap}
-  \frac{\Lambda^2}{E_2(H)} - \log(1 + \Lambda) \longrightarrow +\infty.
+  \frac{\bar{d}(H)^2}{E_2(H)} - \log\bigl(1 + \bar{d}(H)\bigr) \longrightarrow +\infty.
 \end{equation}
 Then the following equivalence holds:
 \begin{equation*}
@@ -25,26 +25,26 @@ Then the following equivalence holds:
 \end{equation*}
 \end{theorem}
 
-For example, if all vertex degrees in every factor are at most $t$, then $\card{N_i(S)} \Le t\card{S}$ gives $\cS_\delta(H) = 0$ for every $\delta > 0$. Theorem~\ref{thm:criterion} also permits letters of degree much larger than $t$ provided their neighborhoods contribute $o(1)$ to the sum.
+For example, if all vertex degrees in every factor are at most $1 + \bar{d}(H)$, then $\card{N_i(S)} \Le (1 + \bar{d}(H))\card{S}$ gives $\cS_\delta(H) = 0$ for every $\delta > 0$. Theorem~\ref{thm:criterion} also permits letters of degree much larger than $1 + \bar{d}(H)$ provided their neighborhoods contribute $o(1)$ to the sum.
 
 \subsection{Counting typical words in fibers}\label{subsec:fibers}
 
 \begin{lemma}\label{lem:loss}
 For every Cartesian product $H$ and every $\delta > 0$,
 \begin{equation}\label{eq:loss}
-  (1 + \delta) \cD(H) \Ge 1 - \cS_\delta(H) - \frac{8 E_2(H)}{\delta^2 t^2}.
+  (1 + \delta) \cD(H) \Ge 1 - \cS_\delta(H) - \frac{8 E_2(H)}{\delta^2 (1 + \bar{d}(H))^2}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Choose a minimum dominating set of $H$, and set $h := \delta t / 2$ in \eqref{eq:typical}, so $r := (1 + \delta) t = t + 2h$. Call a letter large if its degree exceeds $h$. By Lemma~\ref{lem:typical}, a center with no large letter covers at most $r$ typical words, while a center with at least two large letters covers none.
+Choose a minimum dominating set of $H$, and set $h := \delta(1 + \bar{d}(H)) / 2$ in \eqref{eq:typical}, so $r := (1 + \delta)(1 + \bar{d}(H)) = 1 + \bar{d}(H) + 2h$. Call a letter large if its degree exceeds $h$. By Lemma~\ref{lem:typical}, a center with no large letter covers at most $r$ typical words, while a center with at least two large letters covers none.
 
 Group the centers having exactly one large letter by the coordinate $i$ of that letter and by the tuple of all other letters. Within one fiber, let $S \subseteq V(G_i)$ be the set of large letters occurring at these centers. Every typical word they cover lies in this fiber with its $i$th entry in $N_i(S)$, so these centers cover at most $\card{N_i(S)} \Le r\card{S} + \card{V(G_i)} a_i(r)$ typical words by \eqref{eq:surplus}. Summing over all $\card{V(H)}/\card{V(G_i)}$ fibers and all $i$ counts each grouped center once, contributing at most $\card{V(H)}\cS_\delta(H)$ beyond $r$ per center; Lemma~\ref{lem:typical} gives
 \begin{equation*}
   \card{V(H)}\biggl(1 - \frac{2 E_2(H)}{h^2}\biggr)
   \Le r \gamma(H) + \card{V(H)} \cS_\delta(H).
 \end{equation*}
-Dividing by $\card{V(H)}$ and substituting $r = (1 + \delta) t$ and $h = \delta t / 2$ yields \eqref{eq:loss}.
+Dividing by $\card{V(H)}$ and substituting $r = (1 + \delta)(1 + \bar{d}(H))$ and $h = \delta(1 + \bar{d}(H)) / 2$ yields \eqref{eq:loss}.
 \end{proof}
 
 \subsection{Covering by one coordinate at a time}\label{subsec:peeling}
@@ -52,14 +52,14 @@ Dividing by $\card{V(H)}$ and substituting $r = (1 + \delta) t$ and $h = \delta 
 To prove the reverse bound, we use the sets $S_i$ attaining the maxima in \eqref{eq:surplus} to cover words at the first coordinate hitting $N_i(S_i)$, leaving a residual product on the surviving letters.
 
 \begin{lemma}\label{lem:delete}
-Suppose a graph has mean degree $\mu$ and degree second moment $e$. After deleting a fraction $p < 1$ of its vertices, the remaining induced graph contains a spanning subgraph with mean degree $\mu'$ and degree second moment $e'$ satisfying
+Suppose a graph has mean degree $d$ and degree second moment $m_2$. After deleting a fraction $p < 1$ of its vertices, the remaining induced graph contains a spanning subgraph with mean degree $d'$ and degree second moment $m'_2$ satisfying
 \begin{equation*}
-  \mu' \Ge \mu - 4\sqrt{p e}, \qquad e' \Le 2 e.
+  d' \Ge d - 4\sqrt{p m_2}, \qquad m'_2 \Le 2 m_2.
 \end{equation*}
 \end{lemma}
 
 \begin{proof}
-If $p \Le 1/2$, keep the full induced subgraph. Its sum of squared degrees does not increase while its order drops by at most a factor of $2$, giving $e' \Le 2e$. Every deleted edge touches at least one deleted vertex, so by Cauchy--Schwarz the total degree sum falls by at most twice the sum of old degrees at deleted vertices, hence by at most $2\sqrt{p e}$ times the original order. If $\mu \Le 2\sqrt{p e}$, nonnegativity of $\mu'$ suffices; otherwise dividing by the smaller remaining order gives $\mu' \Ge \mu - 2\sqrt{p e}$. If $p > 1/2$, take the edgeless spanning subgraph ($\mu' = e' = 0$); Cauchy--Schwarz gives $\mu \Le 4\sqrt{p e}$, as required.
+If $p \Le 1/2$, keep the full induced subgraph. Its sum of squared degrees does not increase while its order drops by at most a factor of $2$, giving $m'_2 \Le 2 m_2$. Every deleted edge touches at least one deleted vertex, so by Cauchy--Schwarz the total degree sum falls by at most twice the sum of old degrees at deleted vertices, hence by at most $2\sqrt{p m_2}$ times the original order. If $d \Le 2\sqrt{p m_2}$, nonnegativity of $d'$ suffices; otherwise dividing by the smaller remaining order gives $d' \Ge d - 2\sqrt{p m_2}$. If $p > 1/2$, take the edgeless spanning subgraph ($d' = m'_2 = 0$); Cauchy--Schwarz gives $d \Le 4\sqrt{p m_2}$, as required.
 \end{proof}
 
 \begin{lemma}\label{lem:first-coordinate}
@@ -101,37 +101,37 @@ proving \eqref{eq:retained}.
 
 \subsection{The saving in the cover and proof of Theorem~\ref{thm:criterion}}\label{subsec:saving}
 
-Under \eqref{eq:gap}, set $R := E_2(H) / \Lambda \Ge 1$ and define $K, D_*, p$ by \eqref{eq:scales}. Condition \eqref{eq:gap} implies $\Lambda \to \infty$ and
+Under \eqref{eq:gap}, put $\mu := \bar{d}(H)$ and $R := E_2(H) / \mu \Ge 1$, and define $K, D_*, p$ by \eqref{eq:scales}; then $\mu \to \infty$ and
 \begin{equation}\label{eq:small-moment}
   K \longrightarrow \infty, \qquad
-  \frac{D_*}{t} = K^{-1/2} \longrightarrow 0, \qquad
-  \frac{E_2(H)}{t^2} \longrightarrow 0, \qquad
-  t e^{-\Lambda / R} \longrightarrow 0.
+  \frac{D_*}{1 + \mu} = K^{-1/2} \longrightarrow 0, \qquad
+  \frac{E_2(H)}{(1 + \mu)^2} \longrightarrow 0, \qquad
+  (1 + \mu) e^{-\mu / R} \longrightarrow 0.
 \end{equation}
 
 \begin{proposition}\label{prop:saving}
-For each fixed $\delta > 0$ along any sequence with $\Lambda > 0$ satisfying \eqref{eq:gap},
+For each fixed $\delta > 0$ along any sequence with $\bar{d}(H) > 0$ satisfying \eqref{eq:gap},
 \begin{equation}\label{eq:saving}
   \cD(H) \Le 1 - \frac{\delta}{1 + \delta}\bigl(1 - e^{-\cS_\delta(H)}\bigr) + o(1).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Set $r := (1 + \delta) t$, and fix $M > 0$, an integer $s \Ge 2$, and $0 < \theta < 1/16$ with $4 s \theta \Le 1$. Each factor has mean degree at most $D_*$, and $s(\theta t + D_*) \Le \Lambda$ eventually by \eqref{eq:small-moment}. Form $s$ disjoint groups of factors, closing each as soon as its mean degree reaches $\theta t$. Their surplus sums \eqref{eq:surplus} at threshold $r$ are nonnegative and sum to at most $\cS_\delta(H)$. Take a group with smallest surplus sum as $B$ and let $A$ be the product of all remaining factors. For sufficiently large $t$,
+Set $r := (1 + \delta)(1 + \mu)$, and fix $M > 0$, an integer $s \Ge 2$, and $0 < \theta < 1/16$ with $4 s \theta \Le 1$. Each factor has mean degree at most $D_*$, and $s(\theta(1 + \mu) + D_*) \Le \mu$ eventually by \eqref{eq:small-moment}. Form $s$ disjoint groups of factors, closing each as soon as its mean degree reaches $\theta(1 + \mu)$. Their surplus sums \eqref{eq:surplus} at threshold $r$ are nonnegative and sum to at most $\cS_\delta(H)$. Take a group with smallest surplus sum as $B$ and let $A$ be the product of all remaining factors. For sufficiently large $\mu$,
 \begin{equation*}
-  \theta t \Le \bar{d}(B) \Le 2\theta t, \qquad
-  t_A \Ge (1 - 2\theta) t, \qquad
+  \theta(1 + \mu) \Le \bar{d}(B) \Le 2\theta(1 + \mu), \qquad
+  1 + \bar{d}(A) \Ge (1 - 2\theta)(1 + \mu), \qquad
   \cS_A(r) \Ge (1 - 1/s) \cS_\delta(H).
 \end{equation*}
-Apply Lemma~\ref{lem:first-coordinate} to $A$ with parameters $r, M$ to obtain $\varrho$ and $A'$. By \eqref{eq:retained}, $E_2(A') \Le 2 D_*^2$, and $t_{A'} \Ge (1 - 3\theta) t$ eventually since $4\sqrt{M + 1}\, D_* = o(t)$.
+Apply Lemma~\ref{lem:first-coordinate} to $A$ with parameters $r, M$ to obtain $\varrho$ and $A'$. By \eqref{eq:retained}, $E_2(A') \Le 2 D_*^2$, and $1 + \bar{d}(A') \Ge (1 - 3\theta)(1 + \mu)$ eventually since $4\sqrt{M + 1}\, D_* = o(1 + \mu)$.
 
 Mark $B$ independently at probability $p$ as in \eqref{eq:mark} and let $S \subseteq V(B)$ be the set of suffixes covered by the marks. Apply \eqref{eq:hit} to $A$ and then Proposition~\ref{prop:partial} to the residual product $A'$ with parameter $2 D_*$ (which is admissible since $E_2(A') \Le (2 D_*)^2$), $k = 6$, and $\eps = \theta$; taking expectations yields
 \begin{equation*}
-  t \E[g(A, B; S)]
+  (1 + \mu) \E[g(A, B; S)]
   \Le \frac{1 - \varrho}{1 + \delta} + \varrho \frac{1 + \theta}{1 - 3\theta}
-      + t C_{\theta, 6} \biggl(\frac{2 D_*}{(1 - 3\theta) t}\biggr)^6 p.
+      + (1 + \mu) C_{\theta, 6} \biggl(\frac{2 D_*}{(1 - 3\theta)(1 + \mu)}\biggr)^6 p.
 \end{equation*}
-The last term vanishes by \eqref{eq:power-error} of Lemma~\ref{lem:suffix}, while the first two terms sum to at most $1 - \delta(1 - \varrho)/(1 + \delta) + 8\theta$. At each suffix missed by the marks, place a minimum dominating set in its copy of the original product $A$. By \eqref{eq:mark}, \eqref{eq:suffix-error}--\eqref{eq:both-error} of Lemma~\ref{lem:suffix}, and \eqref{eq:small-moment}, the expected normalized cost of these copies is at most $t p W_B(p) + t W_A(p) W_B(p) = o(1)$.
+The last term vanishes by \eqref{eq:power-error} of Lemma~\ref{lem:suffix}, while the first two terms sum to at most $1 - \delta(1 - \varrho)/(1 + \delta) + 8\theta$. At each suffix missed by the marks, place a minimum dominating set in its copy of the original product $A$. By \eqref{eq:mark}, \eqref{eq:suffix-error}--\eqref{eq:both-error} of Lemma~\ref{lem:suffix}, and \eqref{eq:small-moment}, the expected normalized cost of these copies is at most $(1 + \mu) p(1 - p) L_B(p) + (1 + \mu)(1 - p)^2 L_H(p) = o(1)$.
 
 Set $z := \cS_\delta(H)$. By \eqref{eq:no-hit} and the choice of $B$, using $\min(M, (1 - 1/s) z) \Ge (1 - 1/s) \min(M, z)$ and the $1$-Lipschitz property of $x \mapsto e^{-x}$ on $[0, \infty)$,
 \begin{equation*}

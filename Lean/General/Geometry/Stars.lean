@@ -1,7 +1,7 @@
 import General.Matching.Web
 
 /-!
-# Single directions and lines in a frame (Section 4.2, Lemma 5)
+# Single directions and lines in a frame (Section 5.2, Lemma 5)
 
 The row-sum functionals `sum₁` (`Σ₁`) and `sum₂` (`Σ₂`) recover a displacement
 and its slope `λ_a`. Single centers `C_a(z)` give canonical representatives of

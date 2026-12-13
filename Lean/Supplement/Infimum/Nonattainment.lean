@@ -2,10 +2,10 @@ import Supplement.Infimum.Cubes
 import Supplement.Infimum.Slack
 
 /-!
-# Saturation and nonattainment of the lower extremum (Section 8.1, Proposition 9)
+# Saturation and nonattainment of the lower extremum (Section 9.1, Proposition 9)
 
-For every rational `Λ > 3` and real `R ≥ 1`, any minimizer in `M(Λ, R)` must
-saturate `E₂(H) = R Λ`. In particular, the infimum is unattained for every
+For every rational `μ > 3` and real `R ≥ 1`, any minimizer in `M(μ, R)` must
+saturate `E₂(H) = R μ`. In particular, the infimum is unattained for every
 irrational `R > 1`.
 -/
 

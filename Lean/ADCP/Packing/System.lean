@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-# Random greedy matching in linear uniform hypergraphs (Section 3)
+# Random greedy matching in linear uniform hypergraphs (Section 4)
 
 Each round offers one uniformly random position from the padded list `E`
-(of length `Π` in Section 3). An empty position or an inactive edge has no
+(of length `Π` in Section 4). An empty position or an inactive edge has no
 effect. An eligible edge is accepted precisely when all its vertices remain
 in the live set `V_j`. A history is stored newest offer first.
 -/
@@ -16,7 +16,7 @@ open scoped BigOperators
 
 /-- A `k`-uniform linear hypergraph on carrier vertices `V` with padded offer
 list `E` (of length `Π = N B`) and potential vertex degree cap `B` (corresponding
-to `b_* M` in Section 3). The formalization keeps `eligible` fixed as the ambient
+to `b_* M` in Section 4). The formalization keeps `eligible` fixed as the ambient
 potential hypergraph while varying the initial live vertex set `V₀` across seeds
 and tables. -/
 structure System (V E : Type) (k B : ℕ) [DecidableEq V] [DecidableEq E] where
@@ -45,7 +45,7 @@ def deg (V_j : Finset V) (v : V) : ℕ := (G.inc V_j v).card
 def step (V_j : Finset V) (e : E) : Finset V :=
   if e ∈ G.active V_j then V_j \ G.edge e else V_j
 
-/-- Quadratic degree potential `Z_j = ∑_{v ∈ V_j} (d_j(v) - D_j)^2` (Section 3). -/
+/-- Quadratic degree potential `Z_j = ∑_{v ∈ V_j} (d_j(v) - D_j)^2` (Section 4). -/
 def err (V_j : Finset V) (D : ℝ) : ℝ := ∑ v ∈ V_j, ((G.deg V_j v : ℝ) - D)^2
 
 /-- Live vertex set `V_j` after `j` offers (newest offer at index `0`). -/
@@ -84,7 +84,7 @@ end System
 
 /-- Deterministic degree trajectory `D_j` with decrement
 `u_j = (k - 1) D_j^2 / P` where `P` is the padded list length `Π`
-(Section 3, eq. (3.2) (`eq:trajectory`)). -/
+(Section 4, eq. (4.2) (`eq:trajectory`)). -/
 def target (k P : ℕ) (D₀ : ℝ) : ℕ → ℝ
   | 0 => D₀
   | j+1 => let D_j := target k P D₀ j

@@ -1,0 +1,53 @@
+\section{Notation}\label{sec:notation}
+
+We collect the standing conventions and principal symbols used across the rest of the paper. Every graph is finite and simple with at least one vertex, and the empty Cartesian product ($n = 0$) is a single vertex. All logarithms are natural. For a positive integer $L$, we write $[L] := \{1, \dots, L\}$. Whenever a vertex $x \in V(G)$ or tuple $\mathbf{x} = (x_1, \dots, x_n) \in V(H)$ is treated as random, it is drawn uniformly from the vertex set, so the coordinates of a uniform tuple in $H = G_1 \square \cdots \square G_n$ are independent; we write $d_G$ for the degree of a uniform random vertex in $G$ (and $d_i$ for $d_{G_i}$). We write boldface letters $\mathbf{x}, \mathbf{y}$ for tuples in a Cartesian product, $\Prob(\cdot)$ and $\E[\cdot]$ for probability and expectation (with a subscript such as $\E_x[\cdot]$ when emphasizing the averaged variable), and $\ind_E$ for the indicator of an event $E$.
+
+For positive quantities, $f \sim g$ means $f / g \to 1$. Standard Landau notation $O(\cdot)$, $o(\cdot)$, and $\Theta(\cdot)$ is uniform over all parameters not declared fixed, and subscripts such as $O_r(\cdot)$ or $O_s(\cdot)$ indicate that the implied constant may depend on the subscripted parameters.
+
+Throughout the proofs we work with normalized fractions alongside counts. For any graph $H$, write
+\begin{equation}\label{eq:norm-frac}
+  g(H) := \frac{\gamma(H)}{\card{V(H)}}, \qquad
+  \cD(H) = \bigl(1 + \bar{d}(H)\bigr) g(H)
+\end{equation}
+for the minimum dominating fraction and normalized domination density. Table~\ref{tab:notation} lists the main notations used across multiple sections; auxiliary variables restricted to a single proof or construction are introduced locally where first used.
+
+\begin{table}[!htb]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{symbol} & \textbf{definition} \\
+\midrule
+\multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{graphs and Cartesian products}} \\
+\addlinespace[1.5pt]
+$G$, $V(G)$, $E(G)$, $\card{V(G)}$ & finite nonempty simple graph, vertex set, edge set, and order \\
+$x \sim_G y$, $d_G(x)$, $N_G[x]$ & adjacency, vertex degree, and closed neighborhood $\{y \in V(G) : y = x \text{ or } {y \sim_G x}\}$ \\
+$\bar{d}(G)$ & average degree $\card{V(G)}^{-1} \sum_{x \in V(G)} d_G(x) = 2\card{E(G)}/\card{V(G)}$ \\
+$P_m$, $C_m$, $K_m$, $Q_n$ & $m$-vertex path, cycle, complete graph, and $n$-dimensional hypercube $K_2^{\square n}$ \\
+$H = G_1 \square \cdots \square G_n$, $G^{\square n}$ & Cartesian product (single vertex for $n = 0$, with $\bar{d}(H) = \sum_{i=1}^n \bar{d}(G_i)$) and $n$-fold power \\
+\midrule
+\multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{domination, labelings, and covering codes}} \\
+\addlinespace[1.5pt]
+$\gamma(H)$, $\gamma_c(H)$, $g(H)$ & domination number, connected domination number, and dominating fraction $\gamma(H)/\card{V(H)}$ \\
+$\cD(H)$ & normalized domination density $(1 + \bar{d}(H))\gamma(H)/\card{V(H)} = (1 + \bar{d}(H)) g(H)$ \\
+$K_q(n, 1)$ & minimum size of a $q$-ary radius-one covering code of length $n$, equal to $\gamma(K_q^{\square n})$ \\
+$L_\psi$, $U_\psi(x)$, $u(\psi)$, $e(\psi)$ & label count of $\psi$, open-neighborhood label set $\{\psi(y) : y \sim_H x\}$, mean seen count, and missing count $L_\psi - u(\psi)$ \\
+$\pi_B(S)$, $g(B; S)$, $g(A, B; S)$ & normalized size $\card{S}/\card{V(B)}$ and minimum relative cover size for $S \subseteq V(B)$ and $V(A) \times S$ \\
+\midrule
+\multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{moment budgets and factor-level surplus}} \\
+\addlinespace[1.5pt]
+$E_2(H)$ & sum of factor degree second moments $\sum_{i=1}^n \E[d_{G_i}^2]$ \\
+$\cC(\mu, D)$, $\cM(\mu, R)$ & products with average degree $\bar{d}(H) = \mu$ and factor degrees $\Le D$, or $E_2(H) \Le R\mu$ \\
+$N_i(S)$, $\cS_\delta(H)$ & union of open neighborhoods in $G_i$ and factor-level open-neighborhood surplus at slack $\delta \Ge 0$ \\
+\midrule
+\multicolumn{2}{@{}l}{$\blacktriangleright$ \textit{probability and auxiliary notation}} \\
+\addlinespace[1.5pt]
+$\Prob(\cdot)$, $\E[\cdot]$, $\ind_E$, $[L]$ & probability, expectation, event indicator, and integer set $\{1, \dots, L\}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Main notations of the paper.}
+\label{tab:notation}
+\end{table}
+
+We now turn to the constructive proof of the upper bound. As outlined in Subsection~\ref{subsec:overview}, covering a product without logarithmic loss relies on building nearly collision-free labelings on large state spaces while ensuring that modifying one coordinate affects the labeling only locally. Section~\ref{sec:matching} isolates the self-contained probabilistic tool behind this step: a finite random greedy matching procedure on linear hypergraphs that covers almost all vertices under a mean-square degree condition and queries only a bounded expected number of external input blocks per vertex.

@@ -1,10 +1,10 @@
 import Mixed.Extremal.Upper
 
 /-!
-# Exact logarithmic threshold for uniform degree caps `C(Λ, D)` (Section 6, Corollary 6(a))
+# Exact logarithmic threshold for uniform degree caps `C(μ, D)` (Section 7, Corollary 6(a))
 
-Uniform convergence `D(H) → 1` over `C(Λ, D)` holds if and only if
-`Λ / D - log(1 + Λ) → +∞` (eq. (6.13) (`eq:cap-limit`)).
+Uniform convergence `D(H) → 1` over `C(μ, D)` holds if and only if
+`μ / D - log(1 + μ) → +∞` (eq. (7.13) (`eq:cap-limit`)).
 -/
 
 noncomputable section

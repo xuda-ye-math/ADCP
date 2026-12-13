@@ -2,13 +2,13 @@ import Mixed.Surplus.ResidualMoments
 import Mixed.Surplus.ResidualCover
 
 /-!
-# One-factor deletion step for the residual product (Section 7.2, Lemma 23)
+# One-factor deletion step for the residual product (Section 8.2, Lemma 23)
 
 For any threshold `0 < ρ ≤ 1/2`, if the deleted fraction `p = |N_i(S)| / |V(G_i)|`
 satisfies `p ≤ ρ`, keep the induced graph on its complement; otherwise pass to the
-edgeless spanning subgraph on that complement. In either case `e' ≤ e / (1 - ρ)` and
-`μ' ≥ μ - (2 / ρ) √(p e)` while retaining survival factor `1 - p` towards `ϱ`.
-Paper Lemma 23 specializes this to `ρ = 1/2`, giving `e' ≤ 2 e` and `μ' ≥ μ - 4 √(p e)`.
+edgeless spanning subgraph on that complement. In either case `m₂' ≤ m₂ / (1 - ρ)` and
+`d' ≥ d - (2 / ρ) √(p m₂)` while retaining survival factor `1 - p` towards `ϱ`.
+Paper Lemma 23 specializes this to `ρ = 1/2`, giving `m₂' ≤ 2 m₂` and `d' ≥ d - 4 √(p m₂)`.
 -/
 
 noncomputable section

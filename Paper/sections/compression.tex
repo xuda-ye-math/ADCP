@@ -1,6 +1,6 @@
 \section{Label compression over finite fields}\label{sec:compression}
 
-In this section we construct open-neighborhood labelings on Cartesian products of blocks whose label count is close to the sum of the prescribed block scales while leaving a vanishing mean fraction of labels unseen (Figure~\ref{fig:compression}); Section~\ref{sec:products} groups the factors into blocks satisfying the required degree bounds. We work with the uniform distribution on each vertex set, so the coordinates of a uniform tuple are independent. A block is a group of coordinates viewed as a single factor with its Cartesian product graph; reordering and grouping coordinates preserve adjacency. All asymptotic estimates in this section are uniform over the choices in each statement, with implied constants depending only on parameters declared fixed.
+Equipped with the query-local random greedy matching of Section~\ref{sec:matching}, we now construct open-neighborhood labelings on Cartesian products of blocks whose label count is close to the sum of the prescribed block scales while leaving a vanishing mean fraction of labels unseen (Figure~\ref{fig:compression}). Throughout this section, a block denotes a group of coordinates viewed as a single factor with its Cartesian product graph; reordering and grouping coordinates preserve adjacency, and all asymptotic estimates are uniform over the choices in each statement, with implied constants depending only on parameters declared fixed.
 
 \begin{figure}[!htb]
 \centering
@@ -19,7 +19,7 @@ For a map $\psi$ on $V(H)$ taking values in a set of $L_\psi$ labels, define the
 \end{equation}
 No proper coloring condition is imposed and labels may go unused. Selecting a label uniformly at random picks on average a fraction $1/L_\psi$ of the vertices, while the mean fraction of vertices having no neighbor with that label is $e(\psi)/L_\psi$.
 
-Let $F$ be a finite field of order $Q$ (a power of two), and put $T := Q - 1$. Write $[L] := \{1, \dots, L\}$ for a positive integer $L$. Assign to each vertex $x \in V(H)$ a pair of labels $P(x) \in F$ and $\chi(x) \in [L]$. For each nonzero field element $\delta \in F^\times$, define
+Let $F$ be a finite field of order $Q$ (a power of two), and put $T := Q - 1$. Assign to each vertex $x \in V(H)$ a pair of labels $P(x) \in F$ and $\chi(x) \in [L]$. For each nonzero field element $\delta \in F^\times$, define
 \begin{equation}\label{eq:two}
   V_\delta(x) := \{\chi(y) : y \sim_H x,\ P(y) = P(x) + \delta\}, \qquad
   u_*(P, \chi) := \E_x\Biggl[\sum_{\delta \in F^\times} \card{V_\delta(x)}\Biggr].
@@ -29,7 +29,7 @@ Knowing the source $x$ and the neighbor's first label determines $\delta$, so th
   u_*(P, \chi) \Le u(P, \chi) \Le \bar{d}(H), \qquad
   u_*(P, \chi) \Le T L.
 \end{equation}
-Counting only nonzero changes $\delta \in F^\times$ allows us later to recode the second label at source and destination with independent bijections.
+Counting only nonzero changes $\delta \in F^\times$ ensures that every counted move changes the first label, allowing independent recoding of the second label at source and destination.
 
 \begin{lemma}\label{lem:start}
 Let $b \Ge 1$ be an integer. If a graph $H$ satisfies
@@ -51,9 +51,9 @@ Assign independent uniform pairs in $F \times [b]$ to all vertices. At a vertex 
 Some deterministic realization attains at least this expectation.
 \end{proof}
 
-For large $Q$, the initial alphabet $F \times [b]$ has size $Qb$ while the mean degree is at most $2b$. Lemma~\ref{lem:reduction} reduces the number of second labels per block at arbitrarily small relative loss, using a number of blocks independent of the second-alphabet size $L$.
+For large $Q$, the initial alphabet $F \times [b]$ has size $Qb$ while the mean degree is at most $2b$. The next four subsections build a single block-compression step that reduces the number of second labels per block at arbitrarily small relative loss, using a number of blocks independent of the second-alphabet size $L$.
 
-Each input block contributes to a product state whose long coordinates lie over a characteristic-two extension field $\K / F$ and whose short coordinates track second-label shifts, so that moving along an edge translates the long coordinate along a field line whose slope is determined by the block row and first-label change, with prescribed shifts in the remaining coordinates. To reduce the number of second labels per block by a fixed proportion, we restrict the middle color coordinate to a target subset of corresponding density and reserve the complementary random fraction of states. A first random greedy matching colors almost all eligible unreserved states while forbidding line collisions, and a second matching assigns shifted colors at reserved states, requiring the competing proposal actions to belong to an exclusion table. For each fixed output and competing direction, disjointness of permitted and excluded actions prevents a proposal and a reserved arrival from producing that output simultaneously, while remaining collisions are bounded by counting pairs of marks (Lemma~\ref{lem:recover}). Finally, moving along a graph edge modifies only one block of the exclusion table, so the uniform query bound of Lemma~\ref{lem:queries} keeps the relative transfer loss bounded by a constant divided by the number of blocks, independently of $L$.
+Each input block contributes to a product state whose long coordinates lie over a characteristic-two extension field $\K / F$ and whose short coordinates track second-label shifts, so that moving along an edge translates the long coordinate along a field line whose slope is determined by the block row and first-label change, with prescribed shifts in the remaining coordinates. To reduce the number of second labels per block by a fixed proportion, we restrict the middle color coordinate to a target subset of corresponding density and reserve the complementary random fraction of states. A first random greedy matching colors almost all eligible unreserved states while forbidding line collisions, and a second matching assigns shifted colors at reserved states, requiring the competing proposal actions to belong to an exclusion table. For each fixed output and competing direction, disjointness of permitted and excluded actions prevents a proposal and a reserved arrival from producing that output simultaneously, while remaining collisions are bounded by counting pairs of marks. Finally, moving along a graph edge modifies only one block of the exclusion table, so the uniform query bound of Lemma~\ref{lem:queries} keeps the relative transfer loss bounded by a constant divided by the number of blocks, independently of $L$.
 
 \subsection{Finite-field lines and intersections}\label{subsec:geometry}
 
@@ -326,7 +326,7 @@ uniformly over $L \Ge 1$ and all allowed laws of $(\cP, \cB)$.
 \begin{proof}
 There are $N\card{\cP}$ permitted arrivals in total. To bound losses at unreserved destinations, count discarded arrivals even for actions outside $\cP$. For any fixed action, translation permutes $\Omega$, so each $(h, z)$ occurs equally often as a destination; with the incoming row fixed, Lemma~\ref{lem:first-loss} bounds the expected loss divided by $N$ by \eqref{eq:first-loss}. Summing over all $rML$ actions and normalizing by $NrML$ gives the same upper bound. By Lemma~\ref{lem:second}, each unmatched reserved state loses at most $rML$ arrivals, adding at most $\xi$ to the normalized loss.
 
-It remains to subtract duplicate records sharing the same output. Fix an output as in \eqref{eq:indicated}. At a regular pair $(z_X, w)$, the mark indices \eqref{eq:necessary} for distinct $a$ are pairwise distinct by Lemma~\ref{lem:regular}. If $l \Ge 2$ records produce this output, Lemma~\ref{lem:recover} implies that at least $l$ of these marks are present, so the excess $l - 1$ is bounded by the number of unordered pairs of present marks. By independence, the expected excess is at most $\binom{r}{2} p^2$.
+It remains to subtract duplicate records sharing the same output. Fix an output as in \eqref{eq:indicated}. At a regular pair $(z_X, w)$, the mark indices \eqref{eq:necessary} for distinct $a$ are pairwise distinct by Lemma~\ref{lem:regular}. If $\ell \Ge 2$ records produce this output, Lemma~\ref{lem:recover} implies that at least $\ell$ of these marks are present, so the excess $\ell - 1$ is bounded by the number of unordered pairs of present marks. By independence, the expected excess is at most $\binom{r}{2} p^2$.
 
 Enlarge the output space to allow all $w \in \K$, giving $N T m M L = N r M L$ possible outputs. By Lemma~\ref{lem:regular}, at most a fraction $(r + 1)/M$ of outputs have $(z_X, w)$ irregular, and each has excess at most $r$ by Lemma~\ref{lem:recover}, adding at most $r(r + 1)/M$ to the normalized loss. Rounding $\card{W}/M \Ge \rho - 1/M$ adds at most $r p / M$ to~\eqref{eq:first-loss}. Averaging over $X$ yields \eqref{eq:mean-count}.
 \end{proof}
@@ -335,24 +335,24 @@ Enlarge the output space to allow all $w \in \K$, giving $N T m M L = N r M L$ p
 
 We now connect the state space $\Omega$ to a product of $J = mM$ graphs $H_\nu$ indexed by $\nu = (i, v) \in K \times \K$. Suppose each $H_\nu$ carries a label pair $(P_\nu, \chi_\nu)$ in $F \times [L]$ with $u_\nu := u_*(P_\nu, \chi_\nu) \Ge \tau T L$, where $0 < \tau \Le 1 - \beta$.
 
-Choose mutually independent uniform scalars $\theta_\nu \in F^\times$ across all blocks $\nu$ and mutually independent uniform bijections $\pi_{\nu, a_0} : [L] \to U$ across all pairs $(\nu, a_0) \in (K \times \K) \times F$, with both families independent of each other. At a product word $\mathbf{x} = (x_\nu)_\nu$, set
+Choose mutually independent uniform scalars $\theta_\nu \in F^\times$ across all blocks $\nu$ and mutually independent uniform bijections $\pi_{\nu, q} : [L] \to U$ across all pairs $(\nu, q) \in (K \times \K) \times F$, with both families independent of each other. At a product word $\mathbf{x} = (x_\nu)_\nu$, set
 \begin{equation*}
-  a_\nu := \theta_\nu P_\nu(x_\nu), \qquad
-  b_\nu := \pi_{\nu, a_\nu}\bigl(\chi_\nu(x_\nu)\bigr), \qquad
-  P'(\mathbf{x}) := \sum_\nu a_\nu.
+  q_\nu := \theta_\nu P_\nu(x_\nu), \qquad
+  t_\nu := \pi_{\nu, q_\nu}\bigl(\chi_\nu(x_\nu)\bigr), \qquad
+  P'(\mathbf{x}) := \sum_\nu q_\nu.
 \end{equation*}
 For $\nu = (i, v)$, let $z^{(\nu)} \in Z$ vanish outside row $i$ with entry
 \begin{equation}\label{eq:quadratic}
-  z_i^{(\nu)} := \bigl(a_\nu v, (i a_\nu + \zeta a_\nu^2) v\bigr).
+  z_i^{(\nu)} := \bigl(q_\nu v, (i q_\nu + \zeta q_\nu^2) v\bigr).
 \end{equation}
 Choose an independent uniform shift $\omega$ in the group $\Omega$ of \eqref{eq:states}, and define the state
 \begin{equation}\label{eq:translated}
-  X = X(\mathbf{x}) := \omega + \sum_{\nu = (i, v)} \bigl(i a_\nu, z^{(\nu)}, b_\nu e_i\bigr).
+  X = X(\mathbf{x}) := \omega + \sum_{\nu = (i, v)} \bigl(i q_\nu, z^{(\nu)}, t_\nu e_i\bigr).
 \end{equation}
 
 For $a = (i, \delta) \in \mathcal{A}$, call the action $(a, \delta v, s)$ of block $\nu = (i, v)$ available at $\mathbf{x}$ if
 \begin{equation}\label{eq:available}
-  s \in \bigl\{\pi_{\nu, a_\nu + \delta}(l) - b_\nu : l \in V_{\delta / \theta_\nu}(x_\nu)\bigr\},
+  s \in \bigl\{\pi_{\nu, q_\nu + \delta}(\ell) - t_\nu : \ell \in V_{\delta / \theta_\nu}(x_\nu)\bigr\},
 \end{equation}
 where $V$ is formed from $(P_\nu, \chi_\nu)$. Independently of the preceding choices and mutually independently across all actions in all blocks, draw two independent Bernoulli random variables with success probabilities
 \begin{equation}\label{eq:coins}
@@ -369,19 +369,17 @@ Every action $(a, \delta v, s) \in \cP(\mathbf{x})$ with $a = (i, \delta)$ is re
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:available}, block $\nu = (i, v)$ has a neighbor changing $a_\nu$ by $\delta$ and $b_\nu$ by $s$. Because $\mathrm{char}(F) = 2$, the increment in \eqref{eq:quadratic} is
+By \eqref{eq:available}, a neighbor in block $\nu = (i, v)$ shifts $(q_\nu, t_\nu)$ by $(\delta, s)$; as $\mathrm{char}(F) = 2$, \eqref{eq:quadratic} shifts by
 \begin{equation*}
   \bigl(\delta v, (i\delta + \zeta \delta^2) v\bigr) = (\delta v, \lambda_a \delta v),
 \end{equation*}
 and the remaining coordinates of \eqref{eq:translated} change by $i\delta$ and $s e_i$, matching \eqref{eq:action}. Every other block keeps both its letter and its random data unchanged.
 
-For a fixed action, condition on $x_\nu$, $\theta_\nu$, and $\pi_{\nu, a_\nu}$. Since $\delta \ne 0$, the bijection $\pi_{\nu, a_\nu + \delta}$ is independent and uniform, so the availability probability is $\card{V_{\delta/\theta_\nu}(x_\nu)} / L$. As $\theta_\nu$ varies, $\delta / \theta_\nu$ is uniform in $F^\times$; averaging over $\theta_\nu$ and $x_\nu$ yields $u_\nu / (T L)$ by \eqref{eq:two}. Thinning with \eqref{eq:coins} gives marginal probabilities $\tau$ for $\cP$ and $(1 - \tau)\beta / (1 - \tau) = \beta$ for $\cB$. Different blocks are mutually independent and independent of the seed, and conditioning on everything except $\omega$ fixes $(\cP, \cB)$ while making $X$ uniform in $\Omega$.
+For a fixed action, condition on $x_\nu$, $\theta_\nu$, and $\pi_{\nu, q_\nu}$. Since $\delta \ne 0$, the bijection $\pi_{\nu, q_\nu + \delta}$ is independent and uniform, so the availability probability is $\card{V_{\delta/\theta_\nu}(x_\nu)} / L$. As $\theta_\nu$ varies, $\delta / \theta_\nu$ is uniform in $F^\times$; averaging over $\theta_\nu$ and $x_\nu$ yields $u_\nu / (T L)$ by \eqref{eq:two}. Thinning with \eqref{eq:coins} gives marginal probabilities $\tau$ for $\cP$ and $(1 - \tau)\beta / (1 - \tau) = \beta$ for $\cB$. Different blocks are mutually independent and independent of the seed, and conditioning on everything except $\omega$ fixes $(\cP, \cB)$ while making $X$ uniform in $\Omega$.
 \end{proof}
 
-Evaluate $\widehat{U}(X)$ in \eqref{eq:frozen} using the frozen tables $\cP(\mathbf{x}), \cB(\mathbf{x})$, and take $C_1$ from Lemma~\ref{lem:second}.
-
 \begin{lemma}\label{lem:transfer}
-The random labeling $(P', \chi')$ satisfies
+Evaluating $\widehat{U}(X)$ in \eqref{eq:frozen} with the frozen tables $\cP(\mathbf{x}), \cB(\mathbf{x})$ and taking $C_1$ from Lemma~\ref{lem:second}, the random labeling $(P', \chi')$ satisfies
 \begin{equation}\label{eq:transfer}
   \E[u_*(P', \chi')] \Ge \E[\card{\widehat{U}(X)}] - T L C_1.
 \end{equation}
@@ -398,7 +396,6 @@ Count exceptions over all actions, whether permitted or not. Conditioning on eve
 Averaging over the seed bounds this by $T L C_1$ by Lemma~\ref{lem:second}; averaging over uniform $\mathbf{x}$ yields \eqref{eq:transfer}.
 \end{proof}
 
-\pagebreak[4]
 Combining Proposition~\ref{prop:count} with Lemmas~\ref{lem:realize} and~\ref{lem:transfer} gives the block-compression lemma.
 
 \begin{lemma}\label{lem:reduction}

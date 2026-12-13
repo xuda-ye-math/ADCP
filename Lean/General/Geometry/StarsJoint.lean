@@ -1,7 +1,7 @@
 import General.Geometry.Stars
 
 /-!
-# Double centers `C_{ab}(z, w)` (Section 4.2, Lemma 5 and Lemma 6)
+# Double centers `C_{ab}(z, w)` (Section 5.2, Lemma 5 and Lemma 6)
 
 Two directions `a, b` in distinct rows specify a unique point `C_{ab}(z, w)` of
 their affine span with `Σ₁ = 0` and `Σ₂ = w`. At a regular pair `(z, w)`, the

@@ -1,7 +1,7 @@
 import Mixed.Surplus.Residual
 
 /-!
-# Peeling one coordinate at a time (Section 7.2, Lemma 24)
+# Peeling one coordinate at a time (Section 8.2, Lemma 24)
 
 We process a suffix first, keeping a single reserve for every prefix.
 The auxiliary accumulator `m` tracks the sum of selected hit fractions
@@ -135,7 +135,7 @@ theorem build (hr : 0 < r) (hρ : 0 < ρ) (hρ' : ρ ≤ 1/2) (ha : 0 < a)
 end Peel
 
 /-- First-coordinate peeling yielding survival probability `ϱ ≤ exp(-min(M, S_A(r)))`
-and a residual product `A'` (`T`) of controlled mean and second moment (Section 7.2, Lemma 24). -/
+and a residual product `A'` (`T`) of controlled mean and second moment (Section 8.2, Lemma 24). -/
 theorem residual_product (L : List Factor) {a ρ r M : ℝ}
     (hr : 0 < r) (hρ : 0 < ρ) (hρ' : ρ ≤ 1/2) (ha : 0 < a) (hM : 0 ≤ M) :
     ∃ (T : List Factor) (ϱ : ℝ), 0 ≤ ϱ ∧ ϱ ≤ exp (-min M (totalSurplus L r)) ∧

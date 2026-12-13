@@ -1,7 +1,7 @@
 import ADCP.Packing.Neighbors
 
 /-!
-# One-step drift of the quadratic potential `Z_j` (Section 3, eq. (3.4) (`eq:drift`))
+# One-step drift of the quadratic potential `Z_j` (Section 4, eq. (4.4) (`eq:drift`))
 
 For a surviving vertex `v`, the updated deviation is `x_v + u_j - Y_v`, where
 `x_v = d_j(v) - D_j` and `Y_v` counts removed active neighbors in `Γ(v)`.

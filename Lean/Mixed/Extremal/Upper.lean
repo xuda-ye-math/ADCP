@@ -2,10 +2,10 @@ import Mixed.Bounds.Expo
 import Mixed.Extremal.Rounding
 
 /-!
-# Sharp upper envelopes over `C(Λ, D)` and `M(Λ, R)` (Section 6, Theorem 5)
+# Sharp upper envelopes over `C(μ, D)` and `M(μ, R)` (Section 7, Theorem 5)
 
-Proves `sup_{H ∈ C(Λ, D)} D(H) ~ u(Λ, D)` and `sup_{H ∈ M(Λ, R)} D(H) ~ u(Λ, R)`
-uniformly over integers `D ≥ 1` and reals `R ≥ 1` as `Λ → ∞` through rationals.
+Proves `sup_{H ∈ C(μ, D)} D(H) ~ φ(μ, D)` and `sup_{H ∈ M(μ, R)} D(H) ~ φ(μ, R)`
+uniformly over integers `D ≥ 1` and reals `R ≥ 1` as `μ → ∞` through rationals.
 -/
 
 noncomputable section

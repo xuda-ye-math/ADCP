@@ -1,13 +1,13 @@
 import ADCP.Packing.System
 
 /-!
-# Accepted matching and query-local dependence `Q(v)` (Section 3, Lemma 2)
+# Accepted matching and query-local dependence `Q(v)` (Section 4, Lemma 2)
 
 The newest offer is at index zero. A vertex `v` traces its outcome backwards
 through eligible incident offers. This backward vertex-dependency closure `deps`
 depends only on the ambient potential hypergraph and the offer sequence, so it
 works simultaneously across all initial live sets `V₀` (and tables) and induces
-the queried block set `Q(v)` in Section 3, Lemma 2 (eq. (3.6) (`eq:queries`)).
+the queried block set `Q(v)` in Section 4, Lemma 2 (eq. (4.6) (`eq:queries`)).
 -/
 
 noncomputable section
@@ -243,7 +243,7 @@ variable [Nonempty E]
 
 /-- Finite vertex-dependency estimate: the mean size of the backward closure
 `deps` grows by at most `1 + k B / |E|` per offer, giving `(1 + k B / |E|)^j`
-after `j` offers (Section 3, Lemma 2, eq. (3.6) (`eq:queries`)). In Section 4.3,
+after `j` offers (Section 4, Lemma 2, eq. (4.6) (`eq:queries`)). In Section 5.3,
 this yields the slightly looser finite query bound `exp((r + 1) s₁)` in place of
 the paper's `C₁ = (r / (r + 1)) (exp((r + 1) s₁) - 1)`. -/
 theorem expect_card_deps_le (j : ℕ) (v : V) :

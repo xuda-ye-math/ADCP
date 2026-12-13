@@ -1,7 +1,7 @@
 import General.Actions.Interface
 
 /-!
-# Uniform block compression on non-identical finite laws (Section 4.5, Lemma 14)
+# Uniform block compression on non-identical finite laws (Section 5.5, Lemma 14)
 
 The row count `m` and compression ratio `J' / J ≤ 1 - α` are fixed before
 the second-label alphabet size `L`, the block laws, and the block scale `b`.

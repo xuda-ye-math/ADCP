@@ -1,7 +1,7 @@
 import ADCP.Packing.System
 
 /-!
-# Active neighbors `Γ(v)` and removed counts `Y_v` (Section 3)
+# Active neighbors `Γ(v)` and removed counts `Y_v` (Section 4)
 
 The active edges through a live vertex `v` are disjoint away from `v`.
 Consequently a step preserving `v` reduces its active degree `d_j(v)` by
@@ -15,7 +15,7 @@ open Finset
 variable {V E : Type} {k B : ℕ} [DecidableEq V] [DecidableEq E]
 variable (G : System V E k B)
 
-/-- Active neighbors `Γ(v)`: vertices other than `v` on active edges through `v` (Section 3). -/
+/-- Active neighbors `Γ(v)`: vertices other than `v` on active edges through `v` (Section 4). -/
 def neighbors (V_j : Finset V) (v : V) : Finset V :=
   (G.inc V_j v).biUnion fun e => (G.edge e).erase v
 

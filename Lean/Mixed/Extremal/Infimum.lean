@@ -3,9 +3,9 @@ import Mixed.Extremal.LowerModel
 import Mixed.Extremal.Threshold
 
 /-!
-# Sharp lower envelope over `M(Λ, R)` and second-moment threshold (Section 6, Theorem 5 & Corollary 6(b))
+# Sharp lower envelope over `M(μ, R)` and second-moment threshold (Section 7, Theorem 5 & Corollary 6(b))
 
-Proves `inf_{H ∈ M(Λ, R)} D(H) ~ f(R - 1)` uniformly in `R ≥ 1` (Theorem 5) and
+Proves `inf_{H ∈ M(μ, R)} D(H) ~ f(R - 1)` uniformly in `R ≥ 1` (Theorem 5) and
 the uniform convergence threshold `R → 1` (Corollary 6(b)).
 -/
 

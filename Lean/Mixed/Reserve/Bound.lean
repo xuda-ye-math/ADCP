@@ -4,7 +4,7 @@ import Mixed.Labels.Iteration
 import Mixed.Reserve.Repair
 
 /-!
-# Suffix-repair bound with an arbitrary reserve (Section 5.1, Proposition 3)
+# Suffix-repair bound with an arbitrary reserve (Section 6.1, Proposition 3)
 
 No restriction is placed on the order of a factor. The constant `C_{ε,k}` is
 chosen before the scale `D ≥ 1`, the factor list `A`, and the reserve graph `B`.
@@ -17,7 +17,7 @@ open scoped Classical BigOperators
 
 open Factor
 
-/-- The grouping condition (Section 5.1, eq. (5.5) (`eq:group-hyp`)) at scale `D ≥ 1`: every factor
+/-- The grouping condition (Section 6.1, eq. (6.5) (`eq:group-hyp`)) at scale `D ≥ 1`: every factor
 mean is at most `D`, and every subproduct `H'` with `d̄(H') ≥ D` satisfies
 `E₂(H') ≤ D d̄(H')`. A pointwise degree cap `D` or a global second-moment bound
 `E₂(A) ≤ D^2` both suffice. -/
@@ -73,8 +73,8 @@ theorem cost (p : Parameters ε k) (he : 0 < ε)
 
 end Reserve.Parameters
 
-/-- Suffix-repair estimate for an abstract demand (Section 5.1, Proposition 3).
-The reserve price is multiplied by an arbitrarily high power of `D / t_A`. -/
+/-- Suffix-repair estimate for an abstract demand (Section 6.1, Proposition 3).
+The reserve price is multiplied by an arbitrarily high power of `D / (1 + d̄(A))`. -/
 theorem demand_bound (ε : ℝ) (he : 0 < ε) (k : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (D : ℝ), 1 ≤ D → ∀ (L : List Factor), Limited L D → ∀ Dem : Demand,
       Dem.cost (chain L) ≤ (1+ε)/(1+(chain L).mean)*Dem.mass +

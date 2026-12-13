@@ -49,8 +49,8 @@ theorem gap_forces_growth (L : List Factor) :
   rw [div_le_iff₀ h,sq]
   exact mul_le_mul_of_nonneg_left he hm
 
-/-- Theorem 7 (Section 7, eq. (7.2) (`eq:gap`)): under the second-moment gap
-`Λ^2 / E₂(H) - log(1 + Λ) → +∞`, `D(H) → 1` holds iff `S_δ(H) → 0` for every `δ > 0`. -/
+/-- Theorem 7 (Section 8, eq. (8.2) (`eq:gap`)): under the second-moment gap
+`d̄(H)^2 / E₂(H) - log(1 + d̄(H)) → +∞`, `D(H) → 1` holds iff `S_δ(H) → 0` for every `δ > 0`. -/
 theorem gap_criterion {ι : Type*} {l : Filter ι} {L : ι → List Factor}
     (h : Tendsto (fun n => (chain (L n)).mean^2/energy (L n) -
         Real.log (1+(chain (L n)).mean)) l atTop) :
@@ -58,8 +58,8 @@ theorem gap_criterion {ι : Type*} {l : Filter ι} {L : ι → List Factor}
     ∀ δ : ℝ, 0 < δ → Tendsto (fun n => surplusAt (L n) δ) l (𝓝 0) :=
   surplus_criterion_energy (tendsto_atTop_mono (fun n => gap_forces_growth (L n)) h) h
 
-/-- Corollary 3(b) (Section 5.2, eq. (5.15) (`eq:hamming`)): mixed Hamming graphs `K_{q₁} □ ⋯ □ K_{q_n}`
-satisfy `D(H) → 1` whenever `max_i (q_i - 1) / t_H → 0`. -/
+/-- Corollary 3(b) (Section 6.2, eq. (6.15) (`eq:hamming`)): mixed Hamming graphs `K_{q₁} □ ⋯ □ K_{q_n}`
+satisfy `D(H) → 1` whenever `max_i (q_i - 1) / (1 + d̄(H)) → 0`. -/
 theorem hamming_small_max {ι : Type*} {l : Filter ι} {I : ι → Type} [∀ n, Fintype (I n)]
     (q : ∀ n, I n → ℕ) (hq : ∀ n i, 0 < q n i)
     (hsmall : Tendsto (fun n =>

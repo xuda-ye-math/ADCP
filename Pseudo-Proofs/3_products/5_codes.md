@@ -16,10 +16,10 @@ Solov'eva<sup>[Soloveva_2009](../references.md#references::ref::Soloveva_2009)</
 <a id="3_products/5_codes::def::code"></a>`def::code`
 
 **Definition (Covering codes).**
-For an integer $q \ge 2$, write $[q] = \{1, \dots, q\}$ for an unstructured $q$-letter alphabet. On $[q]^n$ (with $n \ge 0$), the Hamming distance $d(x, y)$ counts the coordinates at which $x$ and $y$ differ. For an integer covering radius $r \ge 0$, define
+For an integer $q \ge 2$, write $[q] = \{1, \dots, q\}$ for an unstructured $q$-letter alphabet. On $[q]^n$ (with $n \ge 0$), the Hamming distance $d(\mathbf{x}, \mathbf{y})$ counts the coordinates at which $\mathbf{x}$ and $\mathbf{y}$ differ. For an integer covering radius $r \ge 0$, define
 
 $$
-K_q(n, r) = \min\bigl\{|C| : C \subseteq [q]^n, \text{ for every } x \in [q]^n \text{ there exists } y \in C \text{ with } d(x, y) \le r\bigr\}.
+K_q(n, r) = \min\bigl\{|C| : C \subseteq [q]^n, \text{ for every } \mathbf{x} \in [q]^n \text{ there exists } \mathbf{y} \in C \text{ with } d(\mathbf{x}, \mathbf{y}) \le r\bigr\}.
 $$
 
 No linearity or algebraic structure is imposed on $C$.
@@ -53,11 +53,11 @@ $$
 In particular, $(1 + n(q - 1)) K_q(n, 1) / q^n \to 1$ as $n \to \infty$ for every fixed integer $q \ge 2$, including non-prime powers such as $q = 6, 10, 12$.
 
 **Proof.**
-Put $H = K_q^{\square n}$ and $D = q - 1 \ge 1$. For every $n \ge 2$ we have $t_H = 1 + n D > D$ and $t_H - D = 1 + (n - 1) D$, so
+Put $H = K_q^{\square n}$ and $D = q - 1 \ge 1$. For every $n \ge 2$ we have $1 + \bar{d}(H) = 1 + n D > D$ and $1 + \bar{d}(H) - D = 1 + (n - 1) D$, so
 
 $$
-\frac{D}{t_H - D} = \frac{D}{1 + (n - 1) D} < \frac{1}{n - 1}, \qquad
-\frac{t_H}{t_H - D} = 1 + \frac{D}{t_H - D} < 1 + \frac{1}{n - 1},
+\frac{D}{1 + \bar{d}(H) - D} = \frac{D}{1 + (n - 1) D} < \frac{1}{n - 1}, \qquad
+\frac{1 + \bar{d}(H)}{1 + \bar{d}(H) - D} = 1 + \frac{D}{1 + \bar{d}(H) - D} < 1 + \frac{1}{n - 1},
 $$
 
 independently of $q$. Applying part 1 of [hamming](3_limits.md#3_products/3_limits::cor::hamming) with tolerance $\varepsilon / 2$ and [balls](#3_products/5_codes::lem::balls) yields

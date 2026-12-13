@@ -26,14 +26,25 @@ $$
 **Proof.**
 
 1. **Moments and typical words.**
-   The star center has degree $m$ and all other vertices have degree at most $2$, so $\bar{d}(T_n) = 2 - 2 / N$ and $\mathbb{E}[d_{T_n}^2] \le 4 + m^2 / N = O_{a, c}(1)$. For $H = T_n^{\square n}$, we have $t = t_H \sim 2 n$ and $E_2(H) = O_{a, c}(n)$. Setting $h = t^{3 / 4}$ in [typical](../4_bounds/3_lower.md#4_bounds/3_lower::def::typical), the atypical fraction vanishes by part 1 of [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass). Let $J$ be the event that a uniform word has at least one letter adjacent to the star center (including the attached path endpoint), so
+   The star center has degree $m$ and all other vertices have degree at most $2$, so $\bar{d}(T_n) = 2 - 2 / N$ and $\mathbb{E}[d_{T_n}^2] \le 4 + m^2 / N = O_{a, c}(1)$. For $H = T_n^{\square n}$, we have $\bar{d}(H) = n (2 - 2 / N) \sim 2 n$ and $E_2(H) = O_{a, c}(n)$. Setting $h = (1 + \bar{d}(H))^{3 / 4}$ in [typical](../4_bounds/3_lower.md#4_bounds/3_lower::def::typical), the atypical fraction vanishes by part 1 of [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass). Let $\mathcal{E}$ be the event that a uniform word has at least one letter adjacent to the star center (including the attached path endpoint), so
 
    $$
-   \mathbb{P}(J) = 1 - (1 - m / N)^n \longrightarrow 1 - e^{-c}.
+   \mathbb{P}(\mathcal{E}) = 1 - (1 - m / N)^n \longrightarrow 1 - e^{-c}.
    $$
 
 2. **Lower bound.**
-   Assign weight $0$ to atypical words, $1 / (t + 2h)$ to typical words outside $J$, and $\min(1 / (t + 2h), 1 / m)$ to typical words in $J$. A center without a letter of degree exceeding $h$ covers weight at most $1$ by part 2 of [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass). Because $m > h > 2$ eventually, any other center reaching a typical word contains exactly one star center and must change it, covering at most $m$ typical words, all lying in $J$. Thus part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight) applies, and multiplying $\mathbb{E}[w]$ by $t$ yields the lower limit since $t / (t + 2h) \to 1$ and $t / m \to 1 / a$.
+   Define weights $w(\mathbf{x})$ on $V(H)$ by
+
+   $$
+   w(\mathbf{x}) =
+   \begin{cases}
+   0, & \mathbf{x} \text{ atypical}, \\
+   \dfrac{1}{1 + \bar{d}(H) + 2h}, & \mathbf{x} \text{ typical and } \mathbf{x} \notin \mathcal{E}, \\
+   \min\left(\dfrac{1}{1 + \bar{d}(H) + 2h}, \dfrac{1}{m}\right), & \mathbf{x} \text{ typical and } \mathbf{x} \in \mathcal{E}.
+   \end{cases}
+   $$
+
+   A center without a letter of degree exceeding $h$ covers weight at most $1$ by part 2 of [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass). Because $m > h > 2$ eventually, any other center reaching a typical word contains exactly one star center and must change it, covering at most $m$ typical words, all lying in $\mathcal{E}$. Thus part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight) applies, and multiplying $\mathbb{E}[w]$ by $1 + \bar{d}(H)$ yields the lower limit since $(1 + \bar{d}(H)) / (1 + \bar{d}(H) + 2h) \to 1$ and $(1 + \bar{d}(H)) / m \to 1 / a$.
 
 3. **Upper bound.**
    For $a \le 1$, [upper](../4_bounds/2_upper.md#4_bounds/2_upper::thm::upper) with a sufficiently large constant $R$ gives $\limsup \mathcal{D}(H) \le 1$. For $a > 1$, select every word whose first star letter (counting the center among the $m$ star vertices) is the star center, covering all words having a star letter via that first coordinate, and cover the remaining words (which induce $P_{N - m}^{\square n}$) by a minimum dominating set. Summing the geometric series gives
@@ -44,4 +55,4 @@ $$
    = \frac{1 - (1 - m / N)^n}{m} + \left(1 - \frac{m}{N}\right)^n g(P_{N - m}^{\square n}).
    $$
 
-   Since $g(P_{N - m}^{\square n}) \sim 1 / (2 n)$ by part 2 of [powers](../3_products/3_limits.md#3_products/3_limits::cor::powers), multiplying by $t \sim 2 n$ yields the matching upper limit. $\blacksquare$
+   Since $g(P_{N - m}^{\square n}) \sim 1 / (2 n)$ by part 2 of [powers](../3_products/3_limits.md#3_products/3_limits::cor::powers), multiplying by $1 + \bar{d}(H) \sim 2 n$ yields the matching upper limit. $\blacksquare$

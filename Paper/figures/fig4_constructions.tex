@@ -48,26 +48,26 @@
 % ---------------- Panel (a): Growing-hub tree T_n ----------------
 \panelcard{0.00}{5.15}{7.25}{3.70}{teal}{(a) Growing-hub tree $T_n$ (Prop.~10)}
 
-\node[hub] (sc) at (2.15, 7.08) {};
+\node[hub] (sc) at (2.15, 7.22) {};
 \node[font=\small, crimson, above right=4pt] at (sc) {deg.\ $m$};
 
 \foreach \ang in {110, 145, 180, 215, 250} {
-  \coordinate (sl\ang) at ($(sc) + (\ang:0.96)$);
+  \coordinate (sl\ang) at ($(sc) + (\ang:0.92)$);
   \draw[slatehdr, thick] (sc) -- (sl\ang);
   \node[leaf] at (sl\ang) {};
 }
 
-\coordinate (p1) at (3.45, 7.08);
-\coordinate (p2) at (4.45, 7.08);
-\coordinate (p3) at (6.40, 7.08);
+\coordinate (p1) at (3.45, 7.22);
+\coordinate (p2) at (4.45, 7.22);
+\coordinate (p3) at (6.40, 7.22);
 \draw[navy, very thick] (sc) -- (p1) -- (p2);
 \draw[navy, very thick, dotted] (p2) -- (p3);
 \node[vtx] at (p1) {};
 \node[vtx] at (p2) {};
 \node[vtx] at (p3) {};
-\node[font=\small, navy] at (5.05, 6.56) {path $N - m$};
+\node[font=\small, navy] at (5.05, 6.72) {path $N - m$};
 
-\node[font=\small] at (3.625, 5.66) {%
+\node[font=\small] at (3.625, 5.72) {%
   $\lim_{n\to\infty}\cD(T_n^{\square n}) \in (0, 1]$,\quad $m \sim 2an$,\ $N \sim nm/c$
 };
 
@@ -75,8 +75,8 @@
 \panelcard{7.75}{5.15}{7.25}{3.70}{amber}{(b) Bridge graph $G_m$ (Prop.~12)}
 
 \def\cx{9.65}
-\def\cy{7.08}
-\def\rad{0.82}
+\def\cy{7.22}
+\def\rad{0.78}
 \foreach \k in {0,1,2,3,4} {
   \pgfmathsetmacro{\ang}{\k * 72}
   \coordinate (c\k) at ({\cx + \rad * cos(\ang)}, {\cy + \rad * sin(\ang)});
@@ -92,22 +92,22 @@
 \foreach \k in {0,1,2,3,4} {
   \node[vtx] at (c\k) {};
 }
-\node[font=\small\bfseries, navy] at (8.42, 7.08) {$K_m$};
+\node[font=\small\bfseries, navy] at (8.42, 7.22) {$K_m$};
 
-\coordinate (bp1) at (11.65, 7.08);
-\coordinate (bp2) at (12.60, 7.08);
-\coordinate (bp3) at (14.20, 7.08);
+\coordinate (bp1) at (11.65, 7.22);
+\coordinate (bp2) at (12.60, 7.22);
+\coordinate (bp3) at (14.20, 7.22);
 \draw[crimson, ultra thick] (c0) -- (bp1);
-\node[font=\small\bfseries, crimson, above=4pt] at (11.06, 7.12) {bridge};
+\node[font=\small\bfseries, crimson, above=4pt] at (11.06, 7.26) {bridge};
 \draw[amber!90!black, very thick] (bp1) -- (bp2);
 \draw[amber!90!black, very thick, dotted] (bp2) -- (bp3);
 \node[vtx] at (bp1) {};
 \node[vtx] at (bp2) {};
 \node[vtx] at (bp3) {};
-\node[font=\small\bfseries, amber!90!black] at (13.05, 6.56) {path $P_m$};
+\node[font=\small\bfseries, amber!90!black] at (13.05, 6.72) {path $P_m$};
 
-\node[font=\footnotesize] at (11.375, 5.66) {%
-  $\cD(G_m^{\square n}) - \frac{t_H}{(2n{+}1)2^n} \to 1 \quad (m, n \to \infty)$
+\node[font=\small] at (11.375, 5.72) {%
+  $\cD(G_m^{\square n}) = 1 + \dfrac{1 + n(m{+}1)/2}{(2n{+}1)2^n} + o(1)$
 };
 
 % ---------------- Panel (c): Paired graphs G_n vs G'_n (full width!) ----------------
@@ -124,19 +124,19 @@
 \node[font=\footnotesize\bfseries, crimson] at (5.40, 3.23) {Hubs~2 ($k/2$)};
 
 \draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (1.30, 1.88) rectangle (2.90, 2.38);
-\node[font=\small\bfseries, navy] at (2.10, 2.13) {$U_1$ ($l$)};
+\node[font=\small\bfseries, navy] at (2.10, 2.13) {$U_1$ ($\ell$)};
 \draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (4.60, 1.88) rectangle (6.20, 2.38);
-\node[font=\small\bfseries, navy] at (5.40, 2.13) {$U_2$ ($l$)};
+\node[font=\small\bfseries, navy] at (5.40, 2.13) {$U_2$ ($\ell$)};
 
 \draw[navy, very thick] (2.10, 2.98) -- (2.10, 2.38);
 \draw[navy, very thick] (5.40, 2.98) -- (5.40, 2.38);
-\node[font=\footnotesize, navy, left=2pt] at (2.10, 2.68) {$K_{k/2, l}$};
-\node[font=\footnotesize, navy, right=2pt] at (5.40, 2.68) {$K_{k/2, l}$};
+\node[font=\footnotesize, navy, left=2pt] at (2.10, 2.68) {$K_{k/2, \ell}$};
+\node[font=\footnotesize, navy, right=2pt] at (5.40, 2.68) {$K_{k/2, \ell}$};
 
 \draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, semithick] (0.88, 1.04) rectangle (2.74, 1.48);
-\node[font=\footnotesize, amber!90!black] at (1.81, 1.26) {$l$ leaves/hub};
+\node[font=\footnotesize, amber!90!black] at (1.81, 1.26) {$\ell$ leaves/hub};
 \draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, semithick] (4.76, 1.04) rectangle (6.62, 1.48);
-\node[font=\footnotesize, amber!90!black] at (5.69, 1.26) {$l$ leaves/hub};
+\node[font=\footnotesize, amber!90!black] at (5.69, 1.26) {$\ell$ leaves/hub};
 \draw[amber!90!black, thick] (1.02, 3.23) -- (0.56, 3.23) -- (0.56, 1.26) -- (0.88, 1.26);
 \draw[amber!90!black, thick] (6.48, 3.23) -- (6.94, 3.23) -- (6.94, 1.26) -- (6.62, 1.26);
 
@@ -154,14 +154,14 @@
 \node[font=\footnotesize\bfseries, crimson] at (13.25, 3.23) {Hubs~2 ($k/2$)};
 
 \draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (8.15, 1.88) rectangle (10.35, 2.38);
-\node[font=\small\bfseries, navy] at (9.25, 2.13) {$U_1 \cup U_2$ ($2l$)};
+\node[font=\small\bfseries, navy] at (9.25, 2.13) {$U_1 \cup U_2$ ($2\ell$)};
 
 \draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, thick] (12.05, 1.88) rectangle (14.45, 2.38);
-\node[font=\footnotesize\bfseries, amber!90!black] at (13.25, 2.13) {$2l$ leaves/hub};
+\node[font=\footnotesize\bfseries, amber!90!black] at (13.25, 2.13) {$2\ell$ leaves/hub};
 
 \draw[navy, very thick] (9.25, 2.98) -- (9.25, 2.38);
 \draw[amber!90!black, very thick] (13.25, 2.98) -- (13.25, 2.38);
-\node[font=\footnotesize, navy, left=2pt] at (9.25, 2.68) {$K_{k/2, 2l}$};
+\node[font=\footnotesize, navy, left=2pt] at (9.25, 2.68) {$K_{k/2, 2\ell}$};
 
 \node[vtx] (zgp) at (11.25, 1.45) {};
 \node[font=\small, below=2pt] at (zgp) {$z$ + path};

@@ -48,10 +48,10 @@ Combining trees with growing hubs and bridge graphs shows that allowing a connec
      m = n + \lceil x \rceil,
      $$
 
-     and take $G = G_m$ from [bridge](4_bridge.md#6_examples/4_bridge::prop::bridge), which is connected of order $2 m \ge 2 n$. Writing $t = 1 + n (m + 1) / 2$ and noting $n \le m - x < n + 1$, we have
+     and take $G = G_m$ from [bridge](4_bridge.md#6_examples/4_bridge::prop::bridge), which is connected of order $2 m \ge 2 n$. Setting $H = G_m^{\square n}$ and noting $n \le m - x < n + 1$, we have
 
      $$
-     0 \le 1 + \frac{t}{(2 n + 1) 2^n} - r
+     0 \le 1 + \frac{1 + \bar{d}(H)}{(2 n + 1) 2^n} - r
      = \frac{1 + n (m - x + 1) / 2}{(2 n + 1) 2^n}
      \le \frac{n + 2}{2^n}.
      $$

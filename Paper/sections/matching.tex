@@ -1,8 +1,8 @@
 \section{Random greedy matching in linear hypergraphs}\label{sec:matching}
 
-Our label compression in Section~\ref{sec:compression} assigns a color to each state by choosing one slot on each of several lines through that state. A matching enforces that every slot is used at most once, and the matching rule must operate simultaneously across many random tables of available slots.
+To construct nearly collision-free labelings on large product spaces while controlling how single-coordinate changes propagate, we use a randomized hypergraph matching procedure that covers almost all live vertices under a mean-square degree assumption while its outcome at any vertex depends on only a bounded expected number of external input blocks, simultaneously across all input tables.
 
-For nearly regular uniform hypergraphs of fixed edge size at least two and small codegrees, the existence of an almost perfect matching is due to Pippenger \citep[Theorem~1.1]{AY05}. We analyze a finite random greedy procedure on the linear hypergraphs required here. It accommodates an initial mean-square degree error and yields a uniform bound on the expected number of table blocks influencing the outcome at a given vertex.
+For nearly regular uniform hypergraphs of fixed edge size at least two and small codegrees, the existence of an almost perfect matching is due to Pippenger \citep[Theorem~1.1]{AY05}. Here we analyze a finite random greedy offer procedure on linear hypergraphs that accommodates an initial mean-square degree deviation (Lemma~\ref{lem:matching}) and yields a uniform bound on the expected number of input blocks queried to determine the status of a given vertex (Lemma~\ref{lem:queries}).
 
 \subsection{Random offer procedure}
 
@@ -12,7 +12,6 @@ Initial data, possibly random, specify a set $V_0$ of live vertices and a set of
 
 Let $V_j$ be the set of live vertices after $j$ offers and $d_j(v)$ be the number of active edges through $v \in V_j$.
 
-\pagebreak[4]
 \begin{lemma}\label{lem:matching}
 Fix $0 < c \Le b_*$, $C_0 \Ge 0$, and $\xi > 0$. Suppose that
 \begin{equation}\label{eq:initial-error}
@@ -73,16 +72,16 @@ Taking full expectations and iterating from \eqref{eq:initial-error} gives, for 
   \Le \bigl(1 + 2(k - 1)/N\bigr)^j \bigl(C_0 N M + O(jM)\bigr)
   = O_s(N M).
 \end{equation}
-Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $v_j := \E[\card{V_j}]$, Cauchy--Schwarz over vertices and then over the random data gives
+Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $n_j := \E[\card{V_j}]$, Cauchy--Schwarz over vertices and then over the random data gives
 \begin{equation*}
-  v_j - v_{j+1}
+  n_j - n_{j+1}
   = \frac{1}{\Pi} \E\Biggl[\sum_{v \in V_j} d_j(v)\Biggr]
-  \Ge \frac{D_j}{\Pi} v_j - \frac{\sqrt{b_* N \E[Z_j]}}{\Pi}.
+  \Ge \frac{D_j}{\Pi} n_j - \frac{\sqrt{b_* N \E[Z_j]}}{\Pi}.
 \end{equation*}
-By \eqref{eq:deviation}, the subtracted term is $O_s(M^{-1/2})$. Summing over $0 \Le j < sN$ and using $v_j \Ge v_{sN}$, $v_0 \Le b_* N$, and the decreasing lower bound \eqref{eq:time} yields
+By \eqref{eq:deviation}, the subtracted term is $O_s(M^{-1/2})$. Summing over $0 \Le j < sN$ and using $n_j \Ge n_{sN}$, $n_0 \Le b_* N$, and the decreasing lower bound \eqref{eq:time} yields
 \begin{equation*}
-  v_{sN} \int_0^s \frac{\D y}{b_*/c + 2(k - 1) y}
-  \Le v_{sN} \sum_{j=0}^{sN-1} \frac{D_j}{\Pi}
+  n_{sN} \int_0^s \frac{\D y}{b_*/c + 2(k - 1) y}
+  \Le n_{sN} \sum_{j=0}^{sN-1} \frac{D_j}{\Pi}
   \Le b_* N + O_s(N M^{-1/2}).
 \end{equation*}
 The integral diverges as $s \to \infty$, including when $k = 1$. Choose an integer $s \Ge 1$ so that the integral exceeds $(b_* + 1)/\xi$, and then choose an integer $M_0 \Ge \max(1, 2(k - 1))$ large enough that the $O_s(N M^{-1/2})$ error is at most $N$ for all $M \Ge M_0$.
@@ -93,7 +92,7 @@ The integral diverges as $s \to \infty$, including when $k = 1$. Choose an integ
 Suppose part of the initial data is a table indexed by blocks. Suppose further that the remaining initial data specify, before reading the table, at most $a$ blocks for each potential edge such that agreement of two tables on those blocks guarantees identical eligibility of that edge. The padded list of potential edges stays fixed, and the same offer sequence is applied to all tables.
 
 \begin{lemma}\label{lem:queries}
-Fix a vertex $v$ and an integer $s \Ge 1$. There exists a set $\cQ(v)$ of blocks, determined without reading the table, such that agreement of two tables on $\cQ(v)$ determines which edge, if any, is accepted through $v$ in $sN$ offers. Conditionally on the initial data other than the table,
+Fix a vertex $v$ and an integer $s \Ge 1$. There exists a set $\cQ(v)$ of blocks, determined without reading the table, such that agreement of two tables on $\cQ(v)$ guarantees that the same edge, if any, is accepted through $v$ in $sN$ offers. Conditionally on the initial data other than the table,
 \begin{equation}\label{eq:queries}
   \E[\card{\cQ(v)}] \Le a \sum_{\ell \Ge 1} k^{\ell - 1} \frac{s^\ell}{\ell!}.
 \end{equation}
@@ -102,14 +101,14 @@ Fix a vertex $v$ and an integer $s \Ge 1$. There exists a set $\cQ(v)$ of blocks
 \begin{proof}
 Construct a set of included offers as follows: start with all offers of potential edges containing $v$, and whenever an offer is included, also include every earlier offer whose potential edge meets it, repeating until closure. Retain the offer times even if an edge is offered more than once, and define $\cQ(v)$ as the union of the block lists of all included offers.
 
-Proceeding in chronological order, every included offer can be evaluated from the table entries on $\cQ(v)$ alone: Every eligible edge starts with all its vertices live. The construction includes every earlier offer meeting that edge, so earlier decisions determine whether any of its vertices has been removed. Ineligible edges are always rejected. This proves the simultaneous determination across all tables.
+Proceeding in chronological order, every included offer can be evaluated from the table entries on $\cQ(v)$ alone: every eligible edge starts with all its vertices live. The construction includes every earlier offer meeting that edge, so earlier decisions determine whether any of its vertices has been removed. Ineligible edges are always rejected. This proves the simultaneous determination across all tables.
 
 Every included offer terminates a chain of strictly decreasing times beginning with an edge through $v$ in which consecutive edges intersect. For any $\ell$ specified decreasing times, expose the offers in decreasing order of time. The first contains $v$ with probability at most $b_* M / \Pi = 1/N$, and each subsequent offer intersects the previous edge with conditional probability at most $k b_* M / \Pi = k/N$. There are at most $(sN)^\ell / \ell!$ choices of $\ell$ decreasing times. Counting chains and charging at most $a$ blocks to each earliest offer proves~\eqref{eq:queries}.
 \end{proof}
 
 \subsection{Initial degree variance}
 
-We verify \eqref{eq:initial-error} in Section~\ref{sec:compression} by conditioning on a vertex being live. The following elementary observation handles bounded local dependencies among edge-eligibility indicators.
+In applications of Lemma~\ref{lem:matching}, edge eligibilities incident to a live vertex are typically weakly dependent rather than mutually independent, so verifying \eqref{eq:initial-error} requires bounding the conditional variance of an active degree under bounded local overlap. The following elementary observation gives the needed second-moment bound.
 
 \begin{lemma}\label{lem:variance}
 Suppose that, conditionally on a vertex being live, its initial degree is a sum of $O(M)$ indicator variables. If discarding $O(1)$ of these indicators leaves a reduced sum with conditional mean $cM + O(1)$ and in which each remaining indicator is conditionally independent of all but $O(1)$ others taken individually, then the conditional expected squared deviation of the initial degree from $cM$ is $O(M)$.

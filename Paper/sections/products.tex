@@ -1,49 +1,42 @@
 \section{Bounded-degree products and covering codes}\label{sec:products}
 
-We now convert the open-neighborhood labelings of Proposition~\ref{prop:prefix} into dominating sets by recursively repairing uncovered prefixes on reserved suffix coordinates (Figure~\ref{fig:prefix-repair}), and establish Theorem~\ref{thm:products} and Corollaries~\ref{cor:powers}--\ref{cor:connected}.
+Proposition~\ref{prop:prefix} constructs open-neighborhood labelings on products of blocks satisfying a uniform degree-scale condition. To convert such labelings into dominating sets of an arbitrary bounded-degree Cartesian product, we group the factors into admissible blocks and repair uncovered prefixes collectively on reserved suffix coordinates (Figure~\ref{fig:prefix-repair}), establishing Theorem~\ref{thm:products} and Corollaries~\ref{cor:powers}--\ref{cor:connected}.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig2_prefix_repair.pdf}
-\caption{Factor decomposition $A \square B = P \square U \square B$ and fiberwise covering for a uniform label $c \in [L_\psi]$ in Lemma~\ref{lem:repair} and Proposition~\ref{prop:partial}: covered prefixes are dominated by one move in $P$, while missed prefixes receive a recursive cover $Z$ of $V(U) \times S$ on each fiber. The displayed cost bounds apply in the inductive branch $\theta t_A > N_1 D$ of Proposition~\ref{prop:partial} under~\eqref{eq:small}.}
+\caption{Factor decomposition $A \square B = P \square A' \square B$ and fiberwise covering for a uniform label $c \in [L_\psi]$ in Lemma~\ref{lem:repair} and Proposition~\ref{prop:partial}: covered prefixes are dominated by one move in $P$, while missed prefixes receive a recursive cover $Z$ of $V(A') \times S$ on each fiber. The displayed cost bounds apply in the inductive branch $\theta\bigl(1 + \bar{d}(A)\bigr) > N_1 D$ of Proposition~\ref{prop:partial} under~\eqref{eq:small}.}
 \label{fig:prefix-repair}
 \end{figure}
 
 \subsection{Covering prescribed sets of suffixes}\label{subsec:repair}
 
-Throughout Sections~\ref{sec:products}--\ref{sec:examples}, abbreviate the dominating fraction and mean closed-neighborhood size by
-\begin{equation*}
-  g(H) := \frac{\gamma(H)}{\card{V(H)}}, \qquad
-  t_H := 1 + \bar{d}(H) = 1 + \Lambda, \qquad
-  \cD(H) = t_H g(H).
-\end{equation*}
-In a product $A \square B$ we often need to cover only those words whose suffix lies in a prescribed subset $S \subseteq V(B)$. Write $\pi_B(S) := \card{S} / \card{V(B)}$, and let $g(B; S)$ be the minimum of $\pi_B(Z)$ over sets $Z \subseteq V(B)$ whose closed neighborhoods cover $S$, with centers allowed outside $S$. Set
+Recall from \eqref{eq:norm-frac} the dominating fraction $g(H) = \gamma(H)/\card{V(H)}$ and density $\cD(H) = \bigl(1 + \bar{d}(H)\bigr) g(H)$. In a product $A \square B$ we often need to cover only those words whose suffix lies in a prescribed subset $S \subseteq V(B)$. Write $\pi_B(S) := \card{S} / \card{V(B)}$, and let $g(B; S)$ be the minimum of $\pi_B(Z)$ over sets $Z \subseteq V(B)$ whose closed neighborhoods cover $S$, with centers allowed outside $S$. Set
 \begin{equation}\label{eq:partial}
   g(A, B; S) := g(A \square B; V(A) \times S) \Le g(B; S),
 \end{equation}
 where the inequality follows by placing an optimal cover of $S$ at every vertex of $A$.
 
 \begin{lemma}\label{lem:repair}
-If $P$ admits a labeling $\psi$ with $L_\psi$ labels, then for graphs $U, B$ and any subset~$S \subseteq V(B)$,
+If $P$ admits a labeling $\psi$ with $L_\psi$ labels, then for graphs $A', B$ and any subset~$S \subseteq V(B)$,
 \begin{equation}\label{eq:repair}
-  g(P \square U, B; S)
-  \Le \frac{\pi_B(S)}{L_\psi} + \frac{e(\psi)}{L_\psi}\, g(U, B; S).
+  g(P \square A', B; S)
+  \Le \frac{\pi_B(S)}{L_\psi} + \frac{e(\psi)}{L_\psi}\, g(A', B; S).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Let $Z \subseteq V(U \square B)$ be a minimum cover of $V(U) \times S$. For each label $c$, take the union of the two sets
+Let $Z \subseteq V(A' \square B)$ be a minimum cover of $V(A') \times S$. For each label $c$, take the union of the two sets
 \begin{equation*}
-  \{x \in V(P) : \psi(x) = c\} \times V(U) \times S \qquad \text{and} \qquad
+  \{x \in V(P) : \psi(x) = c\} \times V(A') \times S \qquad \text{and} \qquad
   \{x \in V(P) : c \notin U_\psi(x)\} \times Z.
 \end{equation*}
-Every word with last entry in $S$ whose first entry $x$ has a neighbor labeled $c$ reaches the first set by one move in $P$; every remaining target word is covered by the copy of $Z$ at $x$. As $c$ ranges over the $L_\psi$ labels, the first sets partition $V(P) \times V(U) \times S$, while the second sets count each copy of $Z$ at $x$ once per label missing from $U_\psi(x)$. Averaging the sum of their cardinalities yields \eqref{eq:repair} by \eqref{eq:seen}.
+Every word with last entry in $S$ whose first entry $x$ has a neighbor labeled $c$ reaches the first set by one move in $P$; every remaining target word is covered by the copy of $Z$ at $x$. As $c$ ranges over the $L_\psi$ labels, the first sets partition $V(P) \times V(A') \times S$, while the second sets count each copy of $Z$ at $x$ once per label missing from $U_\psi(x)$. Averaging the sum of their cardinalities yields \eqref{eq:repair} by \eqref{eq:seen}.
 \end{proof}
 
 Keep track of the factor list defining each product $A$. For any graph $G$, write $d_G$ for the degree of a uniform random vertex in $G$, abbreviate $d_{G_i}$ to $d_i$, and write $I$ for the index set of the factors of $A$; define
 \begin{equation}\label{eq:moments}
-  E_2(A) := \sum_{i \in I} \E[d_i^2], \qquad
-  t_A := 1 + \bar{d}(A) = 1 + \sum_{i \in I} \bar{d}(G_i).
+  E_2(A) := \sum_{i \in I} \E[d_i^2].
 \end{equation}
 By independence of the uniform coordinates,
 \begin{equation}\label{eq:degree-square}
@@ -66,7 +59,7 @@ showing that $H'$ satisfies \eqref{eq:block}.
 For each $\eps > 0$ and each integer $k \Ge 1$ there exists a constant $C_{\eps, k} > 0$ such that, for every product $A$ and real $D \Ge 1$ satisfying \eqref{eq:group-hyp}, every graph $B$, and every $S \subseteq V(B)$,
 \begin{equation}\label{eq:demand}
   g(A, B; S)
-  \Le \frac{1 + \eps}{t_A} \pi_B(S) + C_{\eps, k} \biggl(\frac{D}{t_A}\biggr)^k g(B; S).
+  \Le \frac{1 + \eps}{1 + \bar{d}(A)} \pi_B(S) + C_{\eps, k} \biggl(\frac{D}{1 + \bar{d}(A)}\biggr)^k g(B; S).
 \end{equation}
 \end{proposition}
 
@@ -77,25 +70,25 @@ Choose $0 < \theta < 1/8$ and then $0 < \eta \Le \theta / 2$ small enough that
   6\eta (1 + \eps) \Le \eps\theta / 2, \qquad
   6\eta \Le \theta^k.
 \end{equation}
-Let $N_1 \Ge 1$ be given by Proposition~\ref{prop:prefix} for $\eta$, set $C_{\eps, k} := (N_1 / \theta)^k$, and induct on the number of factors of $A$. If $\theta t_A \Le N_1 D$, the coefficient of $g(B; S)$ in \eqref{eq:demand} is at least $1$ and \eqref{eq:partial} suffices, including the empty product.
+Let $N_1 \Ge 1$ be given by Proposition~\ref{prop:prefix} for $\eta$, set $C_{\eps, k} := (N_1 / \theta)^k$, and induct on the number of factors of $A$. If $\theta\bigl(1 + \bar{d}(A)\bigr) \Le N_1 D$, the coefficient of $g(B; S)$ in \eqref{eq:demand} is at least $1$, so \eqref{eq:partial} holds (also for $A$ empty).
 
-Assume $\theta t_A > N_1 D$, and put $b := \lfloor (1 - 2\theta) t_A / N_1 \rfloor$. Since $t_A / N_1 > D / \theta$, $D \Ge 1$, and $\theta < 1/8$, we have $b \Ge D$. Using $N_1 \Le N_1 D$ and $N_1 D < \theta t_A$ gives
+Assume $\theta\bigl(1 + \bar{d}(A)\bigr) > N_1 D$, and put $b := \bigl\lfloor (1 - 2\theta)\bigl(1 + \bar{d}(A)\bigr) / N_1 \bigr\rfloor$. Since $\bigl(1 + \bar{d}(A)\bigr) / N_1 > D / \theta$, $D \Ge 1$, and $\theta < 1/8$, we have $b \Ge D$. Using $N_1 \Le N_1 D$ and $N_1 D < \theta\bigl(1 + \bar{d}(A)\bigr)$ gives
 \begin{equation*}
-  (1 - 3\theta) t_A \Le N_1 b, \qquad
-  N_1 (b + D) \Le (1 - \theta) t_A \Le t_A - 1.
+  (1 - 3\theta)\bigl(1 + \bar{d}(A)\bigr) \Le N_1 b, \qquad
+  N_1 (b + D) \Le (1 - \theta)\bigl(1 + \bar{d}(A)\bigr) \Le \bar{d}(A).
 \end{equation*}
-Group successive factors of $A$, closing each group as soon as its mean degree reaches $b$. Each group has mean degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Stop after forming $N_1$ groups and let $P$ be their product; $P$ admits a labeling $\psi$ from Proposition~\ref{prop:prefix} because each group satisfies \eqref{eq:block}. The remaining factors form a shorter product $U$ inheriting \eqref{eq:group-hyp} with $t_U \Ge \theta t_A$.
+Group successive factors of $A$, closing each group as soon as its mean degree reaches $b$. Each group has mean degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Stop after forming $N_1$ groups and let $P$ be their product; $P$ admits a labeling $\psi$ from Proposition~\ref{prop:prefix} because each group satisfies \eqref{eq:block}. The remaining factors form a shorter product $A'$ inheriting \eqref{eq:group-hyp} with $1 + \bar{d}(A') \Ge \theta\bigl(1 + \bar{d}(A)\bigr)$.
 
 By \eqref{eq:prefix}, we have $e(\psi) \Le 3\eta N_1 b$ and
 \begin{equation*}
-  L_\psi \Ge u(\psi) \Ge (1 - 2\eta) N_1 b \Ge (1 - 4\theta) t_A, \qquad
+  L_\psi \Ge u(\psi) \Ge (1 - 2\eta) N_1 b \Ge (1 - 4\theta)\bigl(1 + \bar{d}(A)\bigr), \qquad
   \frac{e(\psi)}{L_\psi} \Le \frac{3\eta}{1 - 2\eta} \Le 6\eta.
 \end{equation*}
-Applying Lemma~\ref{lem:repair} and the induction hypothesis on $U$ yields
+Applying Lemma~\ref{lem:repair} and the induction hypothesis on $A'$ yields
 \begin{equation*}
   g(A, B; S)
-  \Le \biggl(\frac{1 + \eps / 2}{t_A} + \frac{6\eta (1 + \eps)}{\theta t_A}\biggr) \pi_B(S)
-      + \frac{6\eta}{\theta^k} C_{\eps, k} \biggl(\frac{D}{t_A}\biggr)^k g(B; S).
+  \Le \biggl(\frac{1 + \eps / 2}{1 + \bar{d}(A)} + \frac{6\eta (1 + \eps)}{\theta\bigl(1 + \bar{d}(A)\bigr)}\biggr) \pi_B(S)
+      + \frac{6\eta}{\theta^k} C_{\eps, k} \biggl(\frac{D}{1 + \bar{d}(A)}\biggr)^k g(B; S).
 \end{equation*}
 The inequalities in \eqref{eq:small} complete the induction.
 \end{proof}
@@ -113,28 +106,28 @@ since summing $\sum_{x \in N_H[y]} w(x)$ over the centers $y$ of any dominating 
 \begin{proposition}\label{prop:finite-cap}
 If every factor of $H$ has maximum degree at most $\Delta \Ge 1$, then for every $\eps > 0$ and every~integer~$k \Ge 1$, with $C_{\eps, k}$ as in Proposition~\ref{prop:partial},
 \begin{equation}\label{eq:finite-cap}
-  \frac{t_H}{t_H + \Delta} \Le \cD(H)
-  \Le 1 + \eps + C_{\eps, k}\, t_H \biggl(\frac{\Delta}{t_H}\biggr)^k.
+  \frac{1 + \bar{d}(H)}{1 + \bar{d}(H) + \Delta} \Le \cD(H)
+  \Le 1 + \eps + C_{\eps, k} \bigl(1 + \bar{d}(H)\bigr) \biggl(\frac{\Delta}{1 + \bar{d}(H)}\biggr)^k.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Moving along an edge changes only one factor degree, by at most $\Delta$. Hence for $x \in N_H[y]$,
+Moving along an edge changes only one factor degree, by at most $\Delta$. Hence for $\mathbf{x} \in N_H[\mathbf{y}]$,
 \begin{equation*}
-  w(x) := \frac{1}{1 + d_H(x) + \Delta} \Le \frac{1}{1 + d_H(y)},
+  w(\mathbf{x}) := \frac{1}{1 + d_H(\mathbf{x}) + \Delta} \Le \frac{1}{1 + d_H(\mathbf{y})},
 \end{equation*}
-so \eqref{eq:dual} holds, and Jensen's inequality gives $\E[w] \Ge 1 / (t_H + \Delta)$. For the upper bound, apply Proposition~\ref{prop:partial} with $A = H$, $D = \Delta$, and $B$ the one-vertex graph with $S = V(B)$, for which $g(B; S) = \pi_B(S) = 1$. Multiplying both bounds by $t_H$ and recalling \eqref{eq:density} yields \eqref{eq:finite-cap}.
+so \eqref{eq:dual} holds, and Jensen's inequality gives $\E[w] \Ge 1 / \bigl(1 + \bar{d}(H) + \Delta\bigr)$. For the upper bound, apply Proposition~\ref{prop:partial} with $A = H$, $D = \Delta$, and $B$ the one-vertex graph with $S = V(B)$, for which $g(B; S) = \pi_B(S) = 1$. Multiplying both bounds by $1 + \bar{d}(H)$ and recalling \eqref{eq:density} yields \eqref{eq:finite-cap}.
 \end{proof}
 
 \begin{theorem}\label{thm:products}
-For each fixed $\Delta \Ge 1$ and every $\eps > 0$ there exists $\Lambda_0 > 0$ such that, for every Cartesian product $H = G_1 \square \cdots \square G_n$ with $\Lambda \Ge \Lambda_0$ in which each factor has maximum degree at most $\Delta$,
+For each fixed $\Delta \Ge 1$ and every $\eps > 0$ there exists $d_0 > 0$ such that, for every Cartesian product $H = G_1 \square \cdots \square G_n$ with $\bar{d}(H) \Ge d_0$ in which each factor has maximum degree at most $\Delta$,
 \begin{equation}\label{eq:thm-products}
   \card{\cD(H) - 1} < \eps.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-Apply Proposition~\ref{prop:finite-cap} with $k = 2$ and $\eps / 2$ in place of $\eps$. For fixed $\Delta \Ge 1$, as $\Lambda \to \infty$ we have $t_H / (t_H + \Delta) \to 1$ and $C_{\eps/2, 2} \Delta^2 / t_H \to 0$ uniformly in the number and orders of the factors, so choosing $\Lambda_0$ sufficiently large gives~\eqref{eq:thm-products}.
+Apply Proposition~\ref{prop:finite-cap} with $k = 2$ and $\eps / 2$ in place of $\eps$. For fixed $\Delta \Ge 1$, as $\bar{d}(H) \to \infty$ we have $\bigl(1 + \bar{d}(H)\bigr) / \bigl(1 + \bar{d}(H) + \Delta\bigr) \to 1$ and $C_{\eps/2, 2} \Delta^2 / \bigl(1 + \bar{d}(H)\bigr) \to 0$ uniformly in the number and orders of the factors, so choosing $d_0$ sufficiently large gives~\eqref{eq:thm-products}.
 \end{proof}
 
 Theorem~\ref{thm:products} imposes no upper bound on the factor orders and allows disconnected factors and isolated vertices, even in a proportion tending to one. We now specialize to fixed base graphs and products of paths.
@@ -156,10 +149,9 @@ and if $\card{E(G)} > 0$, then
 \end{corollary}
 
 \begin{proof}
-For part (a), if $G$ is edgeless then $\gamma(G^{\square n}) = \card{V(G)}^n$ and $\cD(G^{\square n}) = 1$ for all $n$. Otherwise \mbox{$\bar{d}(G) = 2\card{E(G)}/\card{V(G)} > 0$}, so $n\bar{d}(G) \to \infty$ while the maximum degree of $G$ is fixed; Theorem~\ref{thm:products} gives \eqref{eq:adcp}, and substituting $\bar{d}(G)$ gives \eqref{eq:leading} since $1 + n\bar{d}(G) \sim n\bar{d}(G)$. For part (b), each path $P_{m_i}$ ($m_i \Ge 2$) has maximum degree at most $2$ and mean degree $2(1 - 1/m_i) \Ge 1$, so $\Lambda \Ge n \to \infty$; Theorem~\ref{thm:products} with \mbox{$\Delta = 2$} yields~\eqref{eq:grid}.
+For part (a), if $G$ is edgeless then $\gamma(G^{\square n}) = \card{V(G)}^n$ and $\cD(G^{\square n}) = 1$ for all $n$. Otherwise \mbox{$\bar{d}(G) = 2\card{E(G)}/\card{V(G)} > 0$}, so $n\bar{d}(G) \to \infty$ at fixed maximum degree; Theorem~\ref{thm:products} gives \eqref{eq:adcp}, and hence \eqref{eq:leading} since $1 + n\bar{d}(G) \sim n\bar{d}(G)$. For part (b), each $P_{m_i}$ ($m_i \Ge 2$) has maximum degree at most $2$ and mean degree $2(1 - 1/m_i) \Ge 1$, so the product has mean degree at least $n \to \infty$; Theorem~\ref{thm:products} ($\Delta = 2$) gives~\eqref{eq:grid}.
 \end{proof}
 
-\pagebreak[4]
 Retaining a largest complete factor as the suffix graph $B$ in Proposition~\ref{prop:partial} removes the fixed degree cap for Hamming graphs and settles radius-one covering codes uniformly across all alphabets.
 
 \begin{corollary}\label{cor:codes}
@@ -170,30 +162,30 @@ Retaining a largest complete factor as the suffix graph $B$ in Proposition~\ref{
 In particular, $\lim_{n\to\infty} \cD(K_q^{\square n}) = 1$ for every fixed $q \Ge 2$, including non-prime powers ($q = 6, 10, 12$).
 
 \noindent
-(b) Let $H = K_{q_1} \square \cdots \square K_{q_n}$ be a product of complete graphs ($q_i \Ge 1$) and set \mbox{$D := \max_{1 \Le i \Le n} (q_i - 1)$}, with $D := 0$ for the empty product. Along any sequence with $D / t_H \to 0$,
+(b) Let $H = K_{q_1} \square \cdots \square K_{q_n}$ be a product of complete graphs ($q_i \Ge 1$) and set \mbox{$D := \max_{1 \Le i \Le n} (q_i - 1)$}, with $D := 0$ for the empty product. Along any sequence with $D / \bigl(1 + \bar{d}(H)\bigr) \to 0$,
 \begin{equation}\label{eq:hamming}
   \cD(H) \longrightarrow 1.
 \end{equation}
 \end{corollary}
 
 \begin{proof}
-We prove part (b) first and deduce part (a). Every product $H = K_{q_1} \square \cdots \square K_{q_n}$ is regular, so counting balls gives $\cD(H) \Ge 1$, with equality if $D = 0$. When $D \Ge 1$, reserve one complete factor of order $1 + D$ as $B$ and let $A$ be the product of the remaining factors. Then $t_A = t_H - D$, every factor of $A$ has maximum degree at most $D$, and $g(B) = 1 / (1 + D)$. Applying Proposition~\ref{prop:partial} with $S = V(B)$, $k = 2$, and any $\eps > 0$ yields
+We prove part (b) first and deduce part (a). Every product $H = K_{q_1} \square \cdots \square K_{q_n}$ is regular, so counting balls gives $\cD(H) \Ge 1$, with equality if $D = 0$. When $D \Ge 1$, reserve one complete factor of order $1 + D$ as $B$ and let $A$ be the product of the remaining factors. Then $1 + \bar{d}(A) = 1 + \bar{d}(H) - D$, factors of $A$ have maximum degree at most $D$, and $g(B) = 1 / (1 + D)$. Proposition~\ref{prop:partial} with $S = V(B)$, $k = 2$, and $\eps > 0$ gives
 \begin{equation*}
-  \cD(H) \Le \frac{t_H}{t_A} \biggl(1 + \eps + C_{\eps, 2} \frac{D}{t_A} \cdot \frac{D}{1 + D}\biggr).
+  \cD(H) \Le \frac{1 + \bar{d}(H)}{1 + \bar{d}(A)} \biggl(1 + \eps + C_{\eps, 2} \frac{D}{1 + \bar{d}(A)} \cdot \frac{D}{1 + D}\biggr).
 \end{equation*}
-Since $t_A / t_H = 1 - D / t_H$ and $D / (1 + D) < 1$, the right-hand side is bounded by a function of $D / t_H$ and $\eps$ alone that tends to $1 + \eps$ as $D / t_H \to 0$, proving \eqref{eq:hamming}. For equal alphabets $q_1 = \cdots = q_n = q \Ge 2$,
+Since $\bigl(1 + \bar{d}(A)\bigr) / \bigl(1 + \bar{d}(H)\bigr) = 1 - D / \bigl(1 + \bar{d}(H)\bigr)$ and $D / (1 + D) < 1$, the right-hand side is bounded by a function of $D / \bigl(1 + \bar{d}(H)\bigr)$ and $\eps$ alone that tends to $1 + \eps$ as $D / \bigl(1 + \bar{d}(H)\bigr) \to 0$, proving \eqref{eq:hamming}. For equal alphabets $q_1 = \cdots = q_n = q \Ge 2$,
 \begin{equation*}
-  \frac{D}{t_H} = \frac{q - 1}{1 + n(q - 1)} < \frac{1}{n},
+  \frac{D}{1 + \bar{d}(H)} = \frac{q - 1}{1 + n(q - 1)} < \frac{1}{n},
 \end{equation*}
 independently of $q$; since $K_q(n, 1) = \gamma(K_q^{\square n})$, the preceding estimate (with $\eps / 2$ in place of $\eps$) gives~\eqref{eq:codes-uniform}.
 \end{proof}
 
-For connected $H$, write $\gamma_c(H)$ for the minimum size of a dominating set inducing a connected subgraph.
+For connected bounded-degree products, reserving a small connecting layer shows that requiring connectivity incurs no asymptotic overhead.
 
 \begin{corollary}\label{cor:connected}
-For connected factors with a fixed common maximum degree bound $\Delta \Ge 1$, uniformly as $\Lambda \to \infty$,
+For Cartesian products $H$ of connected factors of maximum degree at most a fixed $\Delta \Ge 1$, uniformly as $\bar{d}(H) \to \infty$,
 \begin{equation*}
-  \frac{(1 + \Lambda)\gamma_c(H)}{\card{V(H)}} \longrightarrow 1.
+  \frac{(1 + \bar{d}(H))\gamma_c(H)}{\card{V(H)}} \longrightarrow 1.
 \end{equation*}
 In particular, $\gamma_c(G^{\square n}) \sim \gamma(G^{\square n})$ as $n \to \infty$ for every fixed connected graph $G$.
 \end{corollary}
@@ -203,11 +195,11 @@ A Cartesian product of connected graphs is connected. Using the connecting-layer
 \begin{equation*}
   \frac{\gamma_c(A \square B)}{\card{V(A \square B)}} \Le g(A) + \frac{1}{\card{V(B)}}.
 \end{equation*}
-Given connected factors of maximum degree at most $\Delta \Ge 1$, for sufficiently large $\Lambda$ form two disjoint groups of factors, closing each as soon as its total mean degree reaches $t_H^{2/3}$; each group has mean degree in $[t_H^{2/3}, t_H^{2/3} + \Delta]$ and therefore order at least $1 + t_H^{2/3}$. Letting $B$ be the product of both groups leaves a remaining product $A$ with $\card{V(B)} \Ge (1 + t_H^{2/3})^2$ and $t_A \Ge t_H - 2(t_H^{2/3} + \Delta)$, so $t_A \sim t_H$. Applying the preceding bound and Theorem~\ref{thm:products} gives, uniformly as $\Lambda \to \infty$,
+Given connected factors of maximum degree at most $\Delta \Ge 1$, for sufficiently large $\bar{d}(H)$ form two disjoint groups of factors, closing each as soon as its total mean degree reaches $\bar{d}(H)^{2/3}$; each group has mean degree in $[\bar{d}(H)^{2/3}, \bar{d}(H)^{2/3} + \Delta]$ and therefore order at least $1 + \bar{d}(H)^{2/3}$. Letting $B$ be the product of both groups leaves a remaining product $A$ with $\card{V(B)} \Ge (1 + \bar{d}(H)^{2/3})^2$ and $\bar{d}(A) \Ge \bar{d}(H) - 2(\bar{d}(H)^{2/3} + \Delta)$, so $1 + \bar{d}(A) \sim 1 + \bar{d}(H)$. Applying the preceding bound and Theorem~\ref{thm:products} gives, uniformly as $\bar{d}(H) \to \infty$,
 \begin{equation*}
   \cD(H)
-  \Le \frac{t_H \gamma_c(H)}{\card{V(H)}}
-  \Le \frac{t_H}{t_A} \cD(A) + \frac{t_H}{(1 + t_H^{2/3})^2} \longrightarrow 1.
+  \Le \frac{(1 + \bar{d}(H)) \gamma_c(H)}{\card{V(H)}}
+  \Le \frac{1 + \bar{d}(H)}{1 + \bar{d}(A)} \cD(A) + \frac{1 + \bar{d}(H)}{(1 + \bar{d}(H)^{2/3})^2} \longrightarrow 1.
 \end{equation*}
 For powers of a fixed connected graph $G$, dividing the asymptotic estimates for $\gamma_c(G^{\square n})$ and $\gamma(G^{\square n})$ yields $\gamma_c(G^{\square n}) \sim \gamma(G^{\square n})$, with equality $1 = 1$ when $\card{V(G)} = 1$.
 \end{proof}

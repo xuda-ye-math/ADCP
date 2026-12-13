@@ -4,7 +4,7 @@ import General.Matching.Average
 import General.Counting.RecordBase
 
 /-!
-# Taking both matchings with uniform time scales (Section 4.3, Lemmas 7 and 10)
+# Taking both matchings with uniform time scales (Section 5.3, Lemmas 7 and 10)
 
 Both the first (primary) and second (backup) matchings are run on the full affine
 state space `Ω = State K 𝕂 L` (without projecting out the short coordinate `c ∈ U^K`

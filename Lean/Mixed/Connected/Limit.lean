@@ -47,7 +47,7 @@ theorem connected_density_sublist {L : List Factor} {η : ℝ}
   refine add_le_add (mul_le_mul_of_nonneg_right hratio (frac_nonneg _)) (le_of_eq ?_)
   field_simp
 
-/-- The threshold `Λ₀` depends only on the degree cap `Δ` and the accuracy `ε` (Section 5.2, Corollary 4). -/
+/-- The average-degree threshold depends only on the degree cap `Δ` and the accuracy `ε` (Section 6.2, Corollary 4). -/
 theorem uniform_connected_chain_density (Δ ε : ℝ) (hΔ : 1 ≤ Δ) (he : 0 < ε) :
     ∃ Λ₀ : ℝ, 0 < Λ₀ ∧ ∀ L : List Factor, (∀ A ∈ L, A.G.Connected) →
       (∀ A ∈ L, ∀ x, A.deg x ≤ Δ) →

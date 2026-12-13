@@ -1,7 +1,7 @@
 import General.Geometry.StarsMate
 
 /-!
-# Edge realization by a sum of block contributions (Section 4.5, eqs. (4.27)–(4.28) (`eq:quadratic`, `eq:translated`))
+# Edge realization by a sum of block contributions (Section 5.5, eqs. (5.27)–(5.28) (`eq:quadratic`, `eq:translated`))
 
 The quadratic term `a_ν^2` in the second long coordinate is additive in
 characteristic two. Thus changing one block `ν = (i, v)` translates the
@@ -16,7 +16,7 @@ variable {F K 𝕂 : Type} {L : ℕ} [Field F] [AddCommGroup K] [Module F K]
     [Field 𝕂] [Algebra F 𝕂] [DecidableEq K] [NeZero L]
 variable (g : Frame F K 𝕂)
 
-/-- Translation increment `Δ_a(x, s) = (i δ, A_a x, s e_i)` (Section 4.2, eq. (4.7) (`eq:action`)). -/
+/-- Translation increment `Δ_a(x, s) = (i δ, A_a x, s e_i)` (Section 5.2, eq. (5.7) (`eq:action`)). -/
 def increment (a : Dir F K) (x : 𝕂) (s : Fin L) : State K 𝕂 L :=
   ((a.2 : F) • a.1, g.axis a x, Pi.single a.1 s)
 
@@ -32,7 +32,7 @@ theorem hit_inj (a : Dir F K) (X : State K 𝕂 L) {x y : 𝕂} {s u : Fin L}
   simp only [hit, Prod.mk.injEq, add_left_cancel_iff] at h
   exact ⟨g.axis_injective a h.2.1, by simpa using congrFun h.2.2 a.1⟩
 
-/-- Contribution of block `ν = (i, v)` carrying `(a_ν, b_ν)` (Section 4.5, eq. (4.27) (`eq:quadratic`)). -/
+/-- Contribution of block `ν = (i, v)` carrying `(a_ν, b_ν)` (Section 5.5, eq. (5.27) (`eq:quadratic`)). -/
 def part (ν : K × 𝕂) (a_ν : F) (b_ν : Fin L) : State K 𝕂 L :=
   (a_ν • ν.1,
     Pi.single ν.1 (algebraMap F 𝕂 a_ν * ν.2,
@@ -57,7 +57,7 @@ theorem part_add (ν : K × 𝕂) (p p' : F) (s u : Fin L) :
 
 variable [Fintype K] [Fintype 𝕂]
 
-/-- Total block sum `∑_ν (i a_ν, z^{(ν)}, b_ν e_i)` (Section 4.5, eq. (4.28) (`eq:translated`)). -/
+/-- Total block sum `∑_ν (i a_ν, z^{(ν)}, b_ν e_i)` (Section 5.5, eq. (5.28) (`eq:translated`)). -/
 def total (P : K × 𝕂 → F) (χ : K × 𝕂 → Fin L) : State K 𝕂 L :=
   ∑ ν, g.part ν (P ν) (χ ν)
 

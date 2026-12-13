@@ -2,12 +2,12 @@ import Supplement.Spectrum.Bridge
 import Supplement.Spectrum.Trees
 
 /-!
-# Prescribed density sequences for varying connected base graphs (Section 8.5, Theorem 8)
+# Prescribed density sequences for varying connected base graphs (Section 9.5, Theorem 8)
 
 For every `ε > 0` there is `n₀ ≥ 2` such that every `n ≥ n₀` and real `r ≥ 0`
 admit a connected graph `G` of order at least `n` with `|D(G^{□ n}) - r| < ε`
 (a tree whenever `0 ≤ r ≤ 1`), approximating any nonnegative sequence `r_n`
-(Section 8.5, eq. (8.4) (`eq:values`)).
+(Section 9.5, eq. (9.4) (`eq:values`)).
 -/
 
 noncomputable section

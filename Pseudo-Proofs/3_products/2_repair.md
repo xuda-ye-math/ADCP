@@ -7,7 +7,7 @@ imports:
 
 # Covering prescribed sets of suffixes
 
-We convert open-neighborhood labelings into dominating sets for prescribed suffix targets $V(A) \times S \subseteq V(A \square B)$, iterating the prefix–suffix split to drive the remainder cost to an arbitrarily high power of $D / t_A$.
+We convert open-neighborhood labelings into dominating sets for prescribed suffix targets $V(A) \times S \subseteq V(A \square B)$, iterating the prefix–suffix split to drive the remainder cost to an arbitrarily high power of $D / (1 + \bar{d}(A))$.
 
 ---
 
@@ -17,8 +17,7 @@ We convert open-neighborhood labelings into dominating sets for prescribed suffi
 Keep track of the factor list $(G_i)_{i \in I}$ defining a Cartesian product $A$. Writing $d_i$ for the degree of a uniform random vertex in $G_i$, define
 
 $$
-E_2(A) = \sum_{i \in I} \mathbb{E}[d_i^2], \qquad
-t_A = 1 + \bar{d}(A) = 1 + \sum_{i \in I} \bar{d}(G_i).
+E_2(A) = \sum_{i \in I} \mathbb{E}[d_i^2].
 $$
 
 By independence of the uniform coordinates,
@@ -83,23 +82,23 @@ where the inequality follows by placing an optimal cover of $S$ at every vertex 
 <a id="3_products/2_repair::lem::recur"></a>`lem::recur` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [1_base/1_products::def::seen](../1_base/1_products.md#1_base/1_products::def::seen), [def::target](#3_products/2_repair::def::target)
 
 **Lemma (One-step suffix repair).**
-If a graph $P$ admits a labeling $\psi$ with $L_\psi$ labels, then for any graphs $U$ and $B$ and any subset $S \subseteq V(B)$,
+If a graph $P$ admits a labeling $\psi$ with $L_\psi$ labels, then for any graphs $A'$ and $B$ and any subset $S \subseteq V(B)$,
 
 $$
-g(P \square U, B; S)
-\le \frac{\pi_B(S)}{L_\psi} + \frac{e(\psi)}{L_\psi} g(U, B; S).
+g(P \square A', B; S)
+\le \frac{\pi_B(S)}{L_\psi} + \frac{e(\psi)}{L_\psi} g(A', B; S).
 $$
 
 **Proof.**
-Let $Z \subseteq V(U \square B)$ be a minimum cover of $V(U) \times S$. For each label $c$, take the union of the two sets
+Let $Z \subseteq V(A' \square B)$ be a minimum cover of $V(A') \times S$. For each label $c$, take the union of the two sets
 
 $$
-\{x \in V(P) : \psi(x) = c\} \times V(U) \times S
+\{x \in V(P) : \psi(x) = c\} \times V(A') \times S
 \qquad \text{and} \qquad
 \{x \in V(P) : c \notin U_\psi(x)\} \times Z.
 $$
 
-Every word with last entry in $S$ whose first entry $x$ has a neighbor labeled $c$ reaches the first set by one move in $P$; every remaining target word is covered by the copy of $Z$ at $x$. As $c$ ranges over the $L_\psi$ labels, the first sets partition $V(P) \times V(U) \times S$, while the second sets count each copy of $Z$ at $x$ once per label missing from $U_\psi(x)$. Averaging the sum of their cardinalities yields the bound by [seen](../1_base/1_products.md#1_base/1_products::def::seen). $\blacksquare$
+Every word with last entry in $S$ whose first entry $x$ has a neighbor labeled $c$ reaches the first set by one move in $P$; every remaining target word is covered by the copy of $Z$ at $x$. As $c$ ranges over the $L_\psi$ labels, the first sets partition $V(P) \times V(A') \times S$, while the second sets count each copy of $Z$ at $x$ once per label missing from $U_\psi(x)$. Averaging the sum of their cardinalities yields the bound by [seen](../1_base/1_products.md#1_base/1_products::def::seen). $\blacksquare$
 
 ---
 
@@ -110,7 +109,7 @@ For each $\varepsilon > 0$ and each integer $k \ge 1$, there exists a constant $
 
 $$
 g(A, B; S)
-\le \frac{1 + \varepsilon}{t_A} \pi_B(S) + C_{\varepsilon, k} \left(\frac{D}{t_A}\right)^k g(B; S).
+\le \frac{1 + \varepsilon}{1 + \bar{d}(A)} \pi_B(S) + C_{\varepsilon, k} \left(\frac{D}{1 + \bar{d}(A)}\right)^k g(B; S).
 $$
 
 **Proof.**
@@ -125,32 +124,32 @@ $$
    6\eta \le \theta^k.
    $$
 
-   Let $N_1 \ge 1$ be given by [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) for $\eta$, set $C_{\varepsilon, k} = (N_1 / \theta)^k$, and induct on the number of factors of $A$. If $\theta t_A \le N_1 D$, then $C_{\varepsilon, k} (D / t_A)^k \ge 1$ and [target](#3_products/2_repair::def::target) suffices; this includes the empty product.
+   Let $N_1 \ge 1$ be given by [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) for $\eta$, set $C_{\varepsilon, k} = (N_1 / \theta)^k$, and induct on the number of factors of $A$. If $\theta (1 + \bar{d}(A)) \le N_1 D$, then $C_{\varepsilon, k} (D / (1 + \bar{d}(A)))^k \ge 1$ and [target](#3_products/2_repair::def::target) suffices; this includes the empty product.
 
 2. **Grouping into prefix blocks.**
-   Assume $\theta t_A > N_1 D$, and put $b = \lfloor (1 - 2\theta) t_A / N_1 \rfloor$. Since $t_A / N_1 > D / \theta$, $D \ge 1$, and $\theta < 1 / 8$, we have $b \ge D$. Using $N_1 \le N_1 D < \theta t_A$ gives
+   Assume $\theta (1 + \bar{d}(A)) > N_1 D$, and put $b = \lfloor (1 - 2\theta)(1 + \bar{d}(A)) / N_1 \rfloor$. Since $(1 + \bar{d}(A)) / N_1 > D / \theta$, $D \ge 1$, and $\theta < 1 / 8$, we have $b \ge D$. Using $N_1 \le N_1 D < \theta (1 + \bar{d}(A))$ gives
 
    $$
-   (1 - 3\theta) t_A \le N_1 b, \qquad
-   N_1 (b + D) \le (1 - \theta) t_A \le t_A - 1.
+   (1 - 3\theta)\bigl(1 + \bar{d}(A)\bigr) \le N_1 b, \qquad
+   N_1 (b + D) \le (1 - \theta)\bigl(1 + \bar{d}(A)\bigr) \le \bar{d}(A).
    $$
 
-   Group successive factors of $A$, closing each group as soon as its average degree reaches $b$. Each group has average degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Their product $P$ admits a labeling $\psi$ from [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) because each group is admissible at scale $b$ by part 2 of [bounds](#3_products/2_repair::lem::bounds). The remaining factors form a strictly shorter product $U$ inheriting the grouping hypothesis, with $t_U = t_A - \bar{d}(P) \ge \theta t_A$.
+   Group successive factors of $A$, closing each group as soon as its average degree reaches $b$. Each group has average degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Their product $P$ admits a labeling $\psi$ from [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) because each group is admissible at scale $b$ by part 2 of [bounds](#3_products/2_repair::lem::bounds). The remaining factors form a strictly shorter product $A'$ inheriting the grouping hypothesis, with $1 + \bar{d}(A') = 1 + \bar{d}(A) - \bar{d}(P) \ge \theta (1 + \bar{d}(A))$.
 
 3. **Inductive step.**
    By [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) and $e(\psi) = L_\psi - u(\psi) \le 3\eta N_1 b$,
 
    $$
-   L_\psi \ge u(\psi) \ge (1 - 2\eta) N_1 b \ge (1 - 4\theta) t_A, \qquad
+   L_\psi \ge u(\psi) \ge (1 - 2\eta) N_1 b \ge (1 - 4\theta)\bigl(1 + \bar{d}(A)\bigr), \qquad
    \frac{e(\psi)}{L_\psi} \le \frac{3\eta}{1 - 2\eta} \le 6\eta.
    $$
 
-   Applying [recur](#3_products/2_repair::lem::recur) and the induction hypothesis on $U$ yields
+   Applying [recur](#3_products/2_repair::lem::recur) and the induction hypothesis on $A'$ yields
 
    $$
    g(A, B; S)
-   \le \left(\frac{1 + \varepsilon / 2}{t_A} + \frac{6\eta (1 + \varepsilon)}{\theta t_A}\right) \pi_B(S)
-       + \frac{6\eta}{\theta^k} C_{\varepsilon, k} \left(\frac{D}{t_A}\right)^k g(B; S).
+   \le \left(\frac{1 + \varepsilon / 2}{1 + \bar{d}(A)} + \frac{6\eta (1 + \varepsilon)}{\theta \bigl(1 + \bar{d}(A)\bigr)}\right) \pi_B(S)
+       + \frac{6\eta}{\theta^k} C_{\varepsilon, k} \left(\frac{D}{1 + \bar{d}(A)}\right)^k g(B; S).
    $$
 
    The three inequalities in [small](#3_products/2_repair::ineq::small) complete the induction. $\blacksquare$

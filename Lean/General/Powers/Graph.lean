@@ -23,7 +23,7 @@ variable [Field F] [Fintype F] [DecidableEq F]
 
 /-- The ordinary labeling `ψ = (P, χ)` has exactly `L` more colors than the
 capacity `T L = |Fˣ| L`, and counts at least `u_*(P, χ)` in its open neighborhoods
-(Section 4.1, eq. (4.3) (`eq:capacity`)). -/
+(Section 5.1, eq. (5.3) (`eq:capacity`)). -/
 theorem good_of_target {b : ℕ} {δ ε : ℝ} (hδ : 0 < δ) (hε : 3*δ ≤ ε)
     (hF : averageDegree G + δ ≤ δ * Fintype.card Fˣ)
     (h : Target F G b (averageDegree G - δ) (averageDegree G + δ)) :

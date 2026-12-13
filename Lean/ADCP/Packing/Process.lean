@@ -3,7 +3,7 @@ import ADCP.Packing.History
 import ADCP.Packing.Schedule
 
 /-!
-# Averaging over the offer sequence and initial live set `V₀` (Section 3)
+# Averaging over the offer sequence and initial live set `V₀` (Section 4)
 
 The initial live set `V₀` is indexed by a uniform sample from a finite type.
 The same random offer sequence is applied to every initial set, independently

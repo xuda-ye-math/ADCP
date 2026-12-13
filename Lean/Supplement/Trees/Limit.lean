@@ -3,7 +3,7 @@ import Supplement.Hubs.Limit
 import Supplement.Hubs.Rates
 
 /-!
-# Trees with growing hubs (Section 8.2, Proposition 10)
+# Trees with growing hubs (Section 9.2, Proposition 10)
 
 Joining the center of a star on `m ~ 2 a n` vertices by a single edge to an
 endpoint of a disjoint path on `N - m` vertices (`N ~ n m / c`) gives a sequence

@@ -1,6 +1,6 @@
 import General.Actions.Cost
 
-/-! # Equal marginals for all nonzero first-label increments `δ ∈ Fˣ` (Section 4.5, Lemma 12) -/
+/-! # Equal marginals for all nonzero first-label increments `δ ∈ Fˣ` (Section 5.5, Lemma 12) -/
 
 noncomputable section
 namespace ADCP.General.Labels

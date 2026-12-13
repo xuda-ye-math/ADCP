@@ -1,7 +1,7 @@
 import General.Geometry.StarsJoint
 
 /-!
-# Mated directions `b_κ(a)` and tested blocks `ν_a(Y, κ, w)` (Section 4.3, Lemma 9)
+# Mated directions `b_κ(a)` and tested blocks `ν_a(Y, κ, w)` (Section 5.3, Lemma 9)
 
 For a nonzero row shift `κ ∈ K \ {0}`, the mated direction `b_κ(a)` changes row
 without changing `δ ∈ Fˣ`. In characteristic two, `b_κ` is a fixed-point-free

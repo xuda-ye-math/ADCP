@@ -3,7 +3,7 @@ import General.Policy.Rules
 import General.Actions.Movement
 
 /-!
-# Query sets `Q(Y)` and the finite output alphabet (Section 4.3, Lemma 10)
+# Query sets `Q(Y)` and the finite output alphabet (Section 5.3, Lemma 10)
 
 Only a line vertex in the second (backup) matching reads the table. Projecting
 the line vertices of the backward dependency closure to their tested blocks
@@ -78,7 +78,7 @@ lemma card_query_le (γ : Fin t → Web.Offer (State K 𝕂 L) K 𝕂) (Y : Stat
 
 /-- The expected number of queried blocks `𝔼[|Q(Y)|]` is bounded by the finite query
 constant `exp((r + 1) s₁)` independent of the extension-field order `M = |𝕂|` and the
-second-label alphabet size `L` (Section 4.3, Lemma 10, where the paper sharpens this to
+second-label alphabet size `L` (Section 5.3, Lemma 10, where the paper sharpens this to
 `C₁ = (r / (r + 1)) (exp((r + 1) s₁) - 1)`). -/
 theorem expect_card_query_le {s₁ : ℕ}
     (ht : t ≤ s₁ * (Fintype.card K * Fintype.card (State K 𝕂 L))) :

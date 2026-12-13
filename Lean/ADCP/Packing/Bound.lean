@@ -1,13 +1,13 @@
 import ADCP.Packing.Process
 
 /-!
-# Near-complete matching in linear hypergraphs (Section 3, Lemma 1)
+# Near-complete matching in linear hypergraphs (Section 4, Lemma 1)
 
 Finite matching estimate used by the formalization: with a fixed ambient
-`System` of potential degree cap `B` (corresponding to `b_* M` in Section 3),
+`System` of potential degree cap `B` (corresponding to `b_* M` in Section 4),
 padded list length `Π = N B`, and random initial live sets `V₀` of size at most
 `k N`, if the expected initial quadratic potential `𝔼[Z₀]` is at most `C₀ N B`
-(corresponding to `C₀ N M` in eq. (3.1) (`eq:initial-error`)), then `s N`
+(corresponding to `C₀ N M` in eq. (4.1) (`eq:initial-error`)), then `s N`
 sequential offers leave at most `ξ N` live vertices in expectation
 (`𝔼[|V_{s N}|] ≤ ξ N`). The horizon `s = 2^a` depends only on `k`, `c`, and `ξ`,
 while the lower bound on `B` may also depend on `C₀`. In the web application
@@ -31,7 +31,7 @@ variable [DecidableEq V] [DecidableEq E] [Fintype E] [Nonempty E] [Fintype A] [N
 variable (G : System V E k B) (V₀ : A → Finset V)
 
 /-- Expected quadratic potential `𝔼[Z_j]` about the trajectory `D_j`
-(Section 3, eq. (3.5) (`eq:deviation`)). -/
+(Section 4, eq. (4.5) (`eq:deviation`)). -/
 def energy (N : ℕ) (c : ℝ) (j : ℕ) : ℝ :=
   G.avg V₀ j fun u => G.err u (target k (N*B) (c*B) j)
 
@@ -129,7 +129,7 @@ theorem cumulative (hC : 0 ≤ C₀) (hs₀ : 0 < s)
   linarith only [hsum, hnon, G.pop_bound V₀ hs 0]
 
 /-- Finite random greedy matching bound with all parameters explicit (`|V₀| ≤ k N`,
-potential degree cap `B`, padded length `Π = N B`; Section 3, Lemma 1). -/
+potential degree cap `B`, padded length `Π = N B`; Section 4, Lemma 1). -/
 theorem small_population {a : ℕ} {ξ : ℝ} (hξ : 0 < ξ) (hC : 0 ≤ C₀)
     (ha : (k:ℝ)+1 ≤ ξ * (a * (c / (1+4*k))))
     (hLarge : (margin k (2^a))^2 * errorFactor k (2^a) C₀ ≤ B) :
@@ -148,7 +148,7 @@ theorem small_population {a : ℕ} {ξ : ℝ} (hξ : 0 < ξ) (hC : 0 ≤ C₀)
 
 end System
 
-/-- Choose a dyadic horizon `s = 2^a` depending only on `k`, `c`, and `ξ` (Section 3, Lemma 1). -/
+/-- Choose a dyadic horizon `s = 2^a` depending only on `k`, `c`, and `ξ` (Section 4, Lemma 1). -/
 theorem choose_horizon (k : ℕ) {c ξ : ℝ} (hc : 0 < c) (hξ : 0 < ξ) :
     ∃ a : ℕ, (k:ℝ)+1 ≤ ξ * (a * (c / (1+4*k))) := by
   obtain ⟨a, ha⟩ := exists_nat_gt (((k:ℝ)+1) / (ξ * (c / (1+4*k))))

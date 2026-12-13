@@ -3,10 +3,10 @@ import Mixed.Extremal.Range
 import Supplement.Supremum.Split
 
 /-!
-# Nonattainment of the upper extremal envelopes (Section 8.1, Proposition 8)
+# Nonattainment of the upper extremal envelopes (Section 9.1, Proposition 8)
 
-For every positive rational `Λ`, `sup_{H ∈ C(Λ, D)} D(H)` is unattained whenever
-`D ≥ 8 Λ`, and `sup_{H ∈ M(Λ, R)} D(H)` is unattained whenever `⌊R⌋ ≥ 8 Λ`.
+For every positive rational `μ`, `sup_{H ∈ C(μ, D)} D(H)` is unattained whenever
+`D ≥ 8 μ`, and `sup_{H ∈ M(μ, R)} D(H)` is unattained whenever `⌊R⌋ ≥ 8 μ`.
 -/
 
 noncomputable section

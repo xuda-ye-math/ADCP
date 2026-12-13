@@ -1,7 +1,7 @@
 import Mixed.Reserve.Bound
 import Mixed.Product.Lower
 
-/-! # Uniform density estimates for bounded-degree Cartesian products (Section 5.2, Theorem 1) -/
+/-! # Uniform density estimates for bounded-degree Cartesian products (Section 6.2, Theorem 1) -/
 
 noncomputable section
 namespace ADCP.Mixed
@@ -54,7 +54,7 @@ theorem uniform_chain_scale (ε : ℝ) (he : 0 < ε) (k : ℕ) :
   constructor <;> linarith only [hr,h₁,h₂,hb]
 
 /-- Uniform convergence `|D(H) - 1| < ε` for factor lists of maximum degree at most `Δ ≥ 1`
-whenever `Λ = d̄(H) ≥ Λ₀` (Section 5.2, Theorem 1). -/
+whenever `d̄(H) ≥ d₀` (Section 6.2, Theorem 1). -/
 theorem uniform_chain_density (Δ ε : ℝ) (hΔ : 1 ≤ Δ) (he : 0 < ε) :
     ∃ Λ₀ : ℝ, 0 < Λ₀ ∧ ∀ L : List Factor, (∀ A ∈ L, ∀ x, A.deg x ≤ Δ) →
       Λ₀ ≤ (chain L).mean → |(chain L).density-1| < ε := by
@@ -88,9 +88,9 @@ theorem varying_chain_density {ι : Type*} {l : Filter ι} (H : ι → List Fact
   rw [Real.dist_eq]
   exact h _ hcap hlarge
 
-/-- Theorem 1 (Section 5.2, eq. (5.10) (`eq:thm-products`)): for every fixed degree cap `Δ ≥ 1` and `ε > 0`,
-there exists a threshold `Λ₀ > 0` such that every finite Cartesian product of graphs
-with factor maximum degrees at most `Δ` and total mean degree `Λ = ∑_i d̄(G_i) ≥ Λ₀`
+/-- Theorem 1 (Section 6.2, eq. (6.10) (`eq:thm-products`)): for every fixed degree cap `Δ ≥ 1` and `ε > 0`,
+there exists a threshold `d₀ > 0` such that every finite Cartesian product of graphs
+with factor maximum degrees at most `Δ` and average degree `d̄(H) = ∑_i d̄(G_i) ≥ d₀`
 satisfies `|D(H) - 1| < ε`. -/
 theorem uniform_mixed_density (Δ ε : ℝ) (hΔ : 1 ≤ Δ) (he : 0 < ε) :
     ∃ Λ₀ : ℝ, 0 < Λ₀ ∧ ∀ (I : Type) [Fintype I] [DecidableEq I] (A : I → Factor),

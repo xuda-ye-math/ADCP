@@ -1,11 +1,11 @@
 import Supplement.Bridge.Bounds
 
 /-!
-# Bridge graphs: cliques joined to paths (Section 8.4, Proposition 12)
+# Bridge graphs: cliques joined to paths (Section 9.4, Proposition 12)
 
 Joining `K_m` by a single edge to an endpoint of `P_m` yields `G_m` satisfying
-`D(G_m^{□ n}) = 1 + t_H / ((2n + 1) 2^n) + o(1)` as `m, n → ∞` at arbitrary
-relative rates.
+`D(G_m^{□ n}) = 1 + (1 + d̄(H)) / ((2n + 1) 2^n) + o(1)` as `m, n → ∞` at arbitrary
+relative rates, where `H = G_m^{□ n}`.
 -/
 
 noncomputable section

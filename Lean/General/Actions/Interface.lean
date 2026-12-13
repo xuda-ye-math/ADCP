@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Interface for finite-field label compression (Section 4)
+# Interface for finite-field label compression (Section 5)
 
 The mixed-product interface in `Batch` allows different within-block laws.
 An action token `(δ, s) : Token F L` records a nonzero first-label increment
@@ -37,12 +37,12 @@ structure Policy (F J X : Type) [Field F] (L L' : ℕ) where
 
 variable {F J X A : Type} [Field F] {L L' : ℕ}
 
-/-- Mean size of the queried block set `𝔼[|Q(Y)|]` (bounded by `C₁` in Section 4.3, Lemma 10). -/
+/-- Mean size of the queried block set `𝔼[|Q(Y)|]` (bounded by `C₁` in Section 5.3, Lemma 10). -/
 def queryCost [Fintype X] (π : Policy F J X L L') : ℝ :=
   𝔼 Y : X, ((π.query Y).card : ℝ)
 
 /-- Frozen-table output set `Û(X)` under the permitted-action mask `U`
-(Section 4.4, eq. (4.23) (`eq:frozen`)). -/
+(Section 5.4, eq. (5.23) (`eq:frozen`)). -/
 def outcomes [Fintype J] [DecidableEq J] (m : Moves F J X L) (π : Policy F J X L L')
     (X : X) (U : Mask J F L) : Finset (Token F L') :=
   univ.biUnion fun ν => (U ν).image fun c => (c.1, π.color (m.act ν c X) U)
@@ -54,7 +54,7 @@ def expected [Fintype J] [DecidableEq J] [Fintype X] [Fintype A]
 variable [Fintype F] [DecidableEq F]
 
 /-- The parameter `m` is the number of rows. The block count is `|J| = |F|^k`,
-and each block owns `T L = |Fˣ| L` actions (Section 4.2, eq. (4.8) (`eq:owner`)). -/
+and each block owns `T L = |Fˣ| L` actions (Section 5.2, eq. (5.8) (`eq:owner`)). -/
 def FiniteResult [Fintype A] (P : A → Finset (Token F L))
     (τ C : ℝ) (m k : ℕ) : Prop :=
   ∃ (J X : Type) (_ : Fintype J) (_ : DecidableEq J) (_ : Fintype X) (_ : Nonempty X),

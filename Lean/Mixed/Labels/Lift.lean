@@ -81,7 +81,7 @@ lemma mem_expand (j : J) (c : Token F L) (hc : c ∈ M.table s z j)
     have hkj : k ≠ j := fun h => hj (h ▸ hk)
     simp [table, hkj]
 
-/-- Charge every lost outcome to a query at the translated state (Section 4.5, Lemma 13). -/
+/-- Charge every lost outcome to a query at the translated state (Section 5.5, Lemma 13). -/
 theorem outcomes_le :
     (outcomes m π (M.state m s ω z) (M.table s z)).card ≤
       ((M.expand m π s ω).seen z).card + exceptions m π (M.state m s ω z) := by
@@ -151,7 +151,7 @@ end Averaging
 end RowLaw
 
 /-- A finite policy for a common rational rate lifts to the Cartesian
-product of arbitrary factors attaining at least that rate (Section 4.5, Lemma 14). -/
+product of arbitrary factors attaining at least that rate (Section 5.5, Lemma 14). -/
 theorem lift_ready {J : Type} [Fintype J] [DecidableEq J]
     {F : Type} [Field F] [Fintype F] [DecidableEq F] {L J' : ℕ} [NeZero L] {τ c : ℝ}
     (hs : Ready F J J' τ c) (ht : RationalRate τ) (B : J → Factor)

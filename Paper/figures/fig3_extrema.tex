@@ -63,7 +63,7 @@
   \fill[teal] (0.00, 4.00) circle (3.0pt);
   \fill[crimson] (2.10, 2.00) circle (3.0pt);
 
-  \node[font=\footnotesize, teal, align=left, anchor=north west, fill=navyfill!55, inner sep=1pt] at (0.48, 4.26) {$R \to 1$\\(Cor.~6(b))};
+  \node[font=\footnotesize, teal, align=left, anchor=north west, fill=navyfill!55, inner sep=1pt] at (0.48, 4.26) {$R \to 1$\\($\cD \to 1$)};
 
   \node[font=\small, navy, align=center, fill=navyfill!55, inner sep=1.5pt] at (1.05, 0.90)
     {$1 - \dfrac{R - 1}{4}$};
@@ -76,12 +76,12 @@
 \end{scope}
 
 % ============================================================
-% Panel (b): Upper envelope u(Lambda, R) = 1 + e^{-tau}
+% Panel (b): Upper envelope \varphi(\mu, R) = 1 + e^{-\tau}
 %   tau in [-1.4, 4.2] -> x = (tau + 1.4) * 1.125 (x in [0, 6.30])
-%   u in [0, 5.2]      -> y = u * 0.80
+%   varphi in [0, 5.2] -> y = varphi * 0.80
 % ============================================================
 \begin{scope}[shift={(8.45,0)}]
-  \node[font=\normalsize\bfseries, anchor=south] at (3.25, 5.10) {(b) Upper envelope $u(\Lambda, R)$};
+  \node[font=\normalsize\bfseries, anchor=south] at (3.25, 5.10) {(b) Upper envelope $\varphi(\mu, R)$};
 
   \fill[crimsonfill!65] (0.00, 0.00) rectangle (1.575, 4.30);
   \fill[tealfill!55] (1.575, 0.00) rectangle (6.30, 4.30);
@@ -103,7 +103,7 @@
   \draw[slatehdr!70, densely dashed, semithick] (1.575, 0.00) -- (1.575, 4.30);
 
   \draw[axis] (-0.10, 0) -- (6.75, 0) node[right=2pt, font=\small] {$\tau$};
-  \draw[axis] (0, -0.10) -- (0, 4.70) node[above=2pt, font=\small] {$u(\Lambda, R)$};
+  \draw[axis] (0, -0.10) -- (0, 4.70) node[above=2pt, font=\small] {$\varphi(\mu, R)$};
 
   \draw[navy, ultra thick, domain=-1.39:4.2, samples=100, smooth]
     plot ({(\x + 1.4) * 1.125}, {(1 + exp(-\x)) * 0.80});
@@ -112,13 +112,13 @@
   \node[font=\footnotesize, navy, anchor=south west, fill=white, inner sep=1.5pt] at (1.72, 1.68) {$(0,\, 2)$};
 
   \node[font=\footnotesize, crimson, align=center, fill=crimsonfill!65, inner sep=1pt] at (0.76, 1.28)
-    {$\tau \to -\infty$:\\$u \to \infty$};
+    {$\tau \to -\infty$:\\$\varphi \to \infty$};
 
   \node[font=\small, teal, align=center, fill=tealfill!55, inner sep=2pt] at (4.15, 2.85)
-    {$\tau = \dfrac{\Lambda}{R} - \log(1 + \Lambda)$\\[6pt]
-     $\tau \to +\infty:\; u = 1 + e^{-\tau} \to 1$};
+    {$\tau = \dfrac{\mu}{R} - \log(1 + \mu)$\\[6pt]
+     $\tau \to +\infty:\; \varphi = 1 + e^{-\tau} \to 1$};
 
-  \node[font=\footnotesize, teal, anchor=south east] at (6.22, 0.86) {$u = 1$};
+  \node[font=\footnotesize, teal, anchor=south east] at (6.22, 0.86) {$\varphi = 1$};
 \end{scope}
 
 \end{tikzpicture}

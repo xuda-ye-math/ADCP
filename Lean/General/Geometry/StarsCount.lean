@@ -2,7 +2,7 @@ import General.Geometry.StarsMate
 import General.Probability.Tests
 
 /-!
-# Regular pairs `(z, w)` and uniform row sums (Section 4.2, Lemma 6)
+# Regular pairs `(z, w)` and uniform row sums (Section 5.2, Lemma 6)
 
 A pair `(z, w) ∈ Z × 𝕂` is regular when `Σ₁ z ≠ 0` and `w ≠ f_g(z)` for every
 direction `g ∈ A`. Translating a single row makes `Σ₁ z` and each `f_g(z)`

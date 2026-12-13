@@ -15,18 +15,18 @@ Using the sets $S_i$ attaining the maxima in the surplus functional, we cover wo
 <a id="5_criterion/2_firsthit::lem::residual"></a>`lem::residual` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [3_products/2_repair::def::moments](../3_products/2_repair.md#3_products/2_repair::def::moments)
 
 **Lemma (Vertex deletion and residual subgraph).**
-Suppose a graph $G$ has average degree $\mu$ and degree second moment $e$. After deleting a fraction $p < 1$ of its vertices, the remaining induced graph contains a spanning subgraph with average degree $\mu'$ and degree second moment $e'$ satisfying
+Suppose a graph $G$ has average degree $d$ and degree second moment $m_2$. After deleting a fraction $p < 1$ of its vertices, the remaining induced graph contains a spanning subgraph with average degree $d'$ and degree second moment $m'_2$ satisfying
 
 $$
-\mu' \ge \mu - 4\sqrt{p e}, \qquad e' \le 2 e.
+d' \ge d - 4\sqrt{p m_2}, \qquad m'_2 \le 2 m_2.
 $$
 
 **Proof.**
-Suppose first that $p \le 1 / 2$, and keep the full induced subgraph on the surviving $(1 - p) |V(G)|$ vertices. Its sum of squared degrees does not increase while its order drops by at most a factor of $2$, giving $e' \le 2 e$. Every deleted edge touches at least one deleted vertex, so by Cauchy–Schwarz the total degree sum falls by at most twice the sum of old degrees at deleted vertices, hence by at most $2 \sqrt{p e} |V(G)|$.
+Suppose first that $p \le 1 / 2$, and keep the full induced subgraph on the surviving $(1 - p) |V(G)|$ vertices. Its sum of squared degrees does not increase while its order drops by at most a factor of $2$, giving $m'_2 \le 2 m_2$. Every deleted edge touches at least one deleted vertex, so by Cauchy–Schwarz the total degree sum falls by at most twice the sum of old degrees at deleted vertices, hence by at most $2 \sqrt{p m_2} |V(G)|$.
 
-If $\mu \le 2 \sqrt{p e}$, then $\mu' \ge 0 \ge \mu - 2 \sqrt{p e}$ holds trivially. Otherwise, the remaining degree sum is at least $(\mu - 2 \sqrt{p e}) |V(G)| > 0$, so dividing by the smaller remaining order $(1 - p) |V(G)| \le |V(G)|$ gives $\mu' \ge \mu - 2 \sqrt{p e} \ge \mu - 4 \sqrt{p e}$.
+If $d \le 2 \sqrt{p m_2}$, then $d' \ge 0 \ge d - 2 \sqrt{p m_2}$ holds trivially. Otherwise, the remaining degree sum is at least $(d - 2 \sqrt{p m_2}) |V(G)| > 0$, so dividing by the smaller remaining order $(1 - p) |V(G)| \le |V(G)|$ gives $d' \ge d - 2 \sqrt{p m_2} \ge d - 4 \sqrt{p m_2}$.
 
-If instead $p > 1 / 2$, take the edgeless spanning subgraph ($\mu' = e' = 0$) and note that $\mu \le \sqrt{e} \le 4 \sqrt{p e}$. $\blacksquare$
+If instead $p > 1 / 2$, take the edgeless spanning subgraph ($d' = m'_2 = 0$) and note that $d \le \sqrt{m_2} \le 4 \sqrt{p m_2}$. $\blacksquare$
 
 ---
 
