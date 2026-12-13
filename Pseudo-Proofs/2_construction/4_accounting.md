@@ -92,8 +92,8 @@ Enlarge the output space to allow all $w \in \mathbb{K}$, giving $N T m M L = N 
 Given $\xi > 0$, choose $s_0$ and $s_1$ as in [first](2_primary.md#2_construction/2_primary::prop::first) and [packing](3_backup.md#2_construction/3_backup::prop::packing). For all sufficiently large $M$ and a uniform source $X \in \Omega$ independent of the seed and $(\mathcal{P}, \mathcal{B})$,
 
 $$
-\frac{\mathbb{E}|\widehat{U}(X)|}{r M L}
-\ge \frac{\mathbb{E}|\mathcal{P}|}{r M L} - T p - r p (1 - \rho) - \binom{r}{2} p^2 - 2\xi - \frac{r(p + r + 1)}{M},
+\frac{\mathbb{E}[|\widehat{U}(X)|]}{r M L}
+\ge \frac{\mathbb{E}[|\mathcal{P}|]}{r M L} - T p - r p (1 - \rho) - \binom{r}{2} p^2 - 2\xi - \frac{r(p + r + 1)}{M},
 $$
 
 uniformly over $L \ge 1$ and all allowed laws of $(\mathcal{P}, \mathcal{B})$.

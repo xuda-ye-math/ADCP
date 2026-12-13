@@ -95,7 +95,7 @@ Daniel Gonçalves, Alexandre Pinlou, Michaël Rao, and Stéphan Thomassé. *The 
 
 <a id="references::ref::Griggs_2021"></a>`ref::Griggs_2021`
 
-Jerrold R. Griggs. *Spanning trees and domination in hypercubes*. Integers 21A (2021), A13, Thm. 4. [Zenodo](https://zenodo.org/records/10687821/files/graham13.pdf).
+Jerrold R. Griggs. *Spanning trees and domination in hypercubes*. Integers 21A (2021), A13, Thm. 4. [Integers](https://math.colgate.edu/~integers/graham13/graham13.pdf).
 
 ---
 
@@ -209,7 +209,7 @@ Faina I. Solov'eva. *Perfect codes and related problems (introduction lecture)*.
 
 <a id="references::ref::Steiner_2026"></a>`ref::Steiner_2026`
 
-Raphael Steiner. *A constant-factor step towards Vizing's conjecture*. Preprint (2026). [arXiv:2606.14414](https://arxiv.org/abs/2606.14414).
+Raphael Steiner. *A constant-factor step towards Vizing's conjecture*. Preprint (2026). [arXiv:2606.14414v1](https://arxiv.org/abs/2606.14414v1).
 
 ---
 

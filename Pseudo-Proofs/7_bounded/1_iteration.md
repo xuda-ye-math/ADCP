@@ -34,10 +34,10 @@ Assign independent uniform pairs in $F \times [B]$ to all vertices. At a vertex 
 The degree of a uniform vertex is a sum of independent factor degrees in $[0, \Delta]$, whose variances sum to at most $\Delta \bar{d}(H)$ because $d_i^2 \le \Delta d_i$. Hence
 
 $$
-\mathbb{E}_x d_H(x)^2 \le \bar{d}(H)^2 + \Delta \bar{d}(H) \le 4 B^2 + 2 B^2 = 6 B^2.
+\mathbb{E}_x[d_H(x)^2] \le \bar{d}(H)^2 + \Delta \bar{d}(H) \le 4 B^2 + 2 B^2 = 6 B^2.
 $$
 
-Since $B \le \bar{d}(H) \le 2 B$, averaging gives $\mathbb{E} u_*(P, \chi) \ge B - 2 B / Q - 3 B / Q = (1 - 5 / Q) B$. Some deterministic pair attains at least this expectation. $\blacksquare$
+Since $B \le \bar{d}(H) \le 2 B$, averaging gives $\mathbb{E}[u_*(P, \chi)] \ge B - 2 B / Q - 3 B / Q = (1 - 5 / Q) B$. Some deterministic pair attains at least this expectation. $\blacksquare$
 
 ---
 

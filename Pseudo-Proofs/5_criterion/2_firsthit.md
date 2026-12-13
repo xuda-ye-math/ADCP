@@ -74,7 +74,7 @@ $$
    If $\varrho > 0$, delete $U_i$ from each processed factor and pass to the spanning subgraph of [residual](#5_criterion/2_firsthit::lem::residual), keeping unprocessed factors unchanged. The resulting product $A'$ has order $\varrho |V(A)|$ and all its edges belong to $A$, so covering $V(A') \times S$ in $A' \square B$ covers all remaining target words at relative cost $\varrho g(A', B; S)$, giving the covering bound. By [residual](#5_criterion/2_firsthit::lem::residual), $E_2(A') \le 2 E_2(A)$, and by Cauchy–Schwarz the total loss in average degree is at most
 
    $$
-   4 \sum_i \sqrt{p_i e_i}
+   4 \sum_i \sqrt{p_i \mathbb{E}[d_i^2]}
    \le 4 \sqrt{E_2(A) \sum_i p_i}
    \le 4 \sqrt{(M + 1) E_2(A)},
    $$

@@ -1,0 +1,165 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{slatefill}{rgb}{0.94,0.95,0.97}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+\definecolor{crimson}{rgb}{0.68,0.14,0.18}
+\definecolor{crimsonfill}{rgb}{0.99,0.91,0.92}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\small,
+  brace/.style={decorate, decoration={brace, amplitude=4.5pt}, semithick},
+  mbrace/.style={decorate, decoration={brace, amplitude=4.5pt, mirror}, semithick},
+  arr/.style={-{Stealth[length=6.5pt, width=4.8pt]}, thick}
+]
+
+% ============================================================
+% 1:1 textwidth canvas: x = 0.00 .. 16.00
+% ============================================================
+\def\yTop{5.55}
+\def\hBar{0.80}
+
+% Prefix P: x = 0.00 .. 8.00
+\fill[navyfill] (0.00, \yTop) rectangle (8.00, \yTop + \hBar);
+\foreach \x in {1.60, 3.20, 4.80, 6.40} {
+  \draw[navy!70, semithick] (\x, \yTop) -- (\x, \yTop + \hBar);
+}
+\draw[navy, very thick] (0.00, \yTop) rectangle (8.00, \yTop + \hBar);
+\node at (0.80, \yTop + \hBar/2) {$H_1$};
+\node at (2.40, \yTop + \hBar/2) {$H_2$};
+\node at (4.00, \yTop + \hBar/2) {$\cdots$};
+\node at (5.60, \yTop + \hBar/2) {$\cdots$};
+\node at (7.20, \yTop + \hBar/2) {$H_{N_1}$};
+
+% Remaining U: x = 8.00 .. 12.20
+\fill[amberfill] (8.00, \yTop) rectangle (12.20, \yTop + \hBar);
+\draw[amber, very thick] (8.00, \yTop) rectangle (12.20, \yTop + \hBar);
+\node[font=\small\bfseries, amber!90!black] at (10.10, \yTop + \hBar/2) {Remaining $U$};
+
+% Suffix B: x = 12.20 .. 16.00
+\fill[teal!14] (12.20, \yTop) rectangle (16.00, \yTop + \hBar);
+\fill[tealfill] (12.20, \yTop) rectangle (14.65, \yTop + \hBar);
+\draw[teal, semithick, dashed] (14.65, \yTop) -- (14.65, \yTop + \hBar);
+\draw[teal, very thick] (12.20, \yTop) rectangle (16.00, \yTop + \hBar);
+\node[font=\small\bfseries, teal] at (13.425, \yTop + \hBar/2) {$S \subseteq V(B)$};
+\node[font=\footnotesize, black!70] at (15.325, \yTop + \hBar/2) {$S^c$};
+
+% Top braces
+\draw[brace, navy] (0.03, \yTop + \hBar + 0.08) -- (7.97, \yTop + \hBar + 0.08)
+  node[midway, above=5pt, font=\small, black] {Prefix $P$ ($N_1$ blocks, labeling $\psi$)};
+\draw[brace, amber] (8.04, \yTop + \hBar + 0.08) -- (12.16, \yTop + \hBar + 0.08)
+  node[midway, above=5pt, font=\small, black] {$t_U \Ge \theta t_A$};
+\draw[brace, teal] (12.24, \yTop + \hBar + 0.08) -- (15.96, \yTop + \hBar + 0.08)
+  node[midway, above=5pt, font=\small, black] {Suffix $B$};
+
+% Bottom brace A = P \square U
+\draw[mbrace, slatehdr] (0.03, \yTop - 0.08) -- (12.17, \yTop - 0.08)
+  node[midway, below=4pt, font=\small, black] {$A = P \square U$};
+
+% Center pill
+\node[
+  draw=slatehdr, fill=slatefill, semithick, rounded corners=3pt,
+  inner xsep=10pt, inner ysep=4pt, font=\small\bfseries
+] (pill) at (8.00, 4.35) {Uniform label $c \in [L_\psi]$};
+
+\draw[arr, navy] (pill.west) -| (3.75, 3.84);
+\draw[arr, crimson] (pill.east) -| (12.25, 3.84);
+
+% ============================================================
+% Two bottom panels: Left (0.00..7.55), Right (8.45..16.00)
+% ============================================================
+\def\yBot{0.00}
+\def\hPanel{3.76}
+
+% -------- Left Panel --------
+\fill[white, rounded corners=3.5pt] (0.00, \yBot) rectangle (7.55, \yBot + \hPanel);
+\begin{scope}
+  \clip[rounded corners=3.5pt] (0.00, \yBot) rectangle (7.55, \yBot + \hPanel);
+  \fill[navy] (0.00, \yBot + \hPanel - 0.54) rectangle (7.55, \yBot + \hPanel);
+\end{scope}
+\draw[navy, very thick, rounded corners=3.5pt] (0.00, \yBot) rectangle (7.55, \yBot + \hPanel);
+\node[white, font=\small\bfseries\boldmath] at (3.775, \yBot + \hPanel - 0.27) {Primary cover ($c \in U_\psi(x)$)};
+
+\def\xFL{0.78}
+\def\yFL{1.22}
+\def\wF{6.25}
+\def\hF{1.62}
+
+\fill[slatefill] (\xFL, \yFL) rectangle (\xFL + \wF, \yFL + \hF);
+\draw[slatehdr!70, semithick] (\xFL, \yFL) rectangle (\xFL + \wF, \yFL + \hF);
+
+\fill[navy!28] (\xFL + 2.75, \yFL) rectangle (\xFL + 3.50, \yFL + \hF);
+\draw[navy, very thick] (\xFL + 2.75, \yFL) rectangle (\xFL + 3.50, \yFL + \hF);
+\node[font=\footnotesize\bfseries, navy, rotate=90] at (\xFL + 3.125, \yFL + \hF/2) {$\psi(y)=c$};
+
+\fill[tealfill!85] (\xFL + 0.45, \yFL) rectangle (\xFL + 1.20, \yFL + \hF);
+\draw[teal, semithick] (\xFL + 0.45, \yFL) rectangle (\xFL + 1.20, \yFL + \hF);
+\node[font=\footnotesize, teal, rotate=90] at (\xFL + 0.825, \yFL + \hF/2) {$x \sim_P y$};
+
+\fill[tealfill!85] (\xFL + 5.05, \yFL) rectangle (\xFL + 5.80, \yFL + \hF);
+\draw[teal, semithick] (\xFL + 5.05, \yFL) rectangle (\xFL + 5.80, \yFL + \hF);
+\node[font=\footnotesize, teal, rotate=90] at (\xFL + 5.425, \yFL + \hF/2) {$x' \sim_P y$};
+
+\draw[arr, teal] (\xFL + 2.70, \yFL + 0.96) -- (\xFL + 1.25, \yFL + 0.96);
+\draw[arr, teal] (\xFL + 3.55, \yFL + 0.96) -- (\xFL + 5.00, \yFL + 0.96);
+\node[font=\footnotesize, teal] at (\xFL + 1.98, \yFL + 1.24) {1 move};
+\node[font=\footnotesize, teal] at (\xFL + 4.28, \yFL + 1.24) {1 move};
+
+\node[font=\footnotesize, black!75, rotate=90] at (\xFL - 0.34, \yFL + \hF/2) {$V(U)\!\times\!S$};
+\node[font=\footnotesize, black!75] at (\xFL + \wF/2, \yFL + \hF + 0.20) {$V(P)$};
+
+\node[align=center, font=\small] at (3.775, 0.56) {%
+  Mean cost: $\dfrac{\pi_B(S)}{L_\psi} \Le \dfrac{1 + \varepsilon/2}{t_A}\,\pi_B(S)$
+};
+
+% -------- Right Panel --------
+\fill[white, rounded corners=3.5pt] (8.45, \yBot) rectangle (16.00, \yBot + \hPanel);
+\begin{scope}
+  \clip[rounded corners=3.5pt] (8.45, \yBot) rectangle (16.00, \yBot + \hPanel);
+  \fill[crimson] (8.45, \yBot + \hPanel - 0.54) rectangle (16.00, \yBot + \hPanel);
+\end{scope}
+\draw[crimson, very thick, rounded corners=3.5pt] (8.45, \yBot) rectangle (16.00, \yBot + \hPanel);
+\node[white, font=\small\bfseries\boldmath] at (12.225, \yBot + \hPanel - 0.27) {Collective repair ($c \notin U_\psi(x)$)};
+
+\def\xFR{9.23}
+\def\yFR{1.22}
+\def\wFR{6.25}
+\def\hFR{1.62}
+
+\fill[slatefill] (\xFR, \yFR) rectangle (\xFR + \wFR, \yFR + \hFR);
+\draw[slatehdr!70, semithick] (\xFR, \yFR) rectangle (\xFR + \wFR, \yFR + \hFR);
+
+\foreach \xf/\lbl in {0.42/$x_1$, 4.98/$x_2$} {
+  \fill[crimsonfill] (\xFR + \xf, \yFR) rectangle (\xFR + \xf + 0.85, \yFR + \hFR);
+  \draw[crimson, very thick] (\xFR + \xf, \yFR) rectangle (\xFR + \xf + 0.85, \yFR + \hFR);
+  \foreach \yd in {0.26, 0.62, 1.00, 1.36} {
+    \fill[amber!90!black] (\xFR + \xf + 0.425, \yFR + \yd) circle (2.4pt);
+  }
+  \node[font=\footnotesize, crimson] at (\xFR + \xf + 0.425, \yFR + \hFR + 0.19) {\lbl};
+}
+
+\node[draw=amber, fill=amberfill!85, rounded corners=2pt, font=\footnotesize, align=center, inner xsep=5pt, inner ysep=4pt] (zbox) at (\xFR + 3.125, \yFR + 0.81) {copy of $Z$\\(cover of $V(U){\times}S$)};
+\draw[-{Stealth[length=4.5pt, width=3.4pt]}, amber!90!black, semithick] (zbox.west) -- (\xFR + 1.30, \yFR + 0.81);
+\draw[-{Stealth[length=4.5pt, width=3.4pt]}, amber!90!black, semithick] (zbox.east) -- (\xFR + 4.94, \yFR + 0.81);
+
+\node[font=\footnotesize, black!75, rotate=90] at (\xFR - 0.34, \yFR + \hFR/2) {$V(U{\square}B)$};
+
+\node[align=center, font=\footnotesize] at (12.225, 0.56) {%
+  Mean repair $\Le \dfrac{\varepsilon}{2 t_A}\pi_B(S) + C_{\varepsilon, k}\biggl(\dfrac{D}{t_A}\biggr)^{\!k} g(B; S)$
+};
+
+\end{tikzpicture}
+\end{document}

@@ -12,12 +12,13 @@ Initial data, possibly random, specify a set $V_0$ of live vertices and a set of
 
 Let $V_j$ be the set of live vertices after $j$ offers and $d_j(v)$ be the number of active edges through $v \in V_j$.
 
+\pagebreak[4]
 \begin{lemma}\label{lem:matching}
 Fix $0 < c \Le b_*$, $C_0 \Ge 0$, and $\xi > 0$. Suppose that
 \begin{equation}\label{eq:initial-error}
-  \E\sum_{v \in V_0} \bigl(d_0(v) - cM\bigr)^2 \Le C_0 N M.
+  \E\Biggl[\sum_{v \in V_0} \bigl(d_0(v) - cM\bigr)^2\Biggr] \Le C_0 N M.
 \end{equation}
-There exist integers $s, M_0 \Ge 1$, depending only on $k, b_*, c, C_0, \xi$, such that $\E\card{V_{sN}} \Le \xi N$ for~all~$M \Ge M_0$.
+There exist integers $s, M_0 \Ge 1$, depending only on $k, b_*, c, C_0, \xi$, such that $\E[\card{V_{sN}}] \Le \xi N$ for~all~$M \Ge M_0$.
 \end{lemma}
 
 \begin{proof}
@@ -38,41 +39,45 @@ In particular,
   \frac{D_j}{\Pi} \Ge \frac{1}{b_* N / c + 2(k - 1) j}.
 \end{equation}
 
-Condition on the initial data and the first $j$ offers, and write $\E_j$ for the conditional expectation. Abbreviate $d := d_j$, $D := D_j$, $u := u_j$, and $x_v := d(v) - D$. For $v \in V_j$, let $\Gamma(v)$ denote the set of all other vertices belonging to active edges through $v$. Linearity implies $\card{\Gamma(v)} = (k - 1) d(v)$, and membership is symmetric: $w \in \Gamma(v)$ if and only if $v \in \Gamma(w)$.
+Condition on the initial data and the first $j$ offers, and write $\E_j$ for the conditional expectation. Set $x_v := d_j(v) - D_j$. For $v \in V_j$, let $\Gamma(v)$ denote the set of all other vertices belonging to active edges through $v$. Linearity implies $\card{\Gamma(v)} = (k - 1) d_j(v)$, and membership is symmetric: $w \in \Gamma(v)$ if and only if $v \in \Gamma(w)$.
 
-Let $Y_v$ count the vertices of $\Gamma(v)$ removed at offer $j + 1$, with $Y_v := 0$ if that offer is rejected. If $v$ survives, its active degree drops by exactly $Y_v$, because the active edges through $v$ are disjoint off $v$ and the accepted edge meets each of them at most once. Each $w \in \Gamma(v)$ is removed with conditional probability $d(w) / \Pi$, giving
+Let $Y_v$ count the vertices of $\Gamma(v)$ removed at offer $j + 1$, with $Y_v := 0$ if that offer is rejected. If $v$ survives, its active degree drops by exactly $Y_v$, because the active edges through $v$ are disjoint off $v$ and the accepted edge meets each of them at most once. Each $w \in \Gamma(v)$ is removed with conditional probability $d_j(w) / \Pi$, so
 \begin{equation*}
   0 \Le Y_v \Le k, \qquad
-  \Pi \E_j Y_v = \sum_{w \in \Gamma(v)} d(w).
+  \Pi \E_j[Y_v] = \sum_{w \in \Gamma(v)} d_j(w).
 \end{equation*}
 By \eqref{eq:trajectory}, it follows that
 \begin{equation}\label{eq:drift}
-  \Pi(u - \E_j Y_v) = -(k - 1) D x_v - \sum_{w \in \Gamma(v)} x_w.
+  \Pi\bigl(u_j - \E_j[Y_v]\bigr) = -(k - 1) D_j x_v - \sum_{w \in \Gamma(v)} x_w.
 \end{equation}
 
-Define the quadratic potential $Z_j := \sum_{v \in V_j} (d_j(v) - D_j)^2$. For a surviving vertex the updated deviation is $x_v + u - Y_v$. Retaining the corresponding nonnegative squares for removed vertices as well yields
+Define the quadratic potential
 \begin{equation*}
-  \E_j Z_{j+1}
-  \Le Z_j + 2 \sum_{v \in V_j} x_v (u - \E_j Y_v) + \sum_{v \in V_j} \E_j (u - Y_v)^2.
+  Z_j := \sum_{v \in V_j} \bigl(d_j(v) - D_j\bigr)^2.
+\end{equation*}
+For a surviving vertex the updated deviation is $x_v + u_j - Y_v$. Retaining the corresponding nonnegative squares for removed vertices as well yields
+\begin{equation*}
+  \E_j[Z_{j+1}]
+  \Le Z_j + 2 \sum_{v \in V_j} x_v \bigl(u_j - \E_j[Y_v]\bigr) + \sum_{v \in V_j} \E_j\bigl[(u_j - Y_v)^2\bigr].
 \end{equation*}
 In \eqref{eq:drift}, the diagonal term becomes nonpositive after multiplying by $x_v$. For the off-diagonal terms, applying $-2 x_v x_w \Le x_v^2 + x_w^2$ and symmetry bounds the middle sum, including its factor of two, by $2(k - 1) b_* M Z_j / \Pi$. Moreover, since $N \Ge M$,
 \begin{equation*}
-  \Pi \E_j Y_v^2 \Le k \card{\Gamma(v)} b_* M = O(M^2), \qquad
-  \Pi u^2 = O(M^4 / \Pi) = O(M^2),
+  \Pi \E_j[Y_v^2] \Le k \card{\Gamma(v)} b_* M = O(M^2), \qquad
+  \Pi u_j^2 = O(M^4 / \Pi) = O(M^2),
 \end{equation*}
 so the final sum is $O(N M^2 / \Pi) = O(M)$.
 
 Taking full expectations and iterating from \eqref{eq:initial-error} gives, for every fixed integer $s \Ge 1$ and $0 \Le j \Le sN$,
 \begin{equation}\label{eq:deviation}
-  \E Z_j
+  \E[Z_j]
   \Le \bigl(1 + 2(k - 1)/N\bigr)^j \bigl(C_0 N M + O(jM)\bigr)
   = O_s(N M).
 \end{equation}
-Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $v_j := \E\card{V_j}$, Cauchy--Schwarz over vertices and then over the random data gives
+Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $v_j := \E[\card{V_j}]$, Cauchy--Schwarz over vertices and then over the random data gives
 \begin{equation*}
   v_j - v_{j+1}
-  = \frac{1}{\Pi} \E \sum_{v \in V_j} d_j(v)
-  \Ge \frac{D_j}{\Pi} v_j - \frac{\sqrt{b_* N \E Z_j}}{\Pi}.
+  = \frac{1}{\Pi} \E\Biggl[\sum_{v \in V_j} d_j(v)\Biggr]
+  \Ge \frac{D_j}{\Pi} v_j - \frac{\sqrt{b_* N \E[Z_j]}}{\Pi}.
 \end{equation*}
 By \eqref{eq:deviation}, the subtracted term is $O_s(M^{-1/2})$. Summing over $0 \Le j < sN$ and using $v_j \Ge v_{sN}$, $v_0 \Le b_* N$, and the decreasing lower bound \eqref{eq:time} yields
 \begin{equation*}
@@ -80,7 +85,7 @@ By \eqref{eq:deviation}, the subtracted term is $O_s(M^{-1/2})$. Summing over $0
   \Le v_{sN} \sum_{j=0}^{sN-1} \frac{D_j}{\Pi}
   \Le b_* N + O_s(N M^{-1/2}).
 \end{equation*}
-The integral diverges as $s \to \infty$, including when $k = 1$. Choose $s$ so that the integral exceeds $(b_* + 1)/\xi$, and then choose $M_0 \Ge 2(k - 1)$ large enough that the $O_s(N M^{-1/2})$ error is at most $N$ for all $M \Ge M_0$.
+The integral diverges as $s \to \infty$, including when $k = 1$. Choose an integer $s \Ge 1$ so that the integral exceeds $(b_* + 1)/\xi$, and then choose an integer $M_0 \Ge \max(1, 2(k - 1))$ large enough that the $O_s(N M^{-1/2})$ error is at most $N$ for all $M \Ge M_0$.
 \end{proof}
 
 \subsection{Information queried at a vertex}
@@ -90,14 +95,14 @@ Suppose part of the initial data is a table indexed by blocks. Suppose further t
 \begin{lemma}\label{lem:queries}
 Fix a vertex $v$ and an integer $s \Ge 1$. There exists a set $\cQ(v)$ of blocks, determined without reading the table, such that agreement of two tables on $\cQ(v)$ determines which edge, if any, is accepted through $v$ in $sN$ offers. Conditionally on the initial data other than the table,
 \begin{equation}\label{eq:queries}
-  \E\card{\cQ(v)} \Le a \sum_{\ell \Ge 1} k^{\ell - 1} \frac{s^\ell}{\ell!}.
+  \E[\card{\cQ(v)}] \Le a \sum_{\ell \Ge 1} k^{\ell - 1} \frac{s^\ell}{\ell!}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Construct a set of included offers as follows: start with all offers of potential edges containing $v$, and whenever an offer is included, also include every earlier offer whose potential edge meets it, repeating until closure. Retain the offer times even if an edge is offered more than once, and define $\cQ(v)$ as the union of the block lists of all included offers.
 
-Proceeding in chronological order, every included offer can be evaluated from the table entries on $\cQ(v)$ alone: an eligible edge starts with all its vertices live, whether any of them has already been removed is determined by earlier meeting offers (all of which were included), and ineligible edges are always rejected. This proves the simultaneous determination across all tables.
+Proceeding in chronological order, every included offer can be evaluated from the table entries on $\cQ(v)$ alone: Every eligible edge starts with all its vertices live. The construction includes every earlier offer meeting that edge, so earlier decisions determine whether any of its vertices has been removed. Ineligible edges are always rejected. This proves the simultaneous determination across all tables.
 
 Every included offer terminates a chain of strictly decreasing times beginning with an edge through $v$ in which consecutive edges intersect. For any $\ell$ specified decreasing times, expose the offers in decreasing order of time. The first contains $v$ with probability at most $b_* M / \Pi = 1/N$, and each subsequent offer intersects the previous edge with conditional probability at most $k b_* M / \Pi = k/N$. There are at most $(sN)^\ell / \ell!$ choices of $\ell$ decreasing times. Counting chains and charging at most $a$ blocks to each earliest offer proves~\eqref{eq:queries}.
 \end{proof}

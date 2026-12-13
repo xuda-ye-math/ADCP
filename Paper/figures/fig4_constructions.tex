@@ -1,0 +1,177 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{crimson}{rgb}{0.68,0.14,0.18}
+\definecolor{crimsonfill}{rgb}{0.99,0.91,0.92}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\cD}{\mathcal{D}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  vtx/.style={circle, fill=black!85, inner sep=2.1pt},
+  hub/.style={circle, draw=crimson, fill=crimsonfill, thick, inner sep=2.7pt},
+  leaf/.style={circle, draw=amber!90!black, fill=amberfill, semithick, inner sep=1.9pt}
+]
+
+\newcommand{\panelcard}[6]{% x, y, w, h, color, title
+  \pgfmathsetmacro{\xb}{#1}
+  \fill[white, rounded corners=4pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \begin{scope}
+    \clip[rounded corners=4pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+    \fill[#5] (\xb, {#2 + #4 - 0.58}) rectangle ({\xb + #3}, {#2 + #4});
+  \end{scope}
+  \draw[#5, very thick, rounded corners=4pt] (\xb, #2) rectangle ({\xb + #3}, {#2 + #4});
+  \node[white, font=\normalsize\bfseries\boldmath] at ({\xb + #3/2}, {#2 + #4 - 0.29}) {#6};
+}
+
+% ============================================================
+% 2-row spacious stack (width = 15.00 cm, 1:1 with \textwidth!)
+%   Row 1 (y = 5.15 .. 8.85, h = 3.70):
+%     Panel (a): 0.00 .. 7.25  (w = 7.25)  Growing-hub tree T_n
+%     Panel (b): 7.75 .. 15.00 (w = 7.25)  Bridge graph G_m
+%   Row 2 (y = 0.00 .. 4.75, h = 4.75):
+%     Panel (c): 0.00 .. 15.00 (w = 15.00) Paired graphs G_n vs G'_n
+% ============================================================
+
+% ---------------- Panel (a): Growing-hub tree T_n ----------------
+\panelcard{0.00}{5.15}{7.25}{3.70}{teal}{(a) Growing-hub tree $T_n$ (Prop.~10)}
+
+\node[hub] (sc) at (2.15, 7.08) {};
+\node[font=\small, crimson, above right=4pt] at (sc) {deg.\ $m$};
+
+\foreach \ang in {110, 145, 180, 215, 250} {
+  \coordinate (sl\ang) at ($(sc) + (\ang:0.96)$);
+  \draw[slatehdr, thick] (sc) -- (sl\ang);
+  \node[leaf] at (sl\ang) {};
+}
+
+\coordinate (p1) at (3.45, 7.08);
+\coordinate (p2) at (4.45, 7.08);
+\coordinate (p3) at (6.40, 7.08);
+\draw[navy, very thick] (sc) -- (p1) -- (p2);
+\draw[navy, very thick, dotted] (p2) -- (p3);
+\node[vtx] at (p1) {};
+\node[vtx] at (p2) {};
+\node[vtx] at (p3) {};
+\node[font=\small, navy] at (5.05, 6.56) {path $N - m$};
+
+\node[font=\small] at (3.625, 5.66) {%
+  $\lim_{n\to\infty}\cD(T_n^{\square n}) \in (0, 1]$,\quad $m \sim 2an$,\ $N \sim nm/c$
+};
+
+% ---------------- Panel (b): Bridge graph G_m ----------------
+\panelcard{7.75}{5.15}{7.25}{3.70}{amber}{(b) Bridge graph $G_m$ (Prop.~12)}
+
+\def\cx{9.65}
+\def\cy{7.08}
+\def\rad{0.82}
+\foreach \k in {0,1,2,3,4} {
+  \pgfmathsetmacro{\ang}{\k * 72}
+  \coordinate (c\k) at ({\cx + \rad * cos(\ang)}, {\cy + \rad * sin(\ang)});
+}
+\fill[navyfill!80] (c0) -- (c1) -- (c2) -- (c3) -- (c4) -- cycle;
+\foreach \i in {0,1,2,3,4} {
+  \foreach \j in {0,1,2,3,4} {
+    \ifnum\i<\j
+      \draw[navy!75, semithick] (c\i) -- (c\j);
+    \fi
+  }
+}
+\foreach \k in {0,1,2,3,4} {
+  \node[vtx] at (c\k) {};
+}
+\node[font=\small\bfseries, navy] at (8.42, 7.08) {$K_m$};
+
+\coordinate (bp1) at (11.65, 7.08);
+\coordinate (bp2) at (12.60, 7.08);
+\coordinate (bp3) at (14.20, 7.08);
+\draw[crimson, ultra thick] (c0) -- (bp1);
+\node[font=\small\bfseries, crimson, above=4pt] at (11.06, 7.12) {bridge};
+\draw[amber!90!black, very thick] (bp1) -- (bp2);
+\draw[amber!90!black, very thick, dotted] (bp2) -- (bp3);
+\node[vtx] at (bp1) {};
+\node[vtx] at (bp2) {};
+\node[vtx] at (bp3) {};
+\node[font=\small\bfseries, amber!90!black] at (13.05, 6.56) {path $P_m$};
+
+\node[font=\footnotesize] at (11.375, 5.66) {%
+  $\cD(G_m^{\square n}) - \frac{t_H}{(2n{+}1)2^n} \to 1 \quad (m, n \to \infty)$
+};
+
+% ---------------- Panel (c): Paired graphs G_n vs G'_n (full width!) ----------------
+\panelcard{0.00}{0.00}{15.00}{4.75}{navy}{(c) Paired connected graphs $G_n$ vs.\ $G'_n$ with identical degree data (Prop.~11)}
+
+\draw[black!25, dashed, thick] (7.50, 0.90) -- (7.50, 4.02);
+
+% --- Left half: G_n (center x = 3.75) ---
+\node[font=\small\bfseries, navy] at (3.75, 3.86) {$G_n$:\quad $\cD(G_n^{\square n}) \to 1$};
+
+\draw[crimson, fill=crimsonfill, rounded corners=2.5pt, thick] (1.02, 2.98) rectangle (3.18, 3.48);
+\node[font=\footnotesize\bfseries, crimson] at (2.10, 3.23) {Hubs~1 ($k/2$)};
+\draw[crimson, fill=crimsonfill, rounded corners=2.5pt, thick] (4.32, 2.98) rectangle (6.48, 3.48);
+\node[font=\footnotesize\bfseries, crimson] at (5.40, 3.23) {Hubs~2 ($k/2$)};
+
+\draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (1.30, 1.88) rectangle (2.90, 2.38);
+\node[font=\small\bfseries, navy] at (2.10, 2.13) {$U_1$ ($l$)};
+\draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (4.60, 1.88) rectangle (6.20, 2.38);
+\node[font=\small\bfseries, navy] at (5.40, 2.13) {$U_2$ ($l$)};
+
+\draw[navy, very thick] (2.10, 2.98) -- (2.10, 2.38);
+\draw[navy, very thick] (5.40, 2.98) -- (5.40, 2.38);
+\node[font=\footnotesize, navy, left=2pt] at (2.10, 2.68) {$K_{k/2, l}$};
+\node[font=\footnotesize, navy, right=2pt] at (5.40, 2.68) {$K_{k/2, l}$};
+
+\draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, semithick] (0.88, 1.04) rectangle (2.74, 1.48);
+\node[font=\footnotesize, amber!90!black] at (1.81, 1.26) {$l$ leaves/hub};
+\draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, semithick] (4.76, 1.04) rectangle (6.62, 1.48);
+\node[font=\footnotesize, amber!90!black] at (5.69, 1.26) {$l$ leaves/hub};
+\draw[amber!90!black, thick] (1.02, 3.23) -- (0.56, 3.23) -- (0.56, 1.26) -- (0.88, 1.26);
+\draw[amber!90!black, thick] (6.48, 3.23) -- (6.94, 3.23) -- (6.94, 1.26) -- (6.62, 1.26);
+
+\node[vtx] (zg) at (3.75, 1.45) {};
+\node[font=\small, below=2pt] at (zg) {$z$ + path};
+\draw[slatehdr, semithick] (zg) -- (2.92, 2.98);
+\draw[slatehdr, semithick] (zg) -- (4.58, 2.98);
+
+% --- Right half: G'_n (center x = 11.25) ---
+\node[font=\small\bfseries, crimson] at (11.25, 3.86) {$G'_n$:\; $\cD\bigl((G'_n)^{\square n}\bigr) \to e^{-c} + (1 - e^{-c})/a < 1$};
+
+\draw[crimson, fill=crimsonfill, rounded corners=2.5pt, thick] (8.17, 2.98) rectangle (10.33, 3.48);
+\node[font=\footnotesize\bfseries, crimson] at (9.25, 3.23) {Hubs~1 ($k/2$)};
+\draw[crimson, fill=crimsonfill, rounded corners=2.5pt, thick] (12.17, 2.98) rectangle (14.33, 3.48);
+\node[font=\footnotesize\bfseries, crimson] at (13.25, 3.23) {Hubs~2 ($k/2$)};
+
+\draw[navy, fill=navyfill, rounded corners=2.5pt, thick] (8.15, 1.88) rectangle (10.35, 2.38);
+\node[font=\small\bfseries, navy] at (9.25, 2.13) {$U_1 \cup U_2$ ($2l$)};
+
+\draw[amber!90!black, fill=amberfill, rounded corners=2.5pt, thick] (12.05, 1.88) rectangle (14.45, 2.38);
+\node[font=\footnotesize\bfseries, amber!90!black] at (13.25, 2.13) {$2l$ leaves/hub};
+
+\draw[navy, very thick] (9.25, 2.98) -- (9.25, 2.38);
+\draw[amber!90!black, very thick] (13.25, 2.98) -- (13.25, 2.38);
+\node[font=\footnotesize, navy, left=2pt] at (9.25, 2.68) {$K_{k/2, 2l}$};
+
+\node[vtx] (zgp) at (11.25, 1.45) {};
+\node[font=\small, below=2pt] at (zgp) {$z$ + path};
+\draw[slatehdr, semithick] (zgp) -- (10.16, 2.98);
+\draw[slatehdr, semithick] (zgp) -- (12.34, 2.98);
+
+% Shared concise bottom summary
+\node[font=\footnotesize] at (7.50, 0.42) {%
+  Same three degree statistics;\; for $1 < a < 2$, $c > 0$, $0 < \delta < a - 1$, $\mathcal{S}_\delta(G_n^{\square n}) \to 0$ while $\liminf \mathcal{S}_\delta\bigl((G'_n)^{\square n}\bigr) > 0$
+};
+
+\end{tikzpicture}
+\end{document}

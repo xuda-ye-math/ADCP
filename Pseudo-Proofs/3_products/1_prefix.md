@@ -18,7 +18,7 @@ Because the block count $J$ in a single compression step does not depend on the 
 For a positive integer $b \ge 1$, call a graph $H$ admissible at scale $b$ if
 
 $$
-b \le \bar{d}(H) \le 2b \qquad \text{and} \qquad \mathbb{E}_x d_H(x)^2 \le 6b^2,
+b \le \bar{d}(H) \le 2b \qquad \text{and} \qquad \mathbb{E}_x[d_H(x)^2] \le 6b^2,
 $$
 
 where $d_H(x)$ is evaluated at a uniform vertex $x \in V(H)$.
@@ -38,8 +38,8 @@ $$
 Assign independent uniform pairs in $F \times [b]$ to all vertices of $H$. At a vertex of degree $k$, discard neighbors having the same first label and subtract at most $\binom{j}{2}$ repetitions for each joint label occurring $j$ times among the remaining neighbors. Each neighbor is discarded with probability $1 / Q$, and each unordered pair of neighbors receives the same joint label with probability $1 / (Q b)$ before discarding. Thus the expected contribution of a vertex of degree $k$ is at least $k - k / Q - \binom{k}{2} / (Q b)$. Averaging over $x$ and applying [block](#3_products/1_prefix::def::block) gives
 
 $$
-\mathbb{E} u_*(P, \chi)
-\ge \bar{d}(H) - \frac{\bar{d}(H)}{Q} - \frac{\mathbb{E}_x d_H(x)^2}{2 Q b}
+\mathbb{E}[u_*(P, \chi)]
+\ge \bar{d}(H) - \frac{\bar{d}(H)}{Q} - \frac{\mathbb{E}_x[d_H(x)^2]}{2 Q b}
 \ge b - \frac{2b}{Q} - \frac{3b}{Q}
 = \left(1 - \frac{5}{Q}\right) b.
 $$

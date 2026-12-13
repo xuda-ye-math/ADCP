@@ -21,7 +21,7 @@ Write $[L] = \{1, \dots, L\}$ for a positive integer $L$. Assign to each vertex 
 
 $$
 V_\delta(x) = \{\chi(y) : y \sim_H x, \ P(y) = P(x) + \delta\}, \qquad
-u_*(P, \chi) = \mathbb{E}_x \sum_{\delta \in F^\times} |V_\delta(x)|.
+u_*(P, \chi) = \mathbb{E}_x\biggl[\sum_{\delta \in F^\times} |V_\delta(x)|\biggr].
 $$
 
 Knowing the source $x$ and a neighbor's first label determines $\delta$, so the joint labeling $\psi = (P, \chi)$ on $F \times [L]$ (having $Q L$ labels) satisfies
@@ -93,7 +93,7 @@ identifying $K \times W \times U$ with $[m |W| L]$ by any fixed bijection. All r
 **Lemma (Edge realization and marginal laws).**
 
 1. For fixed random choices and input $\mathbf{x}$, every action $(a, \delta v, s) \in \mathcal{P}(\mathbf{x})$ with $a = (i, \delta)$ is realized by an edge of the product changing $P'$ by $\delta$ and $X$ by $\Delta_a(\delta v, s)$, while changing the tables $\mathcal{P}$ and $\mathcal{B}$ only in block $(i, v)$.
-2. For a uniform input $\mathbf{x}$ independent of all random choices, each action in block $\nu$ belongs to $\mathcal{P}$ with probability $\tau_\nu$ and to $\mathcal{B}$ with probability $\beta$. The table pair $(\mathcal{P}, \mathcal{B})$ has mutually independent blocks and is independent of the seed, $\mathbb{E}|\mathcal{P}| = T L \sum_\nu \tau_\nu$, and $X$ is uniform in $\Omega$ independently of $(\mathcal{P}, \mathcal{B})$ and the seed.
+2. For a uniform input $\mathbf{x}$ independent of all random choices, each action in block $\nu$ belongs to $\mathcal{P}$ with probability $\tau_\nu$ and to $\mathcal{B}$ with probability $\beta$. The table pair $(\mathcal{P}, \mathcal{B})$ has mutually independent blocks and is independent of the seed, $\mathbb{E}[|\mathcal{P}|] = T L \sum_\nu \tau_\nu$, and $X$ is uniform in $\Omega$ independently of $(\mathcal{P}, \mathcal{B})$ and the seed.
 
 **Proof.**
 
@@ -109,7 +109,7 @@ identifying $K \times W \times U$ with $[m |W| L]$ by any fixed bijection. All r
 2. **Marginal probabilities and independence.**
    For a fixed action in block $\nu$, condition on $x_\nu$, $\theta_\nu$, and $\pi_{\nu, a_\nu}$. Since $\delta \ne 0$, the bijection $\pi_{\nu, a_\nu + \delta}$ is independent and uniform, so the availability probability is $|V_{\delta / \theta_\nu}(x_\nu)| / L$. As $\theta_\nu$ varies uniformly in $F^\times$, $\delta / \theta_\nu$ is uniform in $F^\times$; averaging over $\theta_\nu$ and $x_\nu$ yields $u_\nu / (T L)$.
 
-   Thinning by the two Bernoulli variables gives marginal probabilities $\tau_\nu$ for $\mathcal{P}$ (including when $u_\nu = 0$) and $(1 - \tau_\nu) \beta / (1 - \tau_\nu) = \beta$ for $\mathcal{B}$. Summing over the $T L$ actions per block gives $\mathbb{E}|\mathcal{P}| = T L \sum_\nu \tau_\nu$. Different blocks use disjoint independent coordinates and random choices, all independent of the seed; conditioning on everything except $\omega$ fixes $(\mathcal{P}, \mathcal{B})$ while making $X$ uniform in $\Omega$. $\blacksquare$
+   Thinning by the two Bernoulli variables gives marginal probabilities $\tau_\nu$ for $\mathcal{P}$ (including when $u_\nu = 0$) and $(1 - \tau_\nu) \beta / (1 - \tau_\nu) = \beta$ for $\mathcal{B}$. Summing over the $T L$ actions per block gives $\mathbb{E}[|\mathcal{P}|] = T L \sum_\nu \tau_\nu$. Different blocks use disjoint independent coordinates and random choices, all independent of the seed; conditioning on everything except $\omega$ fixes $(\mathcal{P}, \mathcal{B})$ while making $X$ uniform in $\Omega$. $\blacksquare$
 
 ---
 
@@ -119,7 +119,7 @@ identifying $K \times W \times U$ with $[m |W| L]$ by any fixed bijection. All r
 Let $\mathbf{x}$ be a uniform word in the product graph, independent of all random choices in [implementation](#2_construction/5_compression::def::implementation). Evaluate $\widehat{U}(X)$ at $X = X(\mathbf{x})$ using the frozen tables $\mathcal{P}(\mathbf{x}), \mathcal{B}(\mathbf{x})$ of the source word, and let $C_1$ be the query constant of [packing](3_backup.md#2_construction/3_backup::prop::packing) for the $s_1 N$ offer horizon of the second matching. Then, with the right-hand expectation taken over both the random choices and $\mathbf{x}$,
 
 $$
-\mathbb{E} u_*(P', \chi') \ge \mathbb{E}|\widehat{U}(X)| - T L C_1.
+\mathbb{E}[u_*(P', \chi')] \ge \mathbb{E}[|\widehat{U}(X)|] - T L C_1.
 $$
 
 **Proof.**
@@ -155,7 +155,7 @@ The ratio satisfies $L' / (J L) = |W| / M \le \rho$, and the threshold on $\ell_
 Apply [frozen](4_accounting.md#2_construction/4_accounting::thm::frozen) with $\xi < \varepsilon / 4$; its hypotheses are verified by part 2 of [realization](#2_construction/5_compression::lem::realization). Combine with [transfer](#2_construction/5_compression::lem::transfer) and divide by $J T L = r M L$ to obtain
 
 $$
-\frac{\mathbb{E} u_*(P', \chi')}{J T L}
+\frac{\mathbb{E}[u_*(P', \chi')]}{J T L}
 \ge \frac{1}{J} \sum_\nu \tau_\nu - T p - r p (1 - \rho) - \binom{r}{2} p^2 - 2\xi - \frac{r(p + r + 1)}{M} - \frac{C_1}{J}.
 $$
 

@@ -40,7 +40,7 @@ theorem policy_query (Y : State K 𝕂 L) :
     (g.policy u W₀ W w₀ w₁ encode).query Y = g.query w₁ Y := rfl
 
 /-- Even with the first matching and all flags fixed, the expected query cost
-`𝔼 |Q(Y)|` is bounded by `C₁ = exp((r + 1) s₁)`, independent of `M = |𝕂|` and `L`
+`𝔼[|Q(Y)|]` is bounded by `C₁ = exp((r + 1) s₁)`, independent of `M = |𝕂|` and `L`
 (Section 4.3, Lemma 10). -/
 theorem expect_queryCost_le {s₁ : ℕ}
     (ht : t₁ ≤ s₁ * (Fintype.card K * Fintype.card (State K 𝕂 L))) :

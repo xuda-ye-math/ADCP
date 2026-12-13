@@ -61,7 +61,7 @@ $$
    Mark $B$ independently at probability $p = \min(1, K / R)$ as in [mark](../4_bounds/1_marks.md#4_bounds/1_marks::lem::mark) and let $S \subseteq V(B)$ be the set of suffixes covered by the marks. Applying [prefix](2_firsthit.md#5_criterion/2_firsthit::prop::prefix) to $A$, followed by [partial](../3_products/2_repair.md#3_products/2_repair::thm::partial) to the resulting residual product $A'$ with parameter $2 D_*$ (valid by part 1 of [bounds](../3_products/2_repair.md#3_products/2_repair::lem::bounds) since $E_2(A') \le (2 D_*)^2$), $k = 6$, and $\varepsilon = \theta$, and taking expectations yields
 
    $$
-   t \mathbb{E} g(A, B; S)
+   t \mathbb{E}[g(A, B; S)]
    \le \frac{1 - \varrho}{1 + \delta}
        + \varrho \frac{1 + \theta}{1 - 3\theta}
        + t C_{\theta, 6} \left(\frac{2 D_*}{(1 - 3\theta) t}\right)^6 p.

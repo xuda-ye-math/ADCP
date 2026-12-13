@@ -1,0 +1,154 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{navy}{rgb}{0.10,0.24,0.48}
+\definecolor{navyfill}{rgb}{0.91,0.94,0.99}
+\definecolor{slatehdr}{rgb}{0.20,0.27,0.38}
+\definecolor{slatefill}{rgb}{0.94,0.95,0.97}
+\definecolor{amber}{rgb}{0.76,0.44,0.04}
+\definecolor{amberfill}{rgb}{1.00,0.94,0.82}
+\definecolor{teal}{rgb}{0.06,0.44,0.38}
+\definecolor{tealfill}{rgb}{0.89,0.97,0.95}
+\definecolor{crimson}{rgb}{0.68,0.14,0.18}
+\definecolor{crimsonfill}{rgb}{0.99,0.91,0.92}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\normalsize,
+  arr/.style={-{Stealth[length=7pt, width=5.2pt]}, very thick},
+  sarr/.style={-{Stealth[length=5.5pt, width=4pt]}, thick}
+]
+
+\newcommand{\stackcard}[5]{% y, h, color, title, xwidth=15.0
+  \fill[white, rounded corners=4pt] (0.00, #1) rectangle (15.00, {#1 + #2});
+  \begin{scope}
+    \clip[rounded corners=4pt] (0.00, #1) rectangle (15.00, {#1 + #2});
+    \fill[#3] (0.00, {#1 + #2 - 0.58}) rectangle (15.00, {#1 + #2});
+  \end{scope}
+  \draw[#3, very thick, rounded corners=4pt] (0.00, #1) rectangle (15.00, {#1 + #2});
+  \node[white, font=\normalsize\bfseries\boldmath] at (7.50, {#1 + #2 - 0.29}) {#4};
+}
+
+% ============================================================
+% Vertical stack of 4 full-width cards (width = 15.00 cm, 1:1 with \textwidth!)
+%   Card 1 (top):    y = 9.05 .. 11.45 (h = 2.40)
+%   Card 2:          y = 6.05 ..  8.55 (h = 2.50)
+%   Card 3:          y = 2.65 ..  5.55 (h = 2.90)
+%   Card 4 (bottom): y = 0.00 ..  2.15 (h = 2.15)
+% ============================================================
+
+% ---------------- Card 1: Block lift ----------------
+\stackcard{9.05}{2.40}{slatehdr}{1. Input blocks and finite-field lift (Sections~4.1--4.2, 4.5)}{}
+
+% Compact 3x3 block grid on left
+\def\xG{0.55}
+\def\yG{9.42}
+\foreach \r in {0,1,2} {
+  \foreach \c in {0,1,2} {
+    \fill[slatefill] ({\xG + \c*0.64}, {\yG + \r*0.44}) rectangle ({\xG + \c*0.64 + 0.56}, {\yG + \r*0.44 + 0.36});
+    \draw[slatehdr!75, semithick] ({\xG + \c*0.64}, {\yG + \r*0.44}) rectangle ({\xG + \c*0.64 + 0.56}, {\yG + \r*0.44 + 0.36});
+  }
+}
+\fill[navyfill] ({\xG + 1*0.64}, {\yG + 1*0.44}) rectangle ({\xG + 1*0.64 + 0.56}, {\yG + 1*0.44 + 0.36});
+\draw[navy, very thick] ({\xG + 1*0.64}, {\yG + 1*0.44}) rectangle ({\xG + 1*0.64 + 0.56}, {\yG + 1*0.44 + 0.36});
+\node[font=\footnotesize\bfseries, navy] at ({\xG + 1*0.64 + 0.28}, {\yG + 1*0.44 + 0.18}) {$H_\nu$};
+
+\node[font=\small, black!85, align=center] at (3.65, 10.05) {$J = mM$ blocks\\$\nu \in K \times \K$};
+
+\draw[arr, navy] (4.85, 10.05) -- (5.85, 10.05) node[midway, above=3pt, font=\small] {lift};
+
+\draw[navy!70, fill=navyfill!55, rounded corners=3pt, semithick] (6.05, 9.28) rectangle (14.60, 10.72);
+\node[align=left, font=\small, anchor=west] at (6.30, 10.00) {%
+  $\Omega = K \times Z \times U^K$,\qquad $\Delta_a(x, s) = (i\delta,\, A_a x,\, s e_i)$\\[4pt]
+  Tables $(\mathcal{P}, \mathcal{B})$ independent across blocks $\nu$
+};
+
+% Down arrow 1 -> 2
+\draw[arr, slatehdr] (7.50, 9.00) -- (7.50, 8.60);
+
+% ---------------- Card 2: Line geometry & marks ----------------
+\stackcard{6.05}{2.50}{navy}{2. Affine line geometry and random marks (Sections~4.2--4.3)}{}
+
+\def\xK{1.55}
+\draw[navy, very thick] (\xK, 6.26) -- (\xK, 7.82);
+\node[font=\small, navy, rotate=90, anchor=south] at (\xK - 0.16, 7.04) {$\ker \Sigma_1$};
+
+\coordinate (pz) at (5.65, 7.12);
+\coordinate (pCa) at (\xK, 7.46);
+\coordinate (pMid) at (4.20, 6.50);
+\coordinate (pCab) at (\xK, 6.72);
+
+\draw[navy, thick] (pCa) -- (6.35, 7.06);
+\node[font=\small, navy, anchor=south] at (4.05, 7.30) {$\ell_a(z)$};
+
+\draw[amber, thick, densely dashed] (pz) -- (pMid);
+\draw[teal, thick, densely dashed] (pMid) -- (pCab);
+\node[font=\small, amber!90!black, anchor=north west] at (4.88, 6.96) {$+A_b x_b$};
+
+\fill[black] (pz) circle (2.6pt);
+\node[font=\small, above=2pt] at (pz) {$z$};
+\fill[crimson] (pCa) circle (3.0pt);
+\node[font=\small, anchor=south west, crimson] at (\xK + 0.14, 7.42) {$C_a(z)$};
+\fill[crimson] (pCab) circle (3.0pt);
+\node[font=\small, anchor=north west, crimson] at (\xK + 0.14, 6.66) {$C_{ab}(z, w)$};
+\fill[teal] (pMid) circle (2.2pt);
+
+\draw[navy!50, fill=slatefill!65, rounded corners=3pt, semithick] (7.05, 6.26) rectangle (14.60, 7.82);
+\node[align=left, font=\small, anchor=west] at (7.30, 7.04) {%
+  {\color{crimson}\textbf{Marks}} on $K \times \ker\Sigma_1$ (prob.\ $p$) $\;\to\;$ proposals\\[6pt]
+  {\color{amber!90!black}\textbf{Reservations}} on $K \times Z$ (prob.\ $\alpha = 1 - \rho$)
+};
+
+% Down arrow 2 -> 3
+\draw[arr, navy] (7.50, 6.00) -- (7.50, 5.60);
+
+% ---------------- Card 3: Two-stage query-local matching ----------------
+\stackcard{2.65}{2.90}{amber}{3. Two-stage query-local random greedy matching (Section~3 \& Section~4.3)}{}
+
+\draw[navy!75, fill=navyfill!45, rounded corners=3pt, semithick] (0.40, 2.92) rectangle (7.05, 4.78);
+\node[font=\small\bfseries, navy, anchor=north west] at (0.62, 4.66) {Stage~1: Unreserved (Lemma~7)};
+\node[align=left, font=\small, anchor=north west] at (0.62, 4.18) {%
+  Avoids marks $C_a, C_{ab}$;\; reads no $\mathcal{B}$\\[4pt]
+  Expected unmatched live points $\Le \xi N_0$
+};
+
+\draw[sarr, amber!90!black] (7.16, 3.85) -- (7.74, 3.85);
+
+\draw[amber!85, fill=amberfill!55, rounded corners=3pt, semithick] (7.85, 2.92) rectangle (14.60, 4.78);
+\node[font=\small\bfseries, amber!90!black, anchor=north west] at (8.07, 4.66) {Stage~2: Reserved (Lemmas~9--10)};
+\node[align=left, font=\small, anchor=north west] at (8.07, 4.18) {%
+  Pairs $(a, b_\kappa(a))$;\; each edge tests $\Le r$ blocks\\[4pt]
+  Query closure $\E[\card{\mathcal{Q}(Y)}] \Le C_1$ (indep.\ of $L$)
+};
+
+% Down arrow 3 -> 4
+\draw[arr, amber!90!black] (7.50, 2.60) -- (7.50, 2.20);
+
+% ---------------- Card 4: Compression & iteration ----------------
+\stackcard{0.00}{2.15}{teal}{4. Label compression and iteration (Sections~4.4--4.6)}{}
+
+\draw[teal!70, fill=tealfill!55, rounded corners=3pt, semithick] (0.40, 0.28) rectangle (4.65, 1.38);
+\node[align=center, font=\small] at (2.525, 0.83) {Output colors in $K \times W \times U$\\$\card{W} = \lfloor \rho M \rfloor$};
+
+\draw[sarr, teal] (4.76, 0.83) -- (5.24, 0.83);
+
+\draw[teal!70, fill=tealfill!55, rounded corners=3pt, semithick] (5.35, 0.28) rectangle (10.35, 1.38);
+\node[align=center, font=\small] at (7.85, 0.83) {$T L \;\longrightarrow\; \Le \rho T L$\\{\footnotesize (normalized transfer loss $\Le C_1 / J$)}};
+
+\draw[sarr, teal] (10.46, 0.83) -- (10.94, 0.83);
+
+\draw[navy!70, fill=navyfill!55, rounded corners=3pt, semithick] (11.05, 0.28) rectangle (14.60, 1.38);
+\node[align=center, font=\small] at (12.825, 0.83) {Iterate (Prop.~2):\\$L_\psi \Le (1 + \eta) N_1 b$};
+
+\end{tikzpicture}
+\end{document}

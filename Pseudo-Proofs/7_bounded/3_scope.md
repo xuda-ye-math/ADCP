@@ -82,7 +82,7 @@ $$
 **Proof.**
 
 1. **Construction.**
-   For $n \ge 2$, join the center of a star on $4 n$ vertices by a single edge to an endpoint of a disjoint path on $4 n (n - 1)$ vertices (taking $T_1 = K_2$). The resulting tree $T_n$ has $4 n^2$ vertices and average degree $2 - 2 / (4 n^2)$. Its star center has degree $4 n$ and all other vertices have degree at most $2$, so $\mathbb{E} d_{T_n}^2 \le (4 n)^2 / (4 n^2) + 4 = 8$.
+   For $n \ge 2$, join the center of a star on $4 n$ vertices by a single edge to an endpoint of a disjoint path on $4 n (n - 1)$ vertices (taking $T_1 = K_2$). The resulting tree $T_n$ has $4 n^2$ vertices and average degree $2 - 2 / (4 n^2)$. Its star center has degree $4 n$ and all other vertices have degree at most $2$, so $\mathbb{E}[d_{T_n}^2] \le (4 n)^2 / (4 n^2) + 4 = 8$.
 
 2. **Covering bound.**
    Select every word containing the star center in at least one coordinate (relative size at most $n / (4 n^2) = 1 / (4 n)$ by a union bound). Every word containing any star vertex either belongs to this set or reaches it by one coordinate move. The remaining words induce $P_{4 n (n - 1)}^{\square n}$, which we cover with a minimum dominating set:

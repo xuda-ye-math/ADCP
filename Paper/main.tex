@@ -9,6 +9,7 @@
 \usepackage[amsmath,thmmarks,framed]{ntheorem}
 \usepackage{authblk}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[numbers,square,comma,sort&compress]{natbib}
 \usepackage[section]{placeins}
@@ -52,6 +53,9 @@
 
 \allowdisplaybreaks[1]
 \raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \setlength{\emergencystretch}{1em}
 
 \title{Asymptotic Domination in Cartesian Products of Graphs}
@@ -67,10 +71,10 @@ We prove that the domination number $\gamma(H)$ of a Cartesian product $H = G_1 
 \begin{equation*}
   \frac{(1 + \Lambda)\gamma(H)}{\card{V(H)}} \longrightarrow 1.
 \end{equation*}
-This determines the asymptotic domination number of every fixed graph power, and the underlying prefix--suffix bound yields asymptotically optimal radius-one covering codes uniformly over all alphabet sizes $q \Ge 2$ as the code length $n \to \infty$, including non-prime powers. For growing factor degrees, we determine sharp uniform asymptotics for the extremal densities under a second-moment bound and, under a second-moment gap, characterize when the normalized density tends to one, whereas varying connected base graphs can realize any prescribed sequence of nonnegative densities up to a vanishing error.
+This determines the asymptotic domination number of every fixed graph power, and the underlying prefix--suffix bound yields asymptotically optimal radius-one covering codes uniformly over all alphabet sizes $q \Ge 2$ as the code length $n \to \infty$, including non-prime powers. For growing factor degrees, we determine asymptotic extremal densities under a second-moment bound and characterize convergence to one under a second-moment gap, while varying connected base graphs can approximate any prescribed sequence of nonnegative densities with vanishing error.
 
 \medskip
-\noindent\textbf{Keywords:} domination number, Cartesian product of graphs, covering codes, non-prime-power alphabets, hypergraph matching, Lean~4.
+\noindent\textbf{Keywords:} domination number, Cartesian product of graphs, covering codes, non-prime-power alphabets, hypergraph matching.
 
 \smallskip
 \noindent\textbf{MSC 2020:} 05C69, 05C76, 94B05, 05D40.
@@ -84,12 +88,11 @@ This determines the asymptotic domination number of every fixed graph power, and
 \input{sections/extrema}
 \input{sections/criterion}
 \input{sections/examples}
-
-\appendix
 \input{sections/verification}
 \FloatBarrier
+\input{sections/conclusion}
 
 \bibliographystyle{plainnat}
-{\setlength{\bibsep}{3.5pt plus 0.5pt}\interlinepenalty=10000
+{\setlength{\bibsep}{1.6pt plus 0.2pt}\interlinepenalty=10000
 \bibliography{references}}
 \end{document}

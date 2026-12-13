@@ -1,6 +1,6 @@
 \section{Nonattainment and varying base graphs}\label{sec:examples}
 
-We conclude by establishing nonattainment of the extremal envelopes of Theorem~\ref{thm:extrema} and constructing families of varying connected base graphs that demonstrate the sharpness of Theorem~\ref{thm:criterion} and prove Theorem~\ref{thm:values}.
+In this section we prove nonattainment of the extremal envelopes of Theorem~\ref{thm:extrema}, construct varying connected base-graph families showing that the positive surplus slack in Theorem~\ref{thm:criterion} is necessary and that its second-moment gap cannot simply be omitted, and prove Theorem~\ref{thm:values}.
 
 \subsection{Nonattainment of the extremal envelopes}\label{subsec:nonattainment}
 
@@ -8,7 +8,19 @@ Both suprema in Theorem~\ref{thm:extrema} can fail to be attained. We use the in
 \begin{equation}\label{eq:clark}
   g(X \square Y) \Ge \frac{g(X) g(Y)}{2}.
 \end{equation}
-For completeness, let $\{x_1, \dots, x_k\}$ be a minimum dominating set of $X$ and partition $V(X)$ into sets $P_i \subseteq N_X[x_i]$. Given a dominating set $Z$ of $X \square Y$, let $S_i$ be the projection of $Z \cap (P_i \times V(Y))$ onto $Y$, and let $T_i$ be the set of vertices in $Y$ not covered by $\bigcup_{y \in S_i} N_Y[y]$. Then $\gamma(Y) \Le \card{S_i} + \card{T_i}$ and $\sum_i \card{S_i} \Le \card{Z}$. For each $y \in V(Y)$, the slice $Z \cap (V(X) \times \{y\})$ projected onto $X$, together with $\{x_i : y \notin T_i\}$, dominates $X$, so minimality of $k$ gives $\card{\{i : y \in T_i\}} \Le \card{Z \cap (V(X) \times \{y\})}$. Summing over $y$ gives $\sum_i \card{T_i} \Le \card{Z}$, hence $k \gamma(Y) \Le 2\card{Z}$, proving \eqref{eq:clark}.
+For completeness, let $\{x_1, \dots, x_k\}$ be a minimum dominating set of $X$ and partition $V(X)$ into sets \mbox{$P_i \subseteq N_X[x_i]$}. For a dominating set $Z$ of $X \square Y$, let $S_i$ be the projection of $Z \cap (P_i \times V(Y))$ onto $Y$ and set
+\begin{equation*}
+  T_i := V(Y) \setminus \bigcup_{y \in S_i} N_Y[y].
+\end{equation*}
+Then $\gamma(Y) \Le \card{S_i} + \card{T_i}$ for each $i$ and $\sum_{i=1}^k \card{S_i} \Le \card{Z}$. For each $y \in V(Y)$, the projection of $Z \cap (V(X) \times \{y\})$ onto $X$, together with $\{x_i : y \notin T_i\}$, dominates $X$; minimality of $k$ therefore gives
+\begin{equation*}
+  \card{\{i : y \in T_i\}} \Le \card{Z \cap (V(X) \times \{y\})}.
+\end{equation*}
+Summing over $y \in V(Y)$ yields $\sum_{i=1}^k \card{T_i} \Le \card{Z}$, and consequently
+\begin{equation*}
+  k \gamma(Y) \Le \sum_{i=1}^k \bigl(\card{S_i} + \card{T_i}\bigr) \Le 2\card{Z},
+\end{equation*}
+proving \eqref{eq:clark}.
 
 \begin{proposition}\label{prop:nonattainment}
 For every positive rational $\Lambda$, the supremum over $\cC(\Lambda, D)$ is unattained whenever $D \Ge 8\Lambda$, and the supremum over $\cM(\Lambda, R)$ is unattained whenever $\lfloor R \rfloor \Ge 8\Lambda$.
@@ -22,7 +34,7 @@ It suffices to show that any admissible product $H$ with $g(H) > 7/8$ can be str
   a := \frac{\card{V(X)}}{\card{V(G)}} > 0, \qquad
   F_j := g(W \square X^{\square j}) \qquad (0 \Le j \Le 2).
 \end{equation*}
-Placing a dominating set of $W$ at every vertex of $G$ gives $F_0 \Ge g(H) > 7/8$. Because $X$ has no isolated vertices, a maximal independent set of $X$ and its complement both dominate $X$, so $F_1 \Le g(X) \Le 1/2$. By \eqref{eq:clark}, $F_2 \Ge F_1 g(X) / 2 \Ge F_1^2 / 2$, whence
+Placing a dominating set of $W$ at every vertex of $G$ gives $F_0 \Ge g(H) > 7/8$. Because $X$ has no isolated vertices, a maximal independent set of $X$ and its complement both dominate $X$, so $F_1 \Le g(X) \Le 1/2$. By~\eqref{eq:clark}, $F_2 \Ge F_1 g(X) / 2 \Ge F_1^2 / 2$, whence
 \begin{equation*}
   2 F_1 - F_2 \Le 2 F_1 - \frac{F_1^2}{2} \Le \frac{7}{8} < F_0.
 \end{equation*}
@@ -49,13 +61,17 @@ Choose $r \Ge 2$ with $2^r \Le j < 2^{r+1}$. Placing a binary Hamming code on $2
   \gamma(Q_{j-1}) \Le 2^{j - 1 - r} \Le \frac{2^j}{j + 1} \Le \gamma(Q_j).
 \end{equation*}
 
-The middle inequality is strict unless $j = 2^{r+1} - 1$; in that remaining case, it suffices to show $g(Q_{2^{r+1} - 2}) < 2^{-r}$ for all $r \Ge 2$. For $r = 2$ ($Q_6$), partition the six coordinates into two triples and select all words whose ordered pair of Hamming weights belongs to
+The middle inequality is strict unless $j = 2^{r+1} - 1$; in that remaining case, it suffices to show \mbox{$g(Q_{2^{r+1} - 2}) < 2^{-r}$} for all $r \Ge 2$. For $r = 2$ ($Q_6$), partition the six coordinates into two triples and select all words whose ordered pair of Hamming weights belongs to
 \begin{equation*}
   \bigl\{(0, 1), (1, 3), (2, 0), (3, 2)\bigr\}.
 \end{equation*}
 In the grid $\{0, 1, 2, 3\}^2$, these four points have pairwise Manhattan distance at least $3$ and closed neighborhoods of size $4$, covering the entire grid; every grid step is realized by a single bit flip, so the $12$ selected words dominate $Q_6$ and give $g(Q_6) \Le 12 / 64 < 1/4$.
 
-We now apply the doubling construction recorded in \citet[Lemma~1]{DH24}. Writing $\pi(x) \in \F_2$ for the parity of $x \in \F_2^k$, a dominating set $C$ of $Q_k$ induces the subset $\{(x, x + v, \pi(x)) : x \in \F_2^k,\ v \in C\}$ of $Q_{2k+1}$. Any word $(x, y, b)$ with $x + y \in C$ is covered by flipping $b$ if needed; otherwise some bit flip moves $x + y$ into $C$, and applying that flip in $y$ when $b = \pi(x)$ and in $x$ otherwise covers $(x, y, b)$. Leaving one extra coordinate free yields $g(Q_{2k+2}) \Le g(Q_k) / 2$. Iterating from $k = 6$ proves $g(Q_{2^{r+1} - 2}) < 2^{-r}$ for all $r \Ge 2$.
+We now apply the doubling construction recorded in \citet[Lemma~1]{DH24}. Writing $\pi(x) \in \F_2$ for the parity of $x \in \F_2^k$, a dominating set $C$ of $Q_k$ induces the subset of $Q_{2k+1}$ given by
+\begin{equation*}
+  \bigl\{(x, x + v, \pi(x)) : x \in \F_2^k,\ v \in C\bigr\}.
+\end{equation*}
+Any word $(x, y, b)$ with $x + y \in C$ is covered by flipping $b$ if needed; otherwise some bit flip moves $x + y$ into $C$, and applying that flip in $y$ when $b = \pi(x)$ and in $x$ otherwise covers $(x, y, b)$. Leaving one extra coordinate free yields $g(Q_{2k+2}) \Le g(Q_k) / 2$. Iterating from $k = 6$ proves $g(Q_{2^{r+1} - 2}) < 2^{-r}$ for all $r \Ge 2$.
 \end{proof}
 
 \begin{proposition}\label{prop:no-min}
@@ -69,7 +85,7 @@ Suppose a minimizer $H$ satisfies $E_2(H) < R\Lambda$. Choose an arbitrary facto
 \end{equation}
 Indeed, replacing $G$ by a disjoint union of copies of $G$ and $Y$ in which a small rational fraction $b \in (0, 1)$ of vertices lie in copies of $Y$ preserves $\Lambda$ and remains within the strict budget $E_2 < R\Lambda$ for sufficiently small $b$, while changing the dominating fraction to $(1 - b) g(H) + b g(W \square Y)$; minimality gives the claim.
 
-If $\mu \Ge 2$, then for arbitrarily large orders $v$ with $\mu v / 2 \in \Z$ we can add edges between the leaves of a $v$-vertex star to form a graph $Y$ of mean degree $\mu$ dominated by a single vertex, giving $g(W \square Y) \Le 1/v$ and contradicting~\eqref{eq:mix}. Hence $\mu < 2$. For all large integers $d$, taking a graph $Y$ with a fraction $b_d := \mu(d + 1)/(2d) \Le 1$ of vertices in disjoint $d$-leaf stars and the rest isolated has mean degree $\mu$; covering star copies at their centers and isolated slices by a minimum dominating set of $W$ gives, by \eqref{eq:mix},
+If $\mu \Ge 2$, then for arbitrarily large orders $v$ with $\mu v / 2 \in \Z$ we can add edges between the leaves of a $v$-vertex star to form a graph $Y$ of mean degree $\mu$ dominated by a single vertex, giving \mbox{$g(W \square Y) \Le 1/v$} and contradicting~\eqref{eq:mix}. Hence $\mu < 2$. For all large integers $d$, taking a graph $Y$ with a fraction \mbox{$b_d := \mu(d + 1)/(2d) \Le 1$} of vertices in disjoint $d$-leaf stars and the rest isolated has mean degree $\mu$; covering star copies at their centers and isolated slices by a minimum dominating set of $W$ gives, by \eqref{eq:mix},
 \begin{equation*}
   g(H) \Le (1 - b_d) g(W) + \frac{b_d}{d + 1} \longrightarrow \Bigl(1 - \frac{\mu}{2}\Bigr) g(W).
 \end{equation*}
@@ -86,7 +102,14 @@ Because $G$ was arbitrary, every factor of $H$ has maximum degree at most $1$. L
 
 \subsection{Trees with growing hubs}\label{subsec:trees}
 
-Trees with uniformly bounded degree second moment can realize any limiting density in $(0, 1]$.
+Figure~\ref{fig:constructions} summarizes the three varying-base graph families constructed in Subsections~\ref{subsec:trees}--\ref{subsec:bridge}. Trees with uniformly bounded degree second moment can realize any limiting density in $(0, 1]$.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig4_constructions.pdf}
+\caption{Varying-base graph constructions of Section~\ref{sec:examples}: (a) growing-hub tree $T_n$ (Proposition~\ref{prop:trees}); (b) bridge graph $G_m$ joining $K_m$ to $P_m$ by a single edge (Proposition~\ref{prop:bridge}); (c) paired connected graphs $G_n$ and $G'_n$ with identical degree data (Proposition~\ref{prop:pairs}).}
+\label{fig:constructions}
+\end{figure}
 
 \begin{proposition}\label{prop:trees}
 Fix $a, c > 0$ and choose positive integers $m \sim 2 a n$ and $N \sim n m / c$. For all sufficiently large $n$, join the center of a star on $m$ vertices by a single edge to an endpoint of a disjoint path on $N - m$ vertices. The resulting tree $T_n$ has uniformly bounded degree second moment and satisfies
@@ -96,12 +119,12 @@ Fix $a, c > 0$ and choose positive integers $m \sim 2 a n$ and $N \sim n m / c$.
 \end{proposition}
 
 \begin{proof}
-The star center has degree $m$ and all other vertices have degree at most $2$, so $\bar{d}(T_n) = 2 - 2/N$ and $\E d_{T_n}^2 \Le 4 + m^2 / N = O_{a, c}(1)$. For $H := T_n^{\square n}$, we have $t = t_H \sim 2n$ and $E_2(H) = O_{a, c}(n)$. Setting $h := t^{3/4}$ in \eqref{eq:typical}, the atypical fraction vanishes by Lemma~\ref{lem:typical}. Let $J$ be the event that a uniform word has at least one letter adjacent to the star center (including the attached path endpoint), so
+The star center has degree $m$ and all other vertices have degree at most $2$, so $\bar{d}(T_n) = 2 - 2/N$ and $\E[d_{T_n}^2] \Le 4 + m^2 / N = O_{a, c}(1)$. For $H := T_n^{\square n}$, we have $t = t_H \sim 2n$ and $E_2(H) = O_{a, c}(n)$. Setting $h := t^{3/4}$ in \eqref{eq:typical}, the atypical fraction vanishes by Lemma~\ref{lem:typical}. Let $J$ be the event that a uniform word has at least one letter adjacent to the star center (including the attached path endpoint), so
 \begin{equation*}
   \Prob(J) = 1 - (1 - m / N)^n \longrightarrow 1 - e^{-c}.
 \end{equation*}
 
-Assign weight $0$ to atypical words, $1/(t + 2h)$ to typical words outside $J$, and $\min(1/(t + 2h), 1/m)$ to typical words in $J$. A center without a letter of degree exceeding $h$ covers weight at most $1$ by Lemma~\ref{lem:typical}. Because $m > h > 2$ eventually, any other center reaching a typical word contains exactly one star center and must change it, covering at most $m$ typical words, all lying in $J$. Thus \eqref{eq:dual} applies, and multiplying $\E w$ by $t$ yields the lower limit since $t/m \to 1/a$.
+Define $w(x)$ to be $0$ on atypical words, $1/(t + 2h)$ on typical words outside $J$, and $\min(1/(t + 2h), 1/m)$ on typical words in $J$. A center without a letter of degree exceeding $h$ covers weight at most $1$ by Lemma~\ref{lem:typical}. Because $m > h > 2$ eventually, any other center reaching a typical word contains exactly one star center and must change it, covering at most $m$ typical words, all lying in $J$. Thus \eqref{eq:dual} applies, and multiplying $\E[w]$ by $t$ yields the lower limit since $t/m \to 1/a$.
 
 For $a \Le 1$, Proposition~\ref{prop:upper} with a sufficiently large constant $R$ gives $\limsup \cD(H) \Le 1$. For $a > 1$, select every word whose first star letter is the star center (covering all words having a star letter via that first coordinate), and cover the remaining words (which induce $P_{N - m}^{\square n}$) by a minimum dominating set. Summing the geometric series gives
 \begin{equation*}
@@ -131,9 +154,13 @@ Choose even $k \sim \sqrt{n}$, integer $l \sim a n$, and integer $N \sim n k l /
 
 In either graph, the path has $N - O(kl)$ vertices and there are $O(kl)$ other edges, so $\bar{d} \to 2$ and the degree second moment is $O\bigl(1 + (k l^2 + l k^2)/N\bigr) = O(1)$. Hence $t \sim 2n$ and $E_2 = O(n)$, verifying \eqref{eq:gap}.
 
-For $H := G_n^{\square n}$ and any fixed $\delta > 0$, at threshold $r = (1 + \delta) t$ every non-hub has degree at most $r$ for large $n$ and may be omitted from a maximizing set in \eqref{eq:surplus}. Any set of $u$ hubs has at most $2l + 1 + l u$ neighbors; since $l < t$ eventually, $\cS_\delta(H) \Le n(2l + 1)/N = o(1)$, and Theorem~\ref{thm:criterion} gives $\cD(G_n^{\square n}) \to 1$.
+For $G_n^{\square n}$ and any fixed $\delta > 0$, at threshold $r = (1 + \delta) t$ every non-hub has degree at most $r$ for large $n$ and may be omitted from a maximizing set in \eqref{eq:surplus}. Any set of $u$ hubs has at most $2l + 1 + l u$ neighbors; since $l < t$ eventually, $\cS_\delta(G_n^{\square n}) \Le n(2l + 1)/N = o(1)$, and Theorem~\ref{thm:criterion} gives $\cD(G_n^{\square n}) \to 1$.
 
-For $H' := (G'_n)^{\square n}$, set $h := t^{3/4}$ in \eqref{eq:typical}. Eventually $k + 1 < h < 2l + 1$, so the hubs are the unique letters of degree exceeding $h$. Let $J$ be the event that a uniform word has at least one letter that is a private leaf or belongs to $U_1 \cup U_2 \cup \{z\}$. A private leaf occurs with probability $1 - (1 - kl/N)^n \to 1 - e^{-c}$, while a letter in $U_1 \cup U_2 \cup \{z\}$ occurs with probability at most $n(2l + 1)/N = o(1)$, so $\Prob(J) \to 1 - e^{-c}$ and every typical word reached by changing a hub letter belongs to $J$. Repeating the weight argument of Proposition~\ref{prop:trees} with this event $J$ and $2l + 1$ in place of $m$ gives the lower bound because $t/(2l + 1) \to 1/a$. For the upper bound, cover words containing a private leaf by selecting all words with no earlier private leaf and a hub of the second group at that position, at relative cost at most
+For $(G'_n)^{\square n}$, set $h := t^{3/4}$ in \eqref{eq:typical}. Eventually $k + 1 < h < 2l + 1$, so the hubs are the unique letters of degree exceeding $h$. Let $J$ be the event that a uniform word has at least one letter that is a private leaf or belongs to $U_1 \cup U_2 \cup \{z\}$. Because letters in $U_1 \cup U_2 \cup \{z\}$ occur with probability at most $n(2l + 1)/N = o(1)$,
+\begin{equation*}
+  \Prob(J) = 1 - \Bigl(1 - \frac{kl}{N}\Bigr)^n + o(1) \longrightarrow 1 - e^{-c},
+\end{equation*}
+and every typical word reached by changing a hub letter belongs to $J$. Repeating the weight argument of Proposition~\ref{prop:trees} with this event $J$ and $2l + 1$ in place of $m$ gives the lower bound because $t/(2l + 1) \to 1/a$. For the upper bound, cover words containing a private leaf by selecting all words with no earlier private leaf and a hub of the second group at that position, at relative cost at most
 \begin{equation*}
   \frac{k}{2N} \sum_{i=1}^n \Bigl(1 - \frac{kl}{N}\Bigr)^{i-1} = \frac{1 - (1 - kl/N)^n}{2l},
 \end{equation*}
@@ -157,13 +184,12 @@ Each factor has $2m$ vertices and $\binom{m}{2} + m$ edges, giving $t = t_H = 1 
 \end{equation*}
 A center with $Z \Le 1$ reaches only words with $Z \Le 2$: if $Z = 0$ it covers at most $2n + 1$ words with $Z = 0$, and if $Z = 1$ it covers at most one such word across the bridge edge. A center $y$ with $Z \Ge 2$ cannot reach $Z = 0$, and every word in $N_H[y]$ has degree at least $d_H(y) - m$. Thus \eqref{eq:dual} holds, and Cauchy--Schwarz gives
 \begin{equation*}
-  \cD(H) \Ge t \E w \Ge \frac{t}{(2n + 1) 2^n} + \frac{t\, \Prob(Z \Ge 3)^2}{t + m}.
+  \cD(H) \Ge t \E[w] \Ge \frac{t}{(2n + 1) 2^n} + \frac{t\, \Prob(Z \Ge 3)^2}{t + m}.
 \end{equation*}
-Since $m / t \Le 2 / n$ and
+The second term tends to $1$ since $m / t \Le 2 / n$ and
 \begin{equation*}
-  \Prob(Z \Le 2) \Le 4 \E 2^{-Z} = 4(3/4)^n,
+  \Prob(Z \Le 2) \Le 4 \E[2^{-Z}] = 4(3/4)^n.
 \end{equation*}
-the second term tends to $1$.
 
 For the upper bound, partition $V(H)$ according to the set of clique coordinates. Fix $\eps > 0$. By Corollary~\ref{cor:codes}(a), there exists $J \Ge 1/\eps$ such that for all $j \Ge J$ and $m \Ge 2$,
 \begin{equation*}

@@ -46,7 +46,7 @@ Mixed/SurplusDef.lean 17–46 及 Mixed/Criterion.lean 73–102 对单个序列�
 
 $$
 H_n(r)=\sum_i\max_{S\subseteq V_{n,i}}
-\frac{\left|\{x:\exists y\in S,\,y\sim x\}\right|-r|S|}{|V_{n,i}|}.
+\frac{\left|\{x:\exists y\in S, y\sim x\}\right|-r|S|}{|V_{n,i}|}.
 $$
 
 逐坐标取最大值后求和。邻域是各中心**开**邻域的并，允许相邻的两个中心互相进入邻域，既没有自动加上中心集，也没有删去中心集。取 $S=\varnothing$ 可保证各项非负。测试 25–31、92–106 以任意 Set 和实数上确界重建公式，通过最大值见证和逐集合上界证明相等。
@@ -54,7 +54,7 @@ $$
 surplus_criterion_energy 的前提是 $\mu_n\to+\infty$ 和 $\mu_n^2/Q_n-\log(1+\mu_n)\to+\infty$。此时
 $$
 \rho_n\to1\quad\Longleftrightarrow\quad
-\forall\,\delta>0,\quad H_n((1+\delta)(1+\mu_n))\to0 .
+\forall \delta>0,\quad H_n((1+\delta)(1+\mu_n))\to0 .
 $$
 这里每个 $\delta$ 是固定实数，不能直接改成只检验一个 $\delta$ 或允许随 $n$ 变化的任意正数列。没有因子阶数或最大度的额外上界。因 $d^2\ge d$，有 $Q\ge\mu$。若 $\mu>0$ 则分母为正，且对数差至多为 $\mu$。在 $\mu=0$ 时按 Lean 的除法约定该差也为零。因此前一个发散前提可由后一个推出。测试 255–278 的 gap_alone 形式化证明了这个简化。无须据此修改原陈述。
 

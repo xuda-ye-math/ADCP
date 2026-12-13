@@ -1,4 +1,4 @@
-# LaTeX auxiliary files (keep Paper/main.pdf)
+# LaTeX auxiliary files (keep Paper/main.pdf and Paper/figures/*.pdf)
 Paper/*.aux
 Paper/*.bbl
 Paper/*.blg
@@ -9,6 +9,8 @@ Paper/*.thm
 Paper/*.fls
 Paper/*.fdb_latexmk
 Paper/*.synctex.gz
+Paper/figures/*.aux
+Paper/figures/*.log
 
 # Lean build artifacts
 Lean/.lake/

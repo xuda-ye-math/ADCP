@@ -33,7 +33,7 @@ $$
 **Proof.**
 
 1. **Atypical fraction.**
-   By [moments](../3_products/2_repair.md#3_products/2_repair::def::moments), $\operatorname{Var}(d_H) \le E_2(H)$, so Chebyshev's inequality bounds the probability of violating $d_H(x) \le \Lambda + h$ by $E_2(H) / h^2$. By Markov's inequality on each $d_i(x_i)^2$ and a union bound, the probability that some $d_i(x_i) > h$ is at most $\sum_{i=1}^n e_i / h^2 = E_2(H) / h^2$. Adding the two bounds gives $2 E_2(H) / h^2$.
+   By [moments](../3_products/2_repair.md#3_products/2_repair::def::moments), $\operatorname{Var}(d_H) \le E_2(H)$, so Chebyshev's inequality bounds the probability of violating $d_H(x) \le \Lambda + h$ by $E_2(H) / h^2$. By Markov's inequality on each $d_i(x_i)^2$ and a union bound, the probability that some $d_i(x_i) > h$ is at most $\sum_{i=1}^n \mathbb{E}[d_i^2] / h^2 = E_2(H) / h^2$. Adding the two bounds gives $2 E_2(H) / h^2$.
 
 2. **Coverage constraints.**
    A center differs from any covered word in at most one coordinate. If all its letter degrees are at most $h$, its total degree exceeds that of the covered typical word by at most $h$, giving closed neighborhood size at most $1 + \Lambda + 2h = t_H + 2h$. Any letter of degree exceeding $h$ must be changed to reach a typical word, so a center with two such letters cannot cover any typical word. $\blacksquare$
@@ -52,7 +52,7 @@ $$
 Each summand is nonnegative because every neighbor $v$ of $x_i$ has degree at least $1$, and double counting gives
 
 $$
-\mathbb{E} b_H = \sum_{i=1}^n \mathbb{E}\bigl[d_i (d_i - 1)\bigr] = E_2(H) - \Lambda,
+\mathbb{E}[b_H] = \sum_{i=1}^n \mathbb{E}\bigl[d_i (d_i - 1)\bigr] = E_2(H) - \Lambda,
 $$
 
 since each $v \in V(G_i)$ appears in the inner sum for exactly $d_i(v)$ choices of $x_i$.
@@ -72,7 +72,7 @@ $$
 For any $y \in N_H[x]$, changing one coordinate removes a letter of degree at least $1$ and replaces it by a neighbor, so $d_H(y) \le d_H(x) + b_H(x)$. Hence the weights $w(x) = 1 / (1 + d_H(x) + b_H(x))$ satisfy $w(x) \le 1 / (1 + d_H(y))$ for every $x \in N_H[y]$, so part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight) applies. By Jensen's inequality and [excess](#4_bounds/3_lower::def::excess),
 
 $$
-\mathcal{D}(H) \ge t \mathbb{E} w \ge \frac{t}{t + \mathbb{E} b_H} \ge \frac{t}{t + s \Lambda} \ge \frac{1}{1 + s},
+\mathcal{D}(H) \ge t \mathbb{E}[w] \ge \frac{t}{t + \mathbb{E}[b_H]} \ge \frac{t}{t + s \Lambda} \ge \frac{1}{1 + s},
 $$
 
 as claimed. $\blacksquare$
@@ -116,7 +116,7 @@ Set $s = R - 1 \ge 0$. Passing to subsequences, it suffices to consider $s \to \
    w(x) = \frac{1}{t + 2h} \max\left(0, \frac{2}{c} - \frac{1 + b_H(x)}{t c^2}\right).
    $$
 
-   Since $c \ge 2$, we have $w(x) \le 1 / (t + 2h)$. Moreover, for $z = (1 + b_H(x)) / t > 0$, $(z - c)^2 \ge 0$ gives $2 / c - z / c^2 \le 1 / z$, so $w(x) \le 1 / (1 + b_H(x))$ as well. A center with all letter degrees at most $h$ covers weight at most $1$ by part 2 of [typical_mass](#4_bounds/3_lower::lem::typical_mass). A center with a letter of degree $d > h$ that covers a typical word has exactly one such letter and covers at most $d$ typical words, each having $b_H(x) \ge d - 1$ by [excess](#4_bounds/3_lower::def::excess), so its closed neighborhood again has total weight at most $d / d = 1$.
+   Since $c \ge 2$, we have $w(x) \le 1 / (t + 2h)$. Moreover, expanding $(1 + b_H(x) - c t)^2 \ge 0$ gives $2 / c - (1 + b_H(x)) / (t c^2) \le t / (1 + b_H(x))$, so $w(x) \le 1 / (1 + b_H(x))$ as well. A center with all letter degrees at most $h$ covers weight at most $1$ by part 2 of [typical_mass](#4_bounds/3_lower::lem::typical_mass). A center with a letter of degree $d > h$ that covers a typical word has exactly one such letter and covers at most $d$ typical words, each having $b_H(x) \ge d - 1$ by [excess](#4_bounds/3_lower::def::excess), so its closed neighborhood again has total weight at most $d / d = 1$.
 
    Applying part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight), dropping the $\max(0, \cdot)$ on typical words, and extending the subtracted term to all words gives, via part 1 of [typical_mass](#4_bounds/3_lower::lem::typical_mass) and [excess](#4_bounds/3_lower::def::excess),
 

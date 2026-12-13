@@ -1,6 +1,10 @@
 \section{Factor-level criterion for asymptotic optimality}\label{sec:criterion}
 
-Under a second-moment gap excluding low-degree obstructions, the only remaining mechanism that can prevent $\cD(H)$ from converging to $1$ is a subset of high-degree letters in individual factors whose open neighborhoods cover disproportionately many words. For $S \subseteq V(G_i)$, write $N_i(S) := \{v \in V(G_i) : v \sim_{G_i} u \text{ for some } u \in S\}$ for its open neighborhood, and for $r > 0$ and $\delta \Ge 0$ define
+Under a second-moment gap excluding low-degree obstructions, the only remaining mechanism that can prevent $\cD(H)$ from converging to $1$ is a subset of high-degree letters in individual factors whose open neighborhoods cover disproportionately many words. For $S \subseteq V(G_i)$, define its open neighborhood
+\begin{equation*}
+  N_i(S) := \{v \in V(G_i) : v \sim_{G_i} u \text{ for some } u \in S\},
+\end{equation*}
+and for $r > 0$ and $\delta \Ge 0$ set
 \begin{equation}\label{eq:surplus}
   a_i(r) := \max_{S \subseteq V(G_i)} \frac{\card{N_i(S)} - r\card{S}}{\card{V(G_i)}}, \qquad
   \cS_H(r) := \sum_{i=1}^n a_i(r), \qquad
@@ -88,7 +92,7 @@ If $\varrho = 0$, every word is already covered and we set $A' := A$.
 
 If $\varrho > 0$, delete $U_i$ from each processed factor and pass to the spanning subgraph of Lemma~\ref{lem:delete}, keeping unprocessed factors unchanged. The resulting product $A'$ has order $\varrho \card{V(A)}$ and all its edges belong to $A$, so covering $V(A') \times S$ in $A' \square B$ covers all remaining target words at relative cost $\varrho g(A', B; S)$, giving \eqref{eq:hit}. By Lemma~\ref{lem:delete}, $E_2(A') \Le 2 E_2(A)$, and by Cauchy--Schwarz the total loss in mean degree is at most
 \begin{equation*}
-  4 \sum_i \sqrt{p_i e_i}
+  4 \sum_i \sqrt{p_i \E[d_i^2]}
   \Le 4\sqrt{E_2(A) \sum_i p_i}
   \Le 4\sqrt{(M + 1) E_2(A)},
 \end{equation*}
@@ -121,9 +125,9 @@ Set $r := (1 + \delta) t$, and fix $M > 0$, an integer $s \Ge 2$, and $0 < \thet
 \end{equation*}
 Apply Lemma~\ref{lem:first-coordinate} to $A$ with parameters $r, M$ to obtain $\varrho$ and $A'$. By \eqref{eq:retained}, $E_2(A') \Le 2 D_*^2$, and $t_{A'} \Ge (1 - 3\theta) t$ eventually since $4\sqrt{M + 1}\, D_* = o(t)$.
 
-Mark $B$ independently at probability $p$ as in \eqref{eq:mark} and let $S \subseteq V(B)$ be the set of suffixes covered by the marks. Apply \eqref{eq:hit} to $A$ and then Proposition~\ref{prop:partial} to the residual product $A'$ with parameter $2 D_*$ (valid since $E_2(A') \Le (2 D_*)^2$), $k = 6$, and $\eps = \theta$; taking expectations yields
+Mark $B$ independently at probability $p$ as in \eqref{eq:mark} and let $S \subseteq V(B)$ be the set of suffixes covered by the marks. Apply \eqref{eq:hit} to $A$ and then Proposition~\ref{prop:partial} to the residual product $A'$ with parameter $2 D_*$ (which is admissible since $E_2(A') \Le (2 D_*)^2$), $k = 6$, and $\eps = \theta$; taking expectations yields
 \begin{equation*}
-  t \E g(A, B; S)
+  t \E[g(A, B; S)]
   \Le \frac{1 - \varrho}{1 + \delta} + \varrho \frac{1 + \theta}{1 - 3\theta}
       + t C_{\theta, 6} \biggl(\frac{2 D_*}{(1 - 3\theta) t}\biggr)^6 p.
 \end{equation*}

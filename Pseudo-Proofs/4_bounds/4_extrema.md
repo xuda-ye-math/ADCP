@@ -36,16 +36,16 @@ Take $\lfloor a \rfloor$ single edges $K_2$ together with one factor in which a 
 <a id="4_bounds/4_extrema::lem::cliques"></a>`lem::cliques` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [def::families](#4_bounds/4_extrema::def::families)
 
 **Lemma (Clique-and-isolated construction).**
-For every positive rational $\Lambda$ and integer $D \ge 1$, setting $t = 1 + \Lambda$ and $z = e^{-\Lambda / D}$,
+For every positive rational $\Lambda$ and integer $D \ge 1$, setting $t = 1 + \Lambda$,
 
 $$
-\sup_{H \in \mathcal{C}(\Lambda, D)} \mathcal{D}(H) \ge t z + (1 - z)^2.
+\sup_{H \in \mathcal{C}(\Lambda, D)} \mathcal{D}(H) \ge t e^{-\Lambda / D} + \bigl(1 - e^{-\Lambda / D}\bigr)^2.
 $$
 
 **Proof.**
 For each integer $n \ge \Lambda / D$, take $n$ copies of a graph having a fraction $a = \Lambda / (n D)$ of its vertices in disjoint cliques of order $D + 1$ and the remaining vertices isolated (order equal to $D + 1$ times a denominator of $a$ suffices). The total average degree is $\Lambda$, and the fraction of isolated words is $z_n = (1 - a)^n$.
 
-Since vertex degrees are constant along every edge of the product, the weights $w(x) = 1 / (1 + d_H(x))$ satisfy the hypothesis of part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight). Isolated words contribute $z_n$ to $\mathbb{E} w$, while on non-isolated words Cauchy–Schwarz yields a further contribution of at least $(1 - z_n)^2 / t$ because the sum of $1 + d_H(x)$ over non-isolated words is at most $t |V(H)|$. Multiplying by $t$ gives $\mathcal{D}(H) \ge t z_n + (1 - z_n)^2$, and letting $n \to \infty$ at fixed $\Lambda, D$ proves the lemma. $\blacksquare$
+Since vertex degrees are constant along every edge of the product, the weights $w(x) = 1 / (1 + d_H(x))$ satisfy the hypothesis of part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight). Isolated words contribute $z_n$ to $\mathbb{E}[w]$, while on non-isolated words Cauchy–Schwarz yields a further contribution of at least $(1 - z_n)^2 / t$ because the sum of $1 + d_H(x)$ over non-isolated words is at most $t |V(H)|$. Multiplying by $t$ gives $\mathcal{D}(H) \ge t z_n + (1 - z_n)^2$, and letting $n \to \infty$ at fixed $\Lambda, D$ proves the lemma. $\blacksquare$
 
 ---
 
@@ -93,7 +93,7 @@ As $\Lambda \to \infty$ through positive rationals, the first estimate is unifor
 **Proof.**
 
 1. **Degree-cap supremum.**
-   Since $\mathcal{C}(\Lambda, D) \subseteq \mathcal{M}(\Lambda, D)$, [upper](2_upper.md#4_bounds/2_upper::thm::upper) provides the upper bound. Conversely, [cliques](#4_bounds/4_extrema::lem::cliques) gives a lower bound whose relative deficit from $u(\Lambda, D) = 1 + t z$ (with $z = e^{-\Lambda / D}$) is at most $2 z / (1 + t z) \le 2 / t \to 0$.
+   Since $\mathcal{C}(\Lambda, D) \subseteq \mathcal{M}(\Lambda, D)$, [upper](2_upper.md#4_bounds/2_upper::thm::upper) provides the upper bound. Conversely, [cliques](#4_bounds/4_extrema::lem::cliques) gives a lower bound whose relative deficit from $u(\Lambda, D) = 1 + t e^{-\Lambda / D}$ is at most $2 e^{-\Lambda / D} / (1 + t e^{-\Lambda / D}) \le 2 / t \to 0$.
 
 2. **Moment-budget supremum.**
    Again [upper](2_upper.md#4_bounds/2_upper::thm::upper) provides the upper bound. For the lower bound, set $D = \lfloor R \rfloor \ge R / 2$, so $\mathcal{C}(\Lambda, D) \subseteq \mathcal{M}(\Lambda, R)$ and part 1 applies. If $\Lambda / R \ge 2 \log t$, then both $u(\Lambda, D)$ and $u(\Lambda, R)$ lie in $[1, 1 + 1 / t]$. Otherwise,
@@ -113,7 +113,7 @@ As $\Lambda \to \infty$ through positive rationals, the first estimate is unifor
 <a id="4_bounds/4_extrema::cor::thresholds"></a>`cor::thresholds` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [3_products/2_repair::def::moments](../3_products/2_repair.md#3_products/2_repair::def::moments), [def::families](#4_bounds/4_extrema::def::families)
 
 **Corollary (Exact uniform-convergence thresholds).**
-Let $\Lambda \to \infty$ through positive rationals.
+Let $\Lambda \to \infty$ through positive rationals, paired with integers $D \ge 1$ in part 1 and reals $R \ge 1$ in part 2.
 
 1. Uniform convergence of $\mathcal{D}(H)$ to $1$ over $\mathcal{C}(\Lambda, D)$ holds if and only if
 

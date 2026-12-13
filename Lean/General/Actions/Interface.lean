@@ -37,7 +37,7 @@ structure Policy (F J X : Type) [Field F] (L L' : ℕ) where
 
 variable {F J X A : Type} [Field F] {L L' : ℕ}
 
-/-- Mean size of the queried block set `𝔼 |Q(Y)|` (bounded by `C₁` in Section 4.3, Lemma 10). -/
+/-- Mean size of the queried block set `𝔼[|Q(Y)|]` (bounded by `C₁` in Section 4.3, Lemma 10). -/
 def queryCost [Fintype X] (π : Policy F J X L L') : ℝ :=
   𝔼 Y : X, ((π.query Y).card : ℝ)
 

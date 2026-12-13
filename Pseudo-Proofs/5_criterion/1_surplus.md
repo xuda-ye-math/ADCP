@@ -61,7 +61,7 @@ $$
 <a id="5_criterion/1_surplus::lem::split"></a>`lem::split` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [3_products/2_repair::def::moments](../3_products/2_repair.md#3_products/2_repair::def::moments), [def::surplus](#5_criterion/1_surplus::def::surplus)
 
 **Lemma (Selecting a suffix group of small surplus).**
-Let $r > 0$, and suppose $D_* \ge 0$ bounds every individual factor average degree $\mu_i$. Given $b > 0$ and an integer $s \ge 2$ with $s (b + D_*) \le \Lambda$, one can partition the factors into $H = A \square B$ so that
+Let $r > 0$, and suppose $D_* \ge 0$ bounds every individual factor average degree $\bar{d}(G_i)$. Given $b > 0$ and an integer $s \ge 2$ with $s (b + D_*) \le \Lambda$, one can partition the factors into $H = A \square B$ so that
 
 $$
 b \le \bar{d}(B) \le b + D_*, \qquad

@@ -6,7 +6,15 @@ A dominating set of a finite simple graph $G$ is a subset of $V(G)$ meeting ever
 \end{equation*}
 where all logarithms in this paper are natural. This logarithmic factor is asymptotically tight in general: \citet{HH24} showed that for each sufficiently large fixed $d$, uniform random $d$-regular graphs of large even order have normalized domination density $(1 + d)\gamma(G) / \card{V(G)}$ at least $(1 - o_d(1))\log d$ with high probability, matching the upper bound as $d \to \infty$, and \citet[Theorem~1.1]{Alon90} proved that, over all $k$-uniform hypergraphs, the supremum of the transversal number divided by the sum of the vertex and edge counts is asymptotic to $(\log k) / k$.
 
-For Cartesian products of graphs with uniformly bounded maximum degree, this logarithmic barrier disappears as the total average degree grows. All graphs in this paper are finite and simple with at least one vertex. Write $E(G)$ for the edge set of $G$, $x \sim_G y$ for adjacency, $d_G(x)$ for the degree of $x \in V(G)$, $\bar{d}(G)$ for the average degree of $G$, and $N_G[x]$ for the closed neighborhood of $x$; let $P_m$, $C_m$, and $K_m$ denote the path, cycle, and complete graph on $m$ vertices, respectively. The Cartesian product $H = G_1 \square \cdots \square G_n$ has vertex set $V(G_1) \times \cdots \times V(G_n)$, with two tuples adjacent if they agree outside one coordinate where they are adjacent in that factor; we write $G^{\square n}$ for the $n$-fold power of $G$, with $G^{\square 0}$ a single vertex. Because each edge of $H$ changes one coordinate, $x = (x_1, \dots, x_n)$ has degree $d_H(x) = \sum_{i=1}^n d_{G_i}(x_i)$, so the mean closed-neighborhood size is $1 + \Lambda$, where
+For Cartesian products of graphs with uniformly bounded maximum degree, this logarithmic barrier disappears as the total average degree grows. All graphs in this paper are finite and simple with at least one vertex. Write $E(G)$ for the edge set of $G$, $x \sim_G y$ for adjacency, $d_G(x)$ for the degree of $x \in V(G)$, and $N_G[x]$ for the closed neighborhood of $x$; the average degree of $G$ is
+\begin{equation*}
+  \bar{d}(G) := \frac{1}{\card{V(G)}} \sum_{x \in V(G)} d_G(x) = \frac{2\card{E(G)}}{\card{V(G)}}.
+\end{equation*}
+Write $P_m$, $C_m$, and $K_m$ for the $m$-vertex path, cycle, and complete graph. The Cartesian product is
+\begin{equation*}
+  H = G_1 \square \cdots \square G_n, \qquad V(H) = V(G_1) \times \cdots \times V(G_n).
+\end{equation*}
+Two tuples $x = (x_1, \dots, x_n)$ and $y = (y_1, \dots, y_n)$ are adjacent precisely when they agree outside a single coordinate $i$ where $x_i \sim_{G_i} y_i$; the empty product ($n = 0$) is a single vertex, and we write $G^{\square n}$ for the $n$-fold power of $G$. Because each edge of $H$ changes one coordinate, every $x = (x_1, \dots, x_n) \in V(H)$ has degree $d_H(x) = \sum_{i=1}^n d_{G_i}(x_i)$, so the mean closed-neighborhood size is $1 + \Lambda$, where
 \begin{equation}\label{eq:density}
   \Lambda := \bar{d}(H) = \sum_{i=1}^n \bar{d}(G_i), \qquad
   \cD(H) := \frac{(1 + \Lambda)\gamma(H)}{\card{V(H)}}.
@@ -15,7 +23,7 @@ In a regular graph, every closed neighborhood has size $1 + \Lambda$, so countin
 
 \subsection{Overview of main results}\label{subsec:results}
 
-Our main results are stated in full in Sections~\ref{sec:products}--\ref{sec:examples} and formally verified in Lean~4 (Appendix~\ref{sec:verification}).
+Our main results are stated in full in Sections~\ref{sec:products}--\ref{sec:examples} and formally verified in Lean~4 (Section~\ref{sec:verification}).
 
 For products with uniformly bounded factor maximum degree $\Delta \Ge 1$, Theorem~\ref{thm:products} proves that, uniformly over all Cartesian products $H = G_1 \square \cdots \square G_n$ whose factors have maximum degree at most $\Delta$ (with no restriction on factor orders, connectivity, or isolated vertices),
 \begin{equation*}
@@ -30,10 +38,11 @@ Together with its underlying suffix-repair bound (Proposition~\ref{prop:partial}
   \gamma(G^{\square n}) \sim \frac{\card{V(G)}^{n+1}}{2n\card{E(G)}}
   \qquad (n \to \infty),
 \end{equation*}%
-in particular $\gamma(P_3^{\square n}) \sim 3^{n+1}/(4n)$. For arbitrary products of paths $P_{m_1} \square \cdots \square P_{m_n}$ with $m_i \Ge 2$, Corollary~\ref{cor:powers}(b) proves uniformly as $n \to \infty$ that
+in particular $\gamma(P_3^{\square n}) \sim 3^{n+1}/(4n)$. For arbitrary products of paths $P_{m_1} \square \cdots \square P_{m_n}$ with $m_i \Ge 2$, Corollary~\ref{cor:powers}(b) proves uniformly
 \begin{equation*}
   \gamma(P_{m_1} \square \cdots \square P_{m_n})
-  \sim \frac{\prod_{i=1}^n m_i}{1 + 2\sum_{i=1}^n (1 - 1/m_i)}.
+  \sim \frac{\prod_{i=1}^n m_i}{1 + 2\sum_{i=1}^n (1 - 1/m_i)}
+  \qquad (n \to \infty).
 \end{equation*}
 \item Two words in $K_q^{\square n}$ are adjacent precisely when they differ in one coordinate, so a radius-one covering code is a dominating set of $K_q^{\square n}$. Write $K_q(n, 1) := \gamma(K_q^{\square n})$ for the minimum size of such a code. Proposition~\ref{prop:partial} without a degree cap gives Corollary~\ref{cor:codes}(a) uniformly for integers $q \Ge 2$,
 \begin{equation*}
@@ -49,15 +58,38 @@ resolving the covering half of the non-prime-power problem of \citet[p.~12, Sect
 generalizing \citet{Griggs21} on hypercubes to $\gamma_c(G^{\square n}) \sim \gamma(G^{\square n})$ for every fixed connected~$G$.
 \end{itemize}
 
-When factor degrees are allowed to grow with $\Lambda$, let $E_2(H) := \sum_{i=1}^n \E d_{G_i}^2$ be the sum of factor degree second moments, where $d_{G_i}$ is the degree of a uniform random vertex of $G_i$. Over products of total mean degree $\Lambda$ satisfying either maximum factor degree at most an integer $D \Ge 1$ (denoted $\cC(\Lambda, D)$) or second-moment budget $E_2(H) \Le R\Lambda$ with a real $R \Ge 1$ (denoted $\cM(\Lambda, R)$), Theorem~\ref{thm:extrema} determines the extremal densities to vanishing relative error uniformly over integers $D \Ge 1$ and reals $R \Ge 1$ as $\Lambda \to \infty$ through positive rationals:
+When factor degrees grow with $\Lambda$, take each product with its factor list and define
 \begin{equation*}
-  \sup_{H \in \cC(\Lambda, D)} \cD(H) \sim 1 + (1 + \Lambda) e^{-\Lambda / D}, \qquad
-  \sup_{H \in \cM(\Lambda, R)} \cD(H) \sim 1 + (1 + \Lambda) e^{-\Lambda / R}, \qquad
+  E_2(H) := \sum_{i=1}^n \frac{1}{\card{V(G_i)}} \sum_{x \in V(G_i)} d_{G_i}(x)^2.
+\end{equation*}
+For a positive rational $\Lambda$, an integer $D \Ge 1$, and a real $R \Ge 1$, let $\cC(\Lambda, D)$ and $\cM(\Lambda, R)$ be the classes of Cartesian products of total average degree $\Lambda$ with a degree cap or a moment budget:
+\begin{equation*}
+  \begin{aligned}
+    \cC(\Lambda, D) &:= \bigl\{H = G_1 \square \cdots \square G_n : \bar{d}(H) = \Lambda,\; d_{G_i}(x) \Le D \text{ for all } i \text{ and } x \in V(G_i)\bigr\}, \\
+    \cM(\Lambda, R) &:= \bigl\{H = G_1 \square \cdots \square G_n : \bar{d}(H) = \Lambda,\; E_2(H) \Le R\Lambda\bigr\}.
+  \end{aligned}
+\end{equation*}
+Theorem~\ref{thm:extrema} determines the extremal densities to vanishing relative error uniformly over integers $D \Ge 1$ and reals $R \Ge 1$ as $\Lambda \to \infty$ through positive rationals:
+\begin{equation*}
+  \sup_{H \in \cC(\Lambda, D)} \cD(H) \sim 1 + (1 + \Lambda) e^{-\Lambda / D}, \quad
+  \sup_{H \in \cM(\Lambda, R)} \cD(H) \sim 1 + (1 + \Lambda) e^{-\Lambda / R}, \quad
   \inf_{H \in \cM(\Lambda, R)} \cD(H) \sim f(R - 1),
 \end{equation*}
-where $f(s) = 1 - s/4$ for $0 \Le s \Le 2$ and $f(s) = 1/s$ for $s > 2$. Consequently, Corollary~\ref{cor:thresholds} identifies the exact uniform-convergence thresholds: $\cD(H) \to 1$ uniformly on $\cC(\Lambda, D)$ if and only if $\Lambda / D - \log(1 + \Lambda) \to +\infty$, and uniformly on $\cM(\Lambda, R)$ if and only if $R \to 1$.
+where
+\begin{equation*}
+  f(s) :=
+  \begin{cases}
+    1 - s/4, & 0 \Le s \Le 2, \\
+    1/s, & s > 2.
+  \end{cases}
+\end{equation*}
+Consequently, Corollary~\ref{cor:thresholds} identifies the exact uniform-convergence thresholds: $\cD(H) \to 1$ uniformly on $\cC(\Lambda, D)$ if and only if
+\begin{equation*}
+  \frac{\Lambda}{D} - \log(1 + \Lambda) \longrightarrow +\infty,
+\end{equation*}
+and uniformly on $\cM(\Lambda, R)$ if and only if $R \to 1$.
 
-For any sequence of products with $\Lambda > 0$ satisfying the second-moment gap $\Lambda^2 / E_2(H) - \log(1 + \Lambda) \to +\infty$, low-degree obstructions vanish and the remaining obstruction is a nonvanishing total surplus from the open neighborhoods of high-degree letters in individual factors. Writing $N_i(S) := \{v \in V(G_i) : v \sim_{G_i} u \text{ for some } u \in S\}$ for the union of open neighborhoods of $S \subseteq V(G_i)$ (which may intersect $S$), Theorem~\ref{thm:criterion} proves the factor-level equivalence
+For any sequence of products with $\Lambda > 0$ satisfying the second-moment gap $\Lambda^2 / E_2(H) - \log(1 + \Lambda) {\to +\infty}$, low-degree obstructions vanish and the remaining obstruction is a nonvanishing total surplus from the open neighborhoods of high-degree letters in individual factors. Writing $N_i(S) := \{v \in V(G_i) : {v \sim_{G_i} u} \text{ for some } u \in S\}$ for the union of open neighborhoods of $S \subseteq V(G_i)$ (which may intersect $S$), Theorem~\ref{thm:criterion} proves the factor-level equivalence
 \begin{equation*}
   \cD(H) \longrightarrow 1
   \quad\Longleftrightarrow\quad
@@ -66,7 +98,7 @@ For any sequence of products with $\Lambda > 0$ satisfying the second-moment gap
   \quad \text{for every fixed } \delta > 0.
 \end{equation*}
 
-Finally, Section~\ref{sec:examples} establishes that the extremal envelopes can fail to be attained (Propositions~\ref{prop:nonattainment} and~\ref{prop:no-min}) and that local degree statistics alone cannot predict $\lim \cD(G_n^{\square n})$: Proposition~\ref{prop:pairs} constructs connected graph sequences with identical degree sequences, identical endpoint-degree edge counts, and identical joint distributions of vertex degree and maximum neighbor degree, yet different limiting densities. Moreover, fixing $G$ is essential even under connectivity: for every $\eps > 0$ and all sufficiently large $n$ (depending only on $\eps$), Theorem~\ref{thm:values} approximates every real $r \Ge 0$ within $\eps$ by $\cD(G^{\square n})$ for a connected graph $G$ of order at least $n$ (a tree for $0 \Le r \Le 1$), and in particular for every target sequence $r_n \Ge 0$ constructs connected graphs $G_n$ of order at least $\max(2, n)$ (trees whenever $r_n \Le 1$) satisfying
+Finally, Section~\ref{sec:examples} establishes that the extremal envelopes can fail to be attained (Propositions~\ref{prop:nonattainment} and~\ref{prop:no-min}) and that standard local degree data alone cannot predict $\lim \cD(G_n^{\square n})$: Proposition~\ref{prop:pairs} constructs connected graph sequences with identical degree sequences, identical endpoint-degree edge counts, and identical joint distributions of vertex degree and maximum neighbor degree, yet different limiting densities. Moreover, fixing $G$ is essential even under connectivity: for every $\eps > 0$ and all sufficiently large $n$ (depending only on $\eps$), Theorem~\ref{thm:values} approximates every real $r \Ge 0$ within $\eps$ by $\cD(G^{\square n})$ for a connected graph $G$ of order at least $n$ (a tree for $0 \Le r \Le 1$), and in particular for every target sequence $r_n \Ge 0$ constructs connected graphs $G_n$ of order at least $\max(2, n)$ (trees whenever $r_n \Le 1$) satisfying
 \begin{equation*}
   \cD(G_n^{\square n}) - r_n \longrightarrow 0 \qquad (n \to \infty).
 \end{equation*}
@@ -75,6 +107,6 @@ Finally, Section~\ref{sec:examples} establishes that the extremal envelopes can 
 
 Selecting every vertex independently with the same probability and repairing uncovered vertices individually incurs the classical logarithmic inflation when one seeks an expected uncovered fraction of order $1/(1 + \Lambda)$ or smaller. In a Cartesian product $A \square B$, by contrast, all words sharing an uncovered prefix can be repaired collectively by placing a dominating set of $B$ on their fiber. Accordingly, we color $V(A)$ with roughly $\bar{d}(A)$ labels so that a typical vertex of $A$ sees almost every label in its open neighborhood; choosing a uniform label covers every word whose prefix sees that label and leaves only a small mean fraction of uncovered prefixes to be repaired on $B$. Iterating this prefix--suffix splitting drives the remainder cost to an arbitrarily high power of $D / (1 + \bar{d}(A))$, where $D$ bounds the factor degrees in $A$.
 
-Because independent uniform labeling misses at least an asymptotic fraction $e^{-1}$ of colors on average when the label count matches $\bar{d}(A) \to \infty$, we instead start with an oversized two-part alphabet over an auxiliary characteristic-two finite field (independent of the factor graphs, so its order need not match any original alphabet size) and iteratively combine blocks of coordinates to compress the second-label count per block at arbitrarily small relative loss. Each compression step lifts block moves to line translations over an extension field and assigns colors via two random greedy matchings on auxiliary linear hypergraphs: the first covers almost all eligible unreserved states without line collisions, and the second recycles labels at reserved states whose competing arrivals were thinned into an exclusion table. Moving along a graph edge modifies the exclusion table in only one block, while the matching at the destination queries a bounded expected number of blocks independently of the second-alphabet size; averaging over a random translation bounds the fraction of affected moves by a constant divided by the number of blocks, enabling iteration across blocks of arbitrarily large mean degree.
+Because independent uniform labeling misses at least an asymptotic fraction $e^{-1}$ of colors on average when the label count matches $\bar{d}(A) \to \infty$, we instead start with an oversized two-part alphabet over an auxiliary characteristic-two finite field (independent of the factor graphs, so its order need not match any original alphabet size) and iteratively combine blocks of coordinates to compress the second-label count per block at arbitrarily small relative loss. Each compression step lifts block moves to affine line translations in the long coordinate (with prescribed shifts in the remaining state coordinates) over an extension field and assigns colors via two random greedy matchings on auxiliary linear hypergraphs: the first covers almost all eligible unreserved states without line collisions, and the second recycles labels at reserved states whose competing arrivals were thinned into an exclusion table. Moving along a graph edge modifies the exclusion table in only one block, while the matching at the destination queries a bounded expected number of blocks independently of the second-alphabet size; averaging over a random translation bounds the fraction of affected moves by a constant divided by the number of blocks, enabling iteration across blocks of arbitrarily large mean degree.
 
-The rest of the paper is organized as follows. Section~\ref{sec:related} reviews prior work on covering codes, domination in graph products, and hypergraph matching. Section~\ref{sec:matching} develops the query-local random greedy matching for linear hypergraphs. Section~\ref{sec:compression} carries out the finite-field label compression and iteration. Section~\ref{sec:products} proves the suffix-repair estimate together with Theorem~\ref{thm:products} and Corollaries~\ref{cor:powers}--\ref{cor:connected}. Section~\ref{sec:extrema} proves Theorem~\ref{thm:extrema} and Corollary~\ref{cor:thresholds}, Section~\ref{sec:criterion} proves Theorem~\ref{thm:criterion}, and Section~\ref{sec:examples} proves nonattainment, the paired-graph comparison, and Theorem~\ref{thm:values}. Appendix~\ref{sec:verification} summarizes the Lean~4 formalization.
+The rest of the paper is organized as follows. Section~\ref{sec:related} reviews prior work on covering codes, domination in graph products, and hypergraph matching. Section~\ref{sec:matching} develops the query-local random greedy matching for linear hypergraphs. Section~\ref{sec:compression} carries out the finite-field label compression and iteration. Section~\ref{sec:products} proves the suffix-repair estimate together with Theorem~\ref{thm:products} and Corollaries~\ref{cor:powers}--\ref{cor:connected}. Section~\ref{sec:extrema} proves Theorem~\ref{thm:extrema} and Corollary~\ref{cor:thresholds}, Section~\ref{sec:criterion} proves Theorem~\ref{thm:criterion}, and Section~\ref{sec:examples} proves nonattainment, the paired-graph comparison, and Theorem~\ref{thm:values}. Section~\ref{sec:verification} summarizes the Lean~4 formalization, and Section~\ref{sec:conclusion} concludes with a discussion of the results, methods, and open problems.

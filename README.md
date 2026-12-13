@@ -19,7 +19,7 @@ $$
 | 定理 5 与推论 6（二阶矩约束下的极值密度与一致收敛阈值） | [Paper/sections/extrema.tex](Paper/sections/extrema.tex) |
 | 定理 7（二阶矩间隙下的逐因子收敛判据） | [Paper/sections/criterion.tex](Paper/sections/criterion.tex) |
 | 命题 8–12 与定理 8（极值不可达性、度统计反例、桥图与任意密度序列逼近） | [Paper/sections/examples.tex](Paper/sections/examples.tex) |
-| 论文—Lean 声明对照表（Appendix A） | [Paper/sections/verification.tex](Paper/sections/verification.tex) |
+| 论文—Lean 声明对照表（Section 9）与总结（Section 10） | [Paper/sections/verification.tex](Paper/sections/verification.tex) · [Paper/sections/conclusion.tex](Paper/sections/conclusion.tex) |
 | 模块化 Pseudo Proofs 证明库与参考文献 | [Pseudo-Proofs/README.md](Pseudo-Proofs/README.md) · [Pseudo-Proofs/references.md](Pseudo-Proofs/references.md) |
 | Lean 4 形式化说明与独立校验入口 | [Lean/README.md](Lean/README.md) · [Lean/General.lean](Lean/General.lean) · [Lean/verification/check.py](Lean/verification/check.py) |
 
@@ -41,3 +41,8 @@ $$
 3. **逐因子收敛判据（定理 7）**：在 $\Lambda > 0$ 与二阶矩间隙 $\Lambda^2 / E_2(H) - \log(1 + \Lambda) \to +\infty$ 下，刻画 $\mathcal{D}(H) \to 1$ 当且仅当对任意固定 $\delta > 0$，各因子的开邻域盈余之和 $\mathcal{S}_\delta(H) \to 0$。
 
 4. **不可达性、局部度统计反例与变基图谱（命题 8–12、定理 8）**：证明极值包络可以不可达，构造具有完全相同度序列、边端点度分布与最大邻点度联合分布但极限密度不同的连通图序列，并证明若允许连通基图 $G_n$ 随维数 $n$ 变化（且 $|V(G_n)| \ge \max(2, n)$），则可逼近任意非负实数列 $r_n \ge 0$（当 $r_n \le 1$ 时可取为树）。
+
+## 项目地址与 AI 使用说明
+
+- **GitHub 仓库**：https://github.com/xuda-ye-math/ADCP
+- **AI 使用说明**：原证明与 Lean 4 形式化由 GPT 6.3 Astra 得到，后期的文章润色与代码整理由 Gemini 4 Neon 完成。作者已审阅全部数学论证与验证输出，并对本文内容承担全部责任。

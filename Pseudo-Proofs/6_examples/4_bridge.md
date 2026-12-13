@@ -38,7 +38,7 @@ $$
    Thus $\sum_{x \in N_H[y]} w(x) \le 1$ for every $y \in V(H)$, so part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight) and Cauchy–Schwarz yield
 
    $$
-   \mathcal{D}(H) \ge t \mathbb{E} w \ge \frac{t}{(2 n + 1) 2^n} + \frac{t \mathbb{P}(Z \ge 3)^2}{t + m}.
+   \mathcal{D}(H) \ge t \mathbb{E}[w] \ge \frac{t}{(2 n + 1) 2^n} + \frac{t \mathbb{P}(Z \ge 3)^2}{t + m}.
    $$
 
    Since $m / t \le 2 / n$ and $\mathbb{P}(Z \le 2) \le 4 \mathbb{E}[2^{-Z}] = 4 (3 / 4)^n$, the second term tends to $1$ uniformly as $m, n \to \infty$.

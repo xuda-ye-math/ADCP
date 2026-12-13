@@ -34,7 +34,7 @@ lemma mem_seen {x : H.V} {a : Token F L} :
       ψ.phase y = ψ.phase x + (a.1 : F) ∧ ψ.label y = a.2 := by
   simp only [seen, mem_filter, mem_univ, true_and]
 
-/-- Mean seen count `u_*(P, χ) = 𝔼_x ∑_{δ ∈ Fˣ} |V_δ(x)|` (Section 4.1, eq. (4.2) (`eq:two`)). -/
+/-- Mean seen count `u_*(P, χ) = 𝔼_x[∑_{δ ∈ Fˣ} |V_δ(x)|]` (Section 4.1, eq. (4.2) (`eq:two`)). -/
 def weight : ℝ := 𝔼 x, ((ψ.seen x).card : ℝ)
 
 lemma weight_le_joint : ψ.weight ≤ H.weight (fun x => (ψ.phase x, ψ.label x)) := by

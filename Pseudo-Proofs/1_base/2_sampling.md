@@ -36,10 +36,10 @@ In the variance expansion of the reduced sum, only $O(M)$ ordered pairs, includi
 Fix $0 < c \le b_*$, $C_0 \ge 0$, and $\xi > 0$. Suppose that
 
 $$
-\mathbb{E} \sum_{v \in V_0} \bigl(d_0(v) - cM\bigr)^2 \le C_0 N M.
+\mathbb{E}\biggl[\sum_{v \in V_0} \bigl(d_0(v) - cM\bigr)^2\biggr] \le C_0 N M.
 $$
 
-Then there exist positive integers $s$ and $M_0$, depending only on $k, b_*, c, C_0, \xi$, such that $\mathbb{E}|V_{sN}| \le \xi N$ for all $M \ge M_0$.
+Then there exist positive integers $s$ and $M_0$, depending only on $k, b_*, c, C_0, \xi$, such that $\mathbb{E}[|V_{sN}|] \le \xi N$ for all $M \ge M_0$.
 
 **Proof.**
 
@@ -68,28 +68,28 @@ Then there exist positive integers $s$ and $M_0$, depending only on $k, b_*, c, 
    $$
 
 2. **One offer step.**
-   Condition on the initial data and the first $j$ offers, and write $\mathbb{E}_j$ for the conditional expectation. Abbreviate $d = d_j$, $D = D_j$, $u = u_j$, and $x_v = d(v) - D$. For $v \in V_j$, let $\Gamma(v)$ denote the set of all other vertices belonging to active edges through $v$. Linearity implies $|\Gamma(v)| = (k - 1) d(v)$, and membership is symmetric: $w \in \Gamma(v)$ if and only if $v \in \Gamma(w)$.
+   Condition on the initial data and the first $j$ offers, and write $\mathbb{E}_j$ for the conditional expectation. Set $x_v = d_j(v) - D_j$. For $v \in V_j$, let $\Gamma(v)$ denote the set of all other vertices belonging to active edges through $v$. Linearity implies $|\Gamma(v)| = (k - 1) d_j(v)$, and membership is symmetric: $w \in \Gamma(v)$ if and only if $v \in \Gamma(w)$.
 
-   Let $Y_v$ count the vertices of $\Gamma(v)$ removed at offer $j + 1$, with $Y_v = 0$ if that offer is rejected. If $v$ survives, its active degree drops by exactly $Y_v$, because the active edges through $v$ are disjoint off $v$ and the accepted edge meets each of them at most once. Each $w \in \Gamma(v)$ is removed with conditional probability $d(w) / \Pi$, giving
+   Let $Y_v$ count the vertices of $\Gamma(v)$ removed at offer $j + 1$, with $Y_v = 0$ if that offer is rejected. If $v$ survives, its active degree drops by exactly $Y_v$, because the active edges through $v$ are disjoint off $v$ and the accepted edge meets each of them at most once. Each $w \in \Gamma(v)$ is removed with conditional probability $d_j(w) / \Pi$, giving
 
    $$
    0 \le Y_v \le k, \qquad
-   \Pi \mathbb{E}_j Y_v = \sum_{w \in \Gamma(v)} d(w), \qquad
-   \Pi (u - \mathbb{E}_j Y_v) = -(k - 1) D x_v - \sum_{w \in \Gamma(v)} x_w.
+   \Pi \mathbb{E}_j[Y_v] = \sum_{w \in \Gamma(v)} d_j(w), \qquad
+   \Pi\bigl(u_j - \mathbb{E}_j[Y_v]\bigr) = -(k - 1) D_j x_v - \sum_{w \in \Gamma(v)} x_w.
    $$
 
-   Define the quadratic potential $Z_j = \sum_{v \in V_j} (d_j(v) - D_j)^2$. For a surviving vertex the updated deviation is $x_v + u - Y_v$. Retaining the corresponding nonnegative squares for removed vertices as well yields
+   Define the quadratic potential $Z_j = \sum_{v \in V_j} (d_j(v) - D_j)^2$. For a surviving vertex the updated deviation is $x_v + u_j - Y_v$. Retaining the corresponding nonnegative squares for removed vertices as well yields
 
    $$
-   \mathbb{E}_j Z_{j+1}
-   \le Z_j + 2 \sum_{v \in V_j} x_v (u - \mathbb{E}_j Y_v) + \sum_{v \in V_j} \mathbb{E}_j (u - Y_v)^2.
+   \mathbb{E}_j[Z_{j+1}]
+   \le Z_j + 2 \sum_{v \in V_j} x_v \bigl(u_j - \mathbb{E}_j[Y_v]\bigr) + \sum_{v \in V_j} \mathbb{E}_j\bigl[(u_j - Y_v)^2\bigr].
    $$
 
    In the middle sum, the diagonal term becomes nonpositive after multiplying by $x_v$. For the off-diagonal terms, applying $-2 x_v x_w \le x_v^2 + x_w^2$ and symmetry bounds the middle sum, including its factor of $2$, by $2(k - 1) b_* M Z_j / \Pi$. Moreover, since $N \ge M$,
 
    $$
-   \Pi \mathbb{E}_j Y_v^2 \le k |\Gamma(v)| b_* M = O(M^2), \qquad
-   \Pi u^2 = O(M^4 / \Pi) = O(M^2),
+   \Pi \mathbb{E}_j[Y_v^2] \le k |\Gamma(v)| b_* M = O(M^2), \qquad
+   \Pi u_j^2 = O(M^4 / \Pi) = O(M^2),
    $$
 
    so the final sum is $O(N M^2 / \Pi) = O(M)$.
@@ -98,17 +98,17 @@ Then there exist positive integers $s$ and $M_0$, depending only on $k, b_*, c, 
    Taking full expectations and iterating from the initial error bound gives, for every fixed integer $s \ge 1$ and $0 \le j \le sN$,
 
    $$
-   \mathbb{E} Z_j
+   \mathbb{E}[Z_j]
    \le \bigl(1 + 2(k - 1) / N\bigr)^j \bigl(C_0 N M + O(jM)\bigr)
    = O_s(N M).
    $$
 
-   Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $v_j = \mathbb{E}|V_j|$, Cauchy–Schwarz over vertices and then over the random data gives
+   Each active edge is offered with probability $1 / \Pi$ and removes $k$ vertices. Setting $v_j = \mathbb{E}[|V_j|]$, Cauchy–Schwarz over vertices and then over the random data gives
 
    $$
    v_j - v_{j+1}
-   = \frac{1}{\Pi} \mathbb{E} \sum_{v \in V_j} d_j(v)
-   \ge \frac{D_j}{\Pi} v_j - \frac{\sqrt{b_* N \mathbb{E} Z_j}}{\Pi}
+   = \frac{1}{\Pi} \mathbb{E}\biggl[\sum_{v \in V_j} d_j(v)\biggr]
+   \ge \frac{D_j}{\Pi} v_j - \frac{\sqrt{b_* N \mathbb{E}[Z_j]}}{\Pi}
    = \frac{D_j}{\Pi} v_j - O_s(M^{-1/2}).
    $$
 
@@ -133,7 +133,7 @@ Suppose part of the initial data is a table indexed by blocks, and the remaining
 Fix a vertex $v$ and an integer $s \ge 1$. There exists a set $\mathcal{Q}(v)$ of blocks, determined without reading the table, such that agreement of two tables on $\mathcal{Q}(v)$ determines which edge, if any, is accepted through $v$ in $sN$ offers. Conditionally on the initial data other than the table,
 
 $$
-\mathbb{E}|\mathcal{Q}(v)| \le a \sum_{\ell \ge 1} k^{\ell - 1} \frac{s^\ell}{\ell!}.
+\mathbb{E}[|\mathcal{Q}(v)|] \le a \sum_{\ell \ge 1} k^{\ell - 1} \frac{s^\ell}{\ell!}.
 $$
 
 **Proof.**

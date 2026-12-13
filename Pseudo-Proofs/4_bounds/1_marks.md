@@ -17,7 +17,7 @@ Independent random marking on a suffix product $B$ supplies both the suffix targ
 For any graph $B$ and $0 \le p \le 1$, define
 
 $$
-L_B(p) = \mathbb{E} e^{-p d_B}, \qquad
+L_B(p) = \mathbb{E}[e^{-p d_B}], \qquad
 W_B(p) = (1 - p) L_B(p).
 $$
 
@@ -47,10 +47,10 @@ $$
 All expectations are finite sums. Integrating over $0 \le v \le p$ yields
 
 $$
-\sum_{i=1}^n \bigl(1 - \mathbb{E} e^{-p d_i}\bigr) \ge \frac{\Lambda}{R} (1 - e^{-p R}).
+\sum_{i=1}^n \bigl(1 - \mathbb{E}[e^{-p d_i}]\bigr) \ge \frac{\Lambda}{R} (1 - e^{-p R}).
 $$
 
-Applying $x \le e^{x - 1}$ to each factor in $L_H(p) = \prod_{i=1}^n \mathbb{E} e^{-p d_i}$ proves the bound. $\blacksquare$
+Applying $x \le e^{x - 1}$ to each factor in $L_H(p) = \prod_{i=1}^n \mathbb{E}[e^{-p d_i}]$ proves the bound. $\blacksquare$
 
 ---
 
@@ -60,19 +60,19 @@ Applying $x \le e^{x - 1}$ to each factor in $L_H(p) = \prod_{i=1}^n \mathbb{E} 
 Mark each vertex of a graph $B$ independently with probability $p \in [0, 1]$, and let $S \subseteq V(B)$ be the union of the closed neighborhoods of the marked vertices. Then
 
 $$
-\mathbb{E} g(B; S) \le p, \qquad
-\mathbb{E} \pi_B\bigl(V(B) \setminus S\bigr) \le W_B(p), \qquad
+\mathbb{E}[g(B; S)] \le p, \qquad
+\mathbb{E}\Bigl[\pi_B\bigl(V(B) \setminus S\bigr)\Bigr] \le W_B(p), \qquad
 g(B) \le p + W_B(p).
 $$
 
 **Proof.**
-The marked vertices cover $S$ and have expected fraction $p$, giving $\mathbb{E} g(B; S) \le p$. Each vertex $y \in V(B)$ is missed with probability
+The marked vertices cover $S$ and have expected fraction $p$, giving $\mathbb{E}[g(B; S)] \le p$. Each vertex $y \in V(B)$ is missed with probability
 
 $$
 (1 - p)^{1 + d_B(y)} \le (1 - p) e^{-p d_B(y)}.
 $$
 
-Averaging over uniform $y \in V(B)$ gives $\mathbb{E} \pi_B(V(B) \setminus S) \le W_B(p)$. Adding all missed vertices to the marked set yields a dominating set of $B$ with expected relative size at most $p + W_B(p)$, proving $g(B) \le p + W_B(p)$. $\blacksquare$
+Averaging over uniform $y \in V(B)$ gives $\mathbb{E}[\pi_B(V(B) \setminus S)] \le W_B(p)$. Adding all missed vertices to the marked set yields a dominating set of $B$ with expected relative size at most $p + W_B(p)$, proving $g(B) \le p + W_B(p)$. $\blacksquare$
 
 ---
 

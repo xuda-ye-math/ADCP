@@ -7,7 +7,7 @@ import ADCP.Packing.Schedule
 
 The initial live set `V₀` is indexed by a uniform sample from a finite type.
 The same random offer sequence is applied to every initial set, independently
-of the initial data. Here `pop j` is the expected live count `v_j = 𝔼 |V_j|`.
+of the initial data. Here `pop j` is the expected live count `v_j = 𝔼[|V_j|]`.
 -/
 noncomputable section
 open Finset
@@ -20,7 +20,7 @@ variable [Fintype A] (G : System V E k B) (V₀ : A → Finset V)
 def avg (j : ℕ) (f : Finset V → ℝ) : ℝ :=
   𝔼 w : Fin j → E, 𝔼 a, f (G.play (V₀ a) w)
 
-/-- Expected number of live vertices `v_j = 𝔼 |V_j|` after `j` offers. -/
+/-- Expected number of live vertices `v_j = 𝔼[|V_j|]` after `j` offers. -/
 def pop (j : ℕ) := G.avg V₀ j fun u => (u.card : ℝ)
 
 theorem avg_zero (f : Finset V → ℝ) : G.avg V₀ 0 f = 𝔼 a, f (V₀ a) := by
@@ -129,7 +129,7 @@ theorem pop_step (j : ℕ) (D a : ℝ) (ha : 0 < a) (hB : 0 < B) :
       (Fintype.card E:ℝ) * u.card := by exact_mod_cast G.sum_step_card u
   linarith only [hcount, G.degree_defect u D a ha hB]
 
-/-- Recursion for the expected quadratic potential `𝔼 Z_j` over earlier offers. -/
+/-- Recursion for the expected quadratic potential `𝔼[Z_j]` over earlier offers. -/
 theorem error_step (hs : ∀ a, (V₀ a).card ≤ k*N)
     (hk : 1 ≤ k) (hB : 0 < B)
     (hP : Fintype.card E = N*B) (hBN : B ≤ N)

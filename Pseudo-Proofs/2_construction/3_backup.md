@@ -82,7 +82,7 @@ because $\Sigma_1 z \ne 0$ and the slopes are distinct. Hence all $r$ directions
 For every $\xi > 0$, there exist an integer $s_1 \ge 1$ and a constant $C_1 > 0$, independent of $L$ and of the joint laws within individual blocks of $\mathcal{B}$, such that for all sufficiently large $M$ (with threshold independent of $L$ and the within-block laws):
 
 1. The expected number of unmatched reserved states after $s_1 N$ offers is at most $\xi N$.
-2. For each $Y \in \Omega$ there is a set $\mathcal{Q}(Y)$ of blocks determined by the seed alone with $\mathbb{E}|\mathcal{Q}(Y)| \le C_1$, such that $\Phi(Y, \mathcal{B}) = \Phi(Y, \mathcal{B}')$ whenever $\mathcal{B}$ and $\mathcal{B}'$ agree on $\mathcal{Q}(Y)$.
+2. For each $Y \in \Omega$ there is a set $\mathcal{Q}(Y)$ of blocks determined by the seed alone with $\mathbb{E}[|\mathcal{Q}(Y)|] \le C_1$, such that $\Phi(Y, \mathcal{B}) = \Phi(Y, \mathcal{B}')$ whenever $\mathcal{B}$ and $\mathcal{B}'$ agree on $\mathcal{Q}(Y)$.
 
 **Proof.**
 
@@ -109,7 +109,7 @@ For every $\xi > 0$, there exist an integer $s_1 \ge 1$ and a constant $C_1 > 0$
    The first matching does not read $\mathcal{B}$. In the second matching, each potential edge queries at most $r$ blocks specified by $\nu_a(Y, \kappa, w)$ before reading $\mathcal{B}$. Applying [queries](../1_base/2_sampling.md#1_base/2_sampling::lem::queries) with $a = r$, $k = r + 1$, and $s = s_1$ produces a block set $\mathcal{Q}(Y)$ determined by the seed alone and satisfying
 
    $$
-   \mathbb{E}|\mathcal{Q}(Y)| \le C_1 = \frac{r}{r + 1} \bigl(e^{(r + 1) s_1} - 1\bigr),
+   \mathbb{E}[|\mathcal{Q}(Y)|] \le C_1 = \frac{r}{r + 1} \bigl(e^{(r + 1) s_1} - 1\bigr),
    $$
 
    uniformly over $Y$, $L$, and the within-block laws of $\mathcal{B}$. $\blacksquare$

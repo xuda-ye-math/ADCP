@@ -6,10 +6,10 @@ import ADCP.Packing.Process
 Finite matching estimate used by the formalization: with a fixed ambient
 `System` of potential degree cap `B` (corresponding to `b_* M` in Section 3),
 padded list length `Π = N B`, and random initial live sets `V₀` of size at most
-`k N`, if the expected initial quadratic potential `𝔼 Z₀` is at most `C₀ N B`
+`k N`, if the expected initial quadratic potential `𝔼[Z₀]` is at most `C₀ N B`
 (corresponding to `C₀ N M` in eq. (3.1) (`eq:initial-error`)), then `s N`
 sequential offers leave at most `ξ N` live vertices in expectation
-(`𝔼 |V_{s N}| ≤ ξ N`). The horizon `s = 2^a` depends only on `k`, `c`, and `ξ`,
+(`𝔼[|V_{s N}|] ≤ ξ N`). The horizon `s = 2^a` depends only on `k`, `c`, and `ξ`,
 while the lower bound on `B` may also depend on `C₀`. In the web application
 (`General/Matching/WebPacking.lean`), `B = m M` and `N = m |X|`, and the caller
 rescales `c ↦ min(c / m, 1)` and `ξ ↦ ξ / m`.
@@ -30,7 +30,7 @@ variable {V E A : Type} {k N B s : ℕ} {C₀ c : ℝ}
 variable [DecidableEq V] [DecidableEq E] [Fintype E] [Nonempty E] [Fintype A] [Nonempty A]
 variable (G : System V E k B) (V₀ : A → Finset V)
 
-/-- Expected quadratic potential `𝔼 Z_j` about the trajectory `D_j`
+/-- Expected quadratic potential `𝔼[Z_j]` about the trajectory `D_j`
 (Section 3, eq. (3.5) (`eq:deviation`)). -/
 def energy (N : ℕ) (c : ℝ) (j : ℕ) : ℝ :=
   G.avg V₀ j fun u => G.err u (target k (N*B) (c*B) j)

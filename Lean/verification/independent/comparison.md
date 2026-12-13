@@ -1,5 +1,7 @@
 # P₃ 两条证明路线的独立核对
 
+> **历史审阅快照**：本文记录项目重组前早期 $P_3$ 版本的独立核对结果，其中部分模块路径、行号与临时路径仅对应当时快照。当前完整证明与验证结果请参阅 [Lean README](../../README.md)、[Pseudo Proofs](../../../Pseudo-Proofs/README.md) 与终版验证日志 `verification/logs/final/`。
+
 ## 主命题与 Lean 的依赖
 
 [PP 主定理](/data/projects/ADCP/Pseudo-Proofs/path.md#path::thm::adcp) 与 [Lean 主定理](/data/projects/ADCP/Lean/ADCP/Theorem.lean#L17) 都无条件证明，对固定的三顶点二边路径，沿所有正整数维度有
@@ -52,7 +54,7 @@ $$
 [PP 的存活定理](/data/projects/ADCP/Pseudo-Proofs/greedy.md#greedy::thm::survival) 对近正则线性 $k$ 一致超图，以概率 $\lambda/D$ 独立保留每条边，再按独立均匀优先级贪心。有限深度邻域耦合到泊松分枝树。截断误差至多 $(2k\lambda)^R/R!$，树根存活概率满足
 
 $$
-v_R(s)=\exp\left(-\lambda\int_0^s v_{R-1}(t)^{k-1}\,dt\right).
+v_R(s)=\exp\left(-\lambda\int_0^s v_{R-1}(t)^{k-1} dt\right).
 $$
 
 先固定深度送 $D\to\infty$，再增大深度，得到每一顶点未匹配概率一致为 $\psi_k(\lambda)+o(1)$，其中 $\psi_k(\lambda)=(1+(k-1)\lambda)^{-1/(k-1)}$。应用时 $D=cL$。有限深度耦合排除已见顶点引起的碰撞，优先级严格递减保证截断的阶乘衰减。此处的一致性用于条件于具体的实际超图后，对全部需求直线求和。
@@ -80,7 +82,7 @@ $$
 NY\ge F_0+(m-2)A(\tau mL-Z-L).
 $$
 
-用 $A\le N$ 和上述等式，再取期望，`Palette.aggregate` 及 `Estimates.total` 对损失统一估计。特别地，幸存项 $\tau mL\,\mathbb E U$ 除以 $Nn_*=Nm^2L$ 后至多为 $\tau/m$。因此无须证明每个顶点以高概率被匹配。
+用 $A\le N$ 和上述等式，再取期望，`Palette.aggregate` 及 `Estimates.total` 对损失统一估计。特别地，幸存项 $\tau mL \mathbb E U$ 除以 $Nn_*=Nm^2L$ 后至多为 $\tau/m$。因此无须证明每个顶点以高概率被匹配。
 
 ## 查询代价、种子与升维
 
@@ -98,12 +100,12 @@ $$
 
 两者的查询集均独立于表的具体取值，对固定规则适用于任意两张在查询集上一致的表。查询数上界取随机规则的期望，不能表述为选定规则后对所有输入成立的最坏情形常数。先固定域和匹配参数，常数才与 $M$ 无关。这也不意味着算法高效。
 
-一个真实翻转至多改变本块的表。损失计数 $T_{\rm loss}$ 甚至包括被禁的动作。利用每个动作对状态空间的置换性，`losses_mean` 与 PP 的 [损失引理](/data/projects/ADCP/Pseudo-Proofs/lift.md#lift::lem::loss) 都给出 $\mathbb E_X T_{\rm loss}(X)=q\,\mathbb E_Y|\mathcal Q(Y)|$。另一个查询项控制掩码影响，代价至多 $b\,\mathbb E|\mathcal Q(X)|$。
+一个真实翻转至多改变本块的表。损失计数 $T_{\rm loss}$ 甚至包括被禁的动作。利用每个动作对状态空间的置换性，`losses_mean` 与 PP 的 [损失引理](/data/projects/ADCP/Pseudo-Proofs/lift.md#lift::lem::loss) 都给出 $\mathbb E_X T_{\rm loss}(X)=q \mathbb E_Y|\mathcal Q(Y)|$。另一个查询项控制掩码影响，代价至多 $b \mathbb E|\mathcal Q(X)|$。
 
 PP 联合平均四个非负误差后固定一组种子。Lean 先由 `Palette.select_history` 选取对整个表分布适用的单一历史，使
 
 $$
-\tau n_*-\operatorname{meanFrozen}+2q\,\operatorname{queryMean}\le\varepsilon n_*.
+\tau n_*-\operatorname{meanFrozen}+2q \operatorname{queryMean}\le\varepsilon n_*.
 $$
 
 再用 `pick_inner_seed` 固定各块两套奇偶置换与统一平移。两次查询计费分别控制目的地颜色损失与源点掩码敏感度。PP 的 [升维定理](/data/projects/ADCP/Pseudo-Proofs/lift.md#lift::thm::step) 对 $q'/b'$ 给双侧近似，Lean 的 `StepRates` 只要求 $q'/b'\le q/((1+\beta)b)+\varepsilon$。结合 $u'/b'\ge u/b-\varepsilon$ 与 $(1-\beta^2)q/((1+\beta)b)=u/b$ 已足以推出 `StepResult` 的 $\beta'\le\beta^2+\eta$。

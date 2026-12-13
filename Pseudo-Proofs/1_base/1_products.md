@@ -12,7 +12,7 @@ All graphs throughout this repository are finite and simple with at least one ve
 <a id="1_base/1_products::def::system"></a>`def::system`
 
 **Definition (Products and normalization).**
-For a finite nonempty simple graph $H$, write $|V(H)|$ for its order, $d_H(x)$ for the degree of $x \in V(H)$, $\bar{d}(H) = \mathbb{E}_x d_H(x)$ for its average degree, and $\Delta_H$ for its maximum degree. Write $x \sim_H y$ for adjacency, and $N_H[x] = \{x\} \cup \{y \in V(H) : y \sim_H x\}$ for the closed neighborhood of $x$. A dominating set meets every closed neighborhood. Put
+For a finite nonempty simple graph $H$, write $|V(H)|$ for its order, $d_H(x)$ for the degree of $x \in V(H)$, $\bar{d}(H) = \mathbb{E}_x[d_H(x)]$ for its average degree, and $\Delta_H$ for its maximum degree. Write $x \sim_H y$ for adjacency, and $N_H[x] = \{x\} \cup \{y \in V(H) : y \sim_H x\}$ for the closed neighborhood of $x$. A dominating set meets every closed neighborhood. Put
 
 $$
 \gamma(H) = \min_{U \text{ dominating}} |U|, \qquad
@@ -38,7 +38,7 @@ For a map $\psi$ on $V(H)$ taking values in a finite set of $L_\psi \ge 1$ label
 
 $$
 U_\psi(x) = \{\psi(y) : y \sim_H x\}, \qquad
-u(\psi) = \mathbb{E}_x |U_\psi(x)|, \qquad
+u(\psi) = \mathbb{E}_x[|U_\psi(x)|], \qquad
 e(\psi) = L_\psi - u(\psi).
 $$
 
@@ -53,7 +53,7 @@ Always $u(\psi) \le \bar{d}(H)$, since distinct labels in $U_\psi(x)$ require di
 1. *(General weight bound.)* If a nonnegative weight function $w$ on $V(H)$ satisfies $\sum_{x \in N_H[y]} w(x) \le 1$ for every $y \in V(H)$, then
 
    $$
-   g(H) \ge \mathbb{E}_x w(x).
+   g(H) \ge \mathbb{E}_x[w(x)].
    $$
 
 2. *(Bounded degree jump.)* Suppose $A \subseteq V(H)$ and $D \ge 0$ satisfy $d_H(y) \le d_H(x) + D$ for all $x \in A$ and $y \in N_H[x]$. Then
@@ -73,7 +73,7 @@ Always $u(\psi) \le \bar{d}(H)$, since distinct labels in $U_\psi(x)$ require di
    \sum_{x \in V(H)} w(x) \le \sum_{y \in Z} \sum_{x \in N_H[y]} w(x) \le |Z| = \gamma(H).
    $$
 
-   Dividing both sides by $|V(H)|$ yields $g(H) \ge \mathbb{E}_x w(x)$.
+   Dividing both sides by $|V(H)|$ yields $g(H) \ge \mathbb{E}_x[w(x)]$.
 
 2. **Bounded degree jump.**
    Assign weight $w(x) = 1 / (1 + d_H(x) + D)$ to each $x \in A$ and weight $0$ to all $x \notin A$. For every $y \in V(H)$ and every $x \in N_H[y] \cap A$, the hypothesis gives $1 + d_H(y) \le 1 + d_H(x) + D$, so $w(x) \le 1 / (1 + d_H(y))$ and hence $\sum_{x \in N_H[y]} w(x) \le 1$. By part 1 and Cauchy–Schwarz,

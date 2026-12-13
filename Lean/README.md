@@ -1,6 +1,6 @@
 # ADCP 的 Lean 4 形式化
 
-本目录是独立的 Lean 4 项目，对应论文《Asymptotic Domination in Cartesian Products of Graphs》（共 8 节正文与附录 A，包含 4 条主定理与 4 条推论：Theorem 1、Corollaries 2–4、Theorem 5、Corollary 6、Theorem 7、Theorem 8 及 Propositions 8–12）。若先查看有界最大度混合乘积主定理（Theorem 1），可从 [Mixed/Results/Limit.lean](Mixed/Results/Limit.lean) 中的 `ADCP.Mixed.uniform_mixed_density` 开始；若查看固定图幂定理（Corollary 2(a)），可先看 [General.lean](General.lean) 中的 `ADCP.adcp_explicit`；若关心半径一覆盖码（Corollary 3(a)），可从 [Covering/Limit.lean](Covering/Limit.lean) 的 `ADCP.Codes.radius_one_uniform` 与 `ADCP.Codes.radius_one_limit` 开始。
+本目录是独立的 Lean 4 项目（公开仓库：https://github.com/xuda-ye-math/ADCP），对应论文《Asymptotic Domination in Cartesian Products of Graphs》（共 10 节正文，包含 4 条主定理与 4 条推论：Theorem 1、Corollaries 2–4、Theorem 5、Corollary 6、Theorem 7、Theorem 8 及 Propositions 8–12）。若先查看有界最大度混合乘积主定理（Theorem 1），可从 [Mixed/Results/Limit.lean](Mixed/Results/Limit.lean) 中的 `ADCP.Mixed.uniform_mixed_density` 开始；若查看固定图幂定理（Corollary 2(a)），可先看 [General.lean](General.lean) 中的 `ADCP.adcp_explicit`；若关心半径一覆盖码（Corollary 3(a)），可从 [Covering/Limit.lean](Covering/Limit.lean) 的 `ADCP.Codes.radius_one_uniform` 与 `ADCP.Codes.radius_one_limit` 开始。
 
 对有限非空简单图的笛卡尔积 $H = G_1 \square \cdots \square G_n$，记总平均度 $\Lambda = \sum_{i=1}^n \bar{d}(G_i)$、平均闭邻域大小 $t_H = 1 + \Lambda$ 与归一化支配密度 $\mathcal{D}(H) = t_H \gamma(H) / |V(H)|$。当因子最大度一致有界（$\le \Delta$）且 $\Lambda \to \infty$ 时，Theorem 1 证明 $\mathcal{D}(H) \to 1$ 一致成立。对固定有限非空简单图 $G$，Corollary 2(a) 给出
 
@@ -58,7 +58,7 @@ python3 -B verification/check.py --clean --logs verification/logs/my-run
 
 `General` 和 `Mixed` 共享有限构造。`Mixed` 不依赖 `General.Powers`、`ADCP.P3` 或二分图专用的证明。`Covering` 只导入混合乘积证明中需要的部分，不经由 `Supplement`。旧文件名和新模块的对应关系见 [migration.tsv](verification/migration.tsv) 与 [supplement.tsv](verification/supplement.tsv)。
 
-### 论文 8 节与附录 A 结构对应
+### 论文 10 节结构对应
 
 下列声明默认位于 `ADCP.Mixed` 中（固定图幂与覆盖码位于 `ADCP` 与 `ADCP.Codes`）：
 
@@ -69,7 +69,7 @@ python3 -B verification/check.py --clean --logs verification/logs/my-run
 - **第 6 节（二阶矩预算下的极值密度）**：[`moment_supremum`、`cap_supremum`](Mixed/Extremal/Upper.lean) 与 [`moment_infimum`](Mixed/Extremal/Infimum.lean) 对应 **Theorem 5**；[`cap_threshold`](Mixed/Extremal/Threshold.lean) 与 [`moment_threshold`](Mixed/Extremal/Infimum.lean) 对应 **Corollary 6**。
 - **第 7 节（因子层面的渐近最优充要判据）**：[`gap_criterion`](Supplement/Statements.lean) 对应 **Theorem 7**，以 `surplusAt`（与兼容别名 `excessAt`）形式化 $\mathcal{S}_\delta(H)$；[`surplus_criterion_energy`](Mixed/Surplus/Criterion.lean) 显式列出总平均度发散条件，前者由间隙条件推出这一点。
 - **第 8 节（极值不可达性与可变基图）**：[`sSup_capRange_notMem` / `sSup_momentRange_notMem`](Supplement/Supremum/Nonattainment.lean)（Proposition 8）、[`moment_minimizer_saturates` / `moment_inf_not_mem_irrational`](Supplement/Infimum/Nonattainment.lean)（Proposition 9）、[`varying_trees`](Supplement/Trees/Limit.lean)（Proposition 10）、[`equal_degree_data`](Supplement/Paired/Result.lean)（Proposition 11）、[`Bridge.bridge_density`](Supplement/Bridge/Limit.lean)（Proposition 12），以及 [`uniform_connected_values` / `prescribed_connected_values`](Supplement/Spectrum/Values.lean) 对应 **Theorem 8**（允许第 $n$ 维选取可变连通图 $G_n$ 逼近任意非负目标序列 $r_n$，当 $r_n \le 1$ 时可取树）。
-- **附录 A（Lean 4 形式化验证）**：对应下文“怎样核对结果”一节的 [`verification/check.py`](verification/check.py)、[`verification/Replay.lean`](verification/Replay.lean)、10 个 `*Audit.lean`、9 个独立探针以及 `leanchecker -v` 全量校验。
+- **第 9–10 节（Lean 4 形式化验证与总结）**：第 9 节对应下文“怎样核对结果”一节的 [`verification/check.py`](verification/check.py)、[`verification/Replay.lean`](verification/Replay.lean)、10 个 `*Audit.lean`、9 个独立探针以及 `leanchecker -v` 全量校验；第 10 节总结全文结果意义、方法创新与公开问题。
 
 ### 覆盖码
 

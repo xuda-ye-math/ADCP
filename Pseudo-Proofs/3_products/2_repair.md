@@ -17,26 +17,24 @@ We convert open-neighborhood labelings into dominating sets for prescribed suffi
 Keep track of the factor list $(G_i)_{i \in I}$ defining a Cartesian product $A$. Writing $d_i$ for the degree of a uniform random vertex in $G_i$, define
 
 $$
-\mu_i = \mathbb{E} d_i = \bar{d}(G_i), \qquad
-e_i = \mathbb{E} d_i^2, \qquad
-E_2(A) = \sum_{i \in I} e_i, \qquad
-t_A = 1 + \bar{d}(A) = 1 + \sum_{i \in I} \mu_i.
+E_2(A) = \sum_{i \in I} \mathbb{E}[d_i^2], \qquad
+t_A = 1 + \bar{d}(A) = 1 + \sum_{i \in I} \bar{d}(G_i).
 $$
 
 By independence of the uniform coordinates,
 
 $$
-\mathbb{E} d_A^2 = \bar{d}(A)^2 + \sum_{i \in I} (e_i - \mu_i^2) \le \bar{d}(A)^2 + E_2(A),
+\mathbb{E}[d_A^2] = \bar{d}(A)^2 + \sum_{i \in I} \bigl(\mathbb{E}[d_i^2] - \bar{d}(G_i)^2\bigr) \le \bar{d}(A)^2 + E_2(A),
 $$
 
-where $e_i \ge \mu_i^2$ and $e_i \ge \mu_i$ hold by nonnegativity of variance and integrality of vertex degrees.
+where $\mathbb{E}[d_i^2] \ge \bar{d}(G_i)^2$ and $\mathbb{E}[d_i^2] \ge \bar{d}(G_i)$ hold by nonnegativity of variance and integrality of vertex degrees.
 
 ---
 
 <a id="3_products/2_repair::def::scale"></a>`def::scale` << [1_base/1_products::def::system](../1_base/1_products.md#1_base/1_products::def::system), [def::moments](#3_products/2_repair::def::moments)
 
 **Definition (Grouping hypothesis).**
-A real parameter $D \ge 1$ satisfies the grouping hypothesis for a product $A$ with factor list $(G_i)_{i \in I}$ if $\mu_i \le D$ for every $i \in I$ and
+A real parameter $D \ge 1$ satisfies the grouping hypothesis for a product $A$ with factor list $(G_i)_{i \in I}$ if $\bar{d}(G_i) \le D$ for every $i \in I$ and
 
 $$
 E_2(H') \le D \bar{d}(H')
@@ -56,13 +54,13 @@ for every subproduct $H'$ of $A$ with $\bar{d}(H') \ge D$, where a subproduct us
 **Proof.**
 
 1. **Sufficient conditions.**
-   If every factor has maximum degree at most $D$, then $d_i^2 \le D d_i$ pointwise, giving $e_i \le D \mu_i$ and hence $E_2(H') \le D \bar{d}(H')$ for every subproduct $H'$. If $E_2(A) \le D^2$, then $\mu_i^2 \le e_i \le D^2$ gives $\mu_i \le D$, and every subproduct $H'$ with $\bar{d}(H') \ge D$ satisfies $E_2(H') \le E_2(A) \le D^2 \le D \bar{d}(H')$.
+   If every factor has maximum degree at most $D$, then $d_i^2 \le D d_i$ pointwise, giving $\mathbb{E}[d_i^2] \le D \bar{d}(G_i)$ and hence $E_2(H') \le D \bar{d}(H')$ for every subproduct $H'$. If $E_2(A) \le D^2$, then $\bar{d}(G_i)^2 \le \mathbb{E}[d_i^2] \le D^2$ gives $\bar{d}(G_i) \le D$, and every subproduct $H'$ with $\bar{d}(H') \ge D$ satisfies $E_2(H') \le E_2(A) \le D^2 \le D \bar{d}(H')$.
 
 2. **Admissibility of grouped subproducts.**
    Since $b \ge D$, we have $\bar{d}(H') \le b + D \le 2b$. Using [moments](#3_products/2_repair::def::moments) and the grouping hypothesis gives
 
    $$
-   \mathbb{E} d_{H'}^2 \le \bar{d}(H')^2 + E_2(H') \le 4b^2 + 2 D b \le 6b^2,
+   \mathbb{E}[d_{H'}^2] \le \bar{d}(H')^2 + E_2(H') \le 4b^2 + 2 D b \le 6b^2,
    $$
 
    so $H'$ satisfies [block](1_prefix.md#3_products/1_prefix::def::block). $\blacksquare$
@@ -127,23 +125,23 @@ $$
    6\eta \le \theta^k.
    $$
 
-   Let $N_1 \ge 1$ be given by [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) for $\eta$, set $C_{\varepsilon, k} = (N_1 / \theta)^k$, and induct on the number of factors of $A$. Write $t = t_A$. If $\theta t \le N_1 D$, then $C_{\varepsilon, k} (D / t)^k \ge 1$ and [target](#3_products/2_repair::def::target) suffices; this includes the empty product.
+   Let $N_1 \ge 1$ be given by [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) for $\eta$, set $C_{\varepsilon, k} = (N_1 / \theta)^k$, and induct on the number of factors of $A$. If $\theta t_A \le N_1 D$, then $C_{\varepsilon, k} (D / t_A)^k \ge 1$ and [target](#3_products/2_repair::def::target) suffices; this includes the empty product.
 
 2. **Grouping into prefix blocks.**
-   Assume $\theta t > N_1 D$, and put $b = \lfloor (1 - 2\theta) t / N_1 \rfloor$. Since $t / N_1 > D / \theta$, $D \ge 1$, and $\theta < 1 / 8$, we have $b \ge D$. Using $N_1 \le N_1 D < \theta t$ gives
+   Assume $\theta t_A > N_1 D$, and put $b = \lfloor (1 - 2\theta) t_A / N_1 \rfloor$. Since $t_A / N_1 > D / \theta$, $D \ge 1$, and $\theta < 1 / 8$, we have $b \ge D$. Using $N_1 \le N_1 D < \theta t_A$ gives
 
    $$
-   (1 - 3\theta) t \le N_1 b, \qquad
-   N_1 (b + D) \le (1 - \theta) t \le t - 1.
+   (1 - 3\theta) t_A \le N_1 b, \qquad
+   N_1 (b + D) \le (1 - \theta) t_A \le t_A - 1.
    $$
 
-   Group successive factors of $A$, closing each group as soon as its average degree reaches $b$. Each group has average degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Their product $P$ admits a labeling $\psi$ from [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) because each group is admissible at scale $b$ by part 2 of [bounds](#3_products/2_repair::lem::bounds). The remaining factors form a strictly shorter product $U$ inheriting the grouping hypothesis, with $t_U = t - \bar{d}(P) \ge \theta t$.
+   Group successive factors of $A$, closing each group as soon as its average degree reaches $b$. Each group has average degree in $[b, b + D]$, so at least $N_1$ groups can be formed. Their product $P$ admits a labeling $\psi$ from [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) because each group is admissible at scale $b$ by part 2 of [bounds](#3_products/2_repair::lem::bounds). The remaining factors form a strictly shorter product $U$ inheriting the grouping hypothesis, with $t_U = t_A - \bar{d}(P) \ge \theta t_A$.
 
 3. **Inductive step.**
    By [uniform](1_prefix.md#3_products/1_prefix::thm::uniform) and $e(\psi) = L_\psi - u(\psi) \le 3\eta N_1 b$,
 
    $$
-   L_\psi \ge u(\psi) \ge (1 - 2\eta) N_1 b \ge (1 - 4\theta) t, \qquad
+   L_\psi \ge u(\psi) \ge (1 - 2\eta) N_1 b \ge (1 - 4\theta) t_A, \qquad
    \frac{e(\psi)}{L_\psi} \le \frac{3\eta}{1 - 2\eta} \le 6\eta.
    $$
 
@@ -151,8 +149,8 @@ $$
 
    $$
    g(A, B; S)
-   \le \left(\frac{1 + \varepsilon / 2}{t} + \frac{6\eta (1 + \varepsilon)}{\theta t}\right) \pi_B(S)
-       + \frac{6\eta}{\theta^k} C_{\varepsilon, k} \left(\frac{D}{t}\right)^k g(B; S).
+   \le \left(\frac{1 + \varepsilon / 2}{t_A} + \frac{6\eta (1 + \varepsilon)}{\theta t_A}\right) \pi_B(S)
+       + \frac{6\eta}{\theta^k} C_{\varepsilon, k} \left(\frac{D}{t_A}\right)^k g(B; S).
    $$
 
    The three inequalities in [small](#3_products/2_repair::ineq::small) complete the induction. $\blacksquare$

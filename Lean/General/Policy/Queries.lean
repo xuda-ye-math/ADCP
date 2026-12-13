@@ -76,7 +76,7 @@ lemma card_query_le (γ : Fin t → Web.Offer (State K 𝕂 L) K 𝕂) (Y : Stat
     (g.query γ Y).card ≤ ((g.web L).dependencies γ Y).card :=
   card_image_le.trans card_toRight_le
 
-/-- The expected number of queried blocks `𝔼 |Q(Y)|` is bounded by the finite query
+/-- The expected number of queried blocks `𝔼[|Q(Y)|]` is bounded by the finite query
 constant `exp((r + 1) s₁)` independent of the extension-field order `M = |𝕂|` and the
 second-label alphabet size `L` (Section 4.3, Lemma 10, where the paper sharpens this to
 `C₁ = (r / (r + 1)) (exp((r + 1) s₁) - 1)`). -/

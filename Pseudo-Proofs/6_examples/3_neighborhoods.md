@@ -67,18 +67,18 @@ $$
    In either graph, the path has $N - O(k l)$ vertices and there are $O(k l)$ other edges, so $\bar{d} \to 2$ and the degree second moment is $O(1 + (k l^2 + l k^2) / N) = O(1)$. Hence $t \sim 2 n$ and $E_2 = O(n)$, verifying the gap condition<sup>[gap](../5_criterion/3_test.md#5_criterion/3_test::def::gap)</sup>.
 
 3. **Limit one for $G_n^{\square n}$.**
-   For $H = G_n^{\square n}$ and any fixed $\delta > 0$, at threshold $r = (1 + \delta) t$ every non-hub has degree at most $r$ for large $n$ and may be omitted from a maximizing set in [surplus](../5_criterion/1_surplus.md#5_criterion/1_surplus::def::surplus). Any set of $u$ hubs has at most $2 l + 1 + l u$ neighbors; since $l < t$ eventually,
+   For $G_n^{\square n}$ and any fixed $\delta > 0$, at threshold $r = (1 + \delta) t$ every non-hub has degree at most $r$ for large $n$ and may be omitted from a maximizing set in [surplus](../5_criterion/1_surplus.md#5_criterion/1_surplus::def::surplus). Any set of $u$ hubs has at most $2 l + 1 + l u$ neighbors; since $l < t$ eventually,
 
    $$
-   \mathcal{S}_\delta(H) \le \frac{n (2 l + 1)}{N} = o(1),
+   \mathcal{S}_\delta(G_n^{\square n}) \le \frac{n (2 l + 1)}{N} = o(1),
    $$
 
    and [criterion](../5_criterion/3_test.md#5_criterion/3_test::thm::criterion) gives $\mathcal{D}(G_n^{\square n}) \to 1$.
 
 4. **Lower bound for $(G'_n)^{\square n}$.**
-   For $H' = (G'_n)^{\square n}$, let $J$ be the event that a uniform word has at least one letter that is a private leaf or belongs to $U_1 \cup U_2 \cup \{z\}$. A private leaf occurs with probability $1 - (1 - k l / N)^n \to 1 - e^{-c}$, while a letter in $U_1 \cup U_2 \cup \{z\}$ occurs with probability at most $n (2 l + 1) / N = o(1)$, so $\mathbb{P}(J) \to 1 - e^{-c}$.
+   For $(G'_n)^{\square n}$, let $J$ be the event that a uniform word has at least one letter that is a private leaf or belongs to $U_1 \cup U_2 \cup \{z\}$. A private leaf occurs with probability $1 - (1 - k l / N)^n \to 1 - e^{-c}$, while a letter in $U_1 \cup U_2 \cup \{z\}$ occurs with probability at most $n (2 l + 1) / N = o(1)$, so $\mathbb{P}(J) \to 1 - e^{-c}$.
 
-   Set $h = t^{3 / 4}$; eventually only the hubs have degree exceeding $h$, and every typical word reached by changing a hub letter belongs to $J$. Assign weight $0$ to atypical words, $1 / (t + 2h)$ to typical words outside $J$, and $\min(1 / (t + 2h), 1 / (2 l + 1))$ to typical words in $J$. By [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass) and part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight), every closed neighborhood has total weight at most $1$, and multiplying $\mathbb{E} w$ by $t$ yields the lower limit since $t / (2 l + 1) \to 1 / a$.
+   Set $h = t^{3 / 4}$; eventually only the hubs have degree exceeding $h$, and every typical word reached by changing a hub letter belongs to $J$. Assign weight $0$ to atypical words, $1 / (t + 2h)$ to typical words outside $J$, and $\min(1 / (t + 2h), 1 / (2 l + 1))$ to typical words in $J$. By [typical_mass](../4_bounds/3_lower.md#4_bounds/3_lower::lem::typical_mass) and part 1 of [weight](../1_base/1_products.md#1_base/1_products::lem::weight), every closed neighborhood has total weight at most $1$, and multiplying $\mathbb{E}[w]$ by $t$ yields the lower limit since $t / (2 l + 1) \to 1 / a$.
 
 5. **Upper bound for $(G'_n)^{\square n}$.**
    Cover words containing a private leaf by selecting all words with no earlier private leaf and a hub of the second group at that position, at relative cost at most
