@@ -11,7 +11,7 @@ disconnected, have isolated vertices, or have no edges.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Factor
@@ -57,4 +57,4 @@ theorem fixed_asymptotic (G : SimpleGraph V) (he : 0 < G.edgeSet.ncard) :
       (fun n : ℕ => (Fintype.card V : ℝ)^(n+1) / (2*(n:ℝ)*G.edgeSet.ncard)) :=
   Power.edge_asymptotic_of_density (by unfold averageDegree; positivity) (fixed_power G)
 
-end ACPD.Mixed
+end ADCP.Mixed

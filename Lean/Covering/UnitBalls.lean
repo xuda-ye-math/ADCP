@@ -9,7 +9,7 @@ metric definition of the code. The counting bound holds at every length.
 -/
 
 noncomputable section
-namespace ACPD.Codes
+namespace ADCP.Codes
 open Finset
 open scoped Classical BigOperators
 
@@ -89,4 +89,4 @@ theorem sphere_covering_bound (q n : ℕ) :
   obtain ⟨C,hc,he⟩ := minimum_spec (Fin q) n 1
   simpa only [he,K,Fintype.card_fin] using hc.sphere_bound
 
-end ACPD.Codes
+end ADCP.Codes

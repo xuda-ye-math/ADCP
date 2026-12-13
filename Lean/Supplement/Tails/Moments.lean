@@ -10,7 +10,7 @@ factors can both vary along an arbitrary filter.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Filter
 open scoped Topology
 
@@ -57,4 +57,4 @@ theorem varying_moment_density (hp : 0 < p) (hm : Tendsto (fun i => (chain (L i)
   obtain ⟨ht,hj⟩ := tails_of_moment hp hm h
   exact density_of_tails hm ht hj
 
-end ACPD.Mixed
+end ADCP.Mixed

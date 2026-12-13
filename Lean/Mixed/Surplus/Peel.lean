@@ -12,7 +12,7 @@ everything (`p_i = 1`). Meanwhile `ϱ` tracks the first-hit survival probability
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Real
@@ -150,4 +150,4 @@ theorem residual_product (L : List Factor) {a ρ r M : ℝ}
   · intro Z V
     simpa only [(reserve Z V).similar (unit_box _)] using h.cover unit Z V
 
-end ACPD.Mixed
+end ADCP.Mixed

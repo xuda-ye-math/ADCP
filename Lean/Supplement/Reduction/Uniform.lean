@@ -13,7 +13,7 @@ is padded to one size chosen independently of the rate.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open General Filter
 open scoped Classical
 
@@ -59,4 +59,4 @@ theorem uniform_reduction (F : Type) [Field F] [Fintype F] [DecidableEq F] [Char
   exact Reduction.lift_enumerated hL hI hJ₀ hready hrat hle
     (by linarith only [hround,hcost]) B hB
 
-end ACPD.Mixed
+end ADCP.Mixed

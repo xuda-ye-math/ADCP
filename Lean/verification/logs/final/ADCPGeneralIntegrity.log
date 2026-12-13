@@ -1,0 +1,1005 @@
+'ADCP.adcp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.adcp_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.dominationNumber_boxPower_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Labels.step_of_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Tests.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Web.choose_packing_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Frame.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Frame.paint_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Frame.expect_queryCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Labels.expect_state_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.General.Labels.outcomes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ADCP.adcp_explicit : ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  Tendsto
+    (fun n =>
+      (1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card V))) * ↑(ADCP.dominationNumber (ADCP.boxPower G n)) /
+        ↑(Fintype.card V) ^ n)
+    atTop (𝓝 1) :=
+fun {V} [Fintype V] [Nonempty V] G => ADCP.adcp G
+theorem ADCP.adcp : ∀ {V : Type} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  Tendsto (ADCP.normalizedDominationDensity G) atTop (𝓝 1) :=
+fun {V} [Fintype V] [Nonempty V] G => ADCP.General.adcp_of_supply ADCP.General.supply G
+def ADCP.IsDominatingSet.{u_1} : {V : Type u_1} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => ⋃ y ∈ S, insert y (G.neighborSet y) = Set.univ
+def ADCP.dominationNumber.{u_1} : {V : Type u_1} → [Finite V] → SimpleGraph V → ℕ :=
+fun {V} [Finite V] G => sInf {k | ∃ S, ADCP.IsDominatingSet G S ∧ S.card = k}
+def ADCP.averageDegree : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G => 2 * ↑G.edgeSet.ncard / ↑(Fintype.card V)
+def ADCP.normalizedDominationDensity : {V : Type} → [Fintype V] → SimpleGraph V → ℕ → ℝ :=
+fun {V} [Fintype V] G n =>
+  (1 + ↑n * ADCP.averageDegree G) * ↑(ADCP.dominationNumber (ADCP.boxPower G n)) / ↑(Fintype.card V) ^ n
+def ADCP.General.Supply : (F : Type) → [Field F] → [Fintype F] → [DecidableEq F] → Prop :=
+fun F [Field F] [Fintype F] [DecidableEq F] =>
+  ∃ C,
+    0 < C ∧
+      ∀ (m : ℕ),
+        3 ≤ m →
+          (∃ l, m = Fintype.card F ^ l) →
+            ∀ (L : ℕ),
+              0 < L →
+                ∀ (A : Type) [inst_3 : Fintype A] [Nonempty A] (P : A → Finset (ADCP.General.Token F L)) (τ : ℝ),
+                  0 < τ →
+                    τ < 1 →
+                      (∀ (c : ADCP.General.Token F L), (Finset.univ.expect fun a => if c ∈ P a then 1 else 0) = τ) →
+                        ∀ᶠ (k : ℕ) in atTop, ADCP.General.FiniteResult P τ C m k
+def ADCP.General.FiniteResult : {F A : Type} →
+  [inst : Field F] →
+    {L : ℕ} →
+      [Fintype F] → [DecidableEq F] → [Fintype A] → (A → Finset (ADCP.General.Token F L)) → ℝ → ℝ → ℕ → ℕ → Prop :=
+fun {F A} [Field F] {L} [Fintype F] [DecidableEq F] [Fintype A] P τ C m k =>
+  ∃ J X x x_1 x_2,
+    ∃ (_ : Nonempty X),
+      Fintype.card J = Fintype.card F ^ k ∧
+        ∃ a L',
+          ∃ (_ : 0 < L'),
+            ∃ π,
+              ↑L' ≤ 1 / (1 + (1 - τ) / (↑m - 1)) * (↑(Fintype.card J) * ↑L) ∧
+                τ * (↑(Fintype.card J) * (↑(Fintype.card Fˣ) * ↑L)) - ADCP.General.expected a π P +
+                    ↑(Fintype.card Fˣ) * ↑L * ADCP.General.queryCost π ≤
+                  C / (↑m - 1) ^ 2 * (↑(Fintype.card J) * (↑(Fintype.card Fˣ) * ↑L))
+structure ADCP.General.Policy (F J X : Type) [Field F] (L L' : ℕ) : Type
+number of parameters: 6
+fields:
+  ADCP.General.Policy.color : X → ADCP.General.Mask J F L → Fin L'
+  ADCP.General.Policy.query : X → Finset J
+  ADCP.General.Policy.localize : ∀ (Y : X) (U U' : ADCP.General.Mask J F L),
+      (∀ ν ∈ self.query Y, U ν = U' ν) → self.color Y U = self.color Y U'
+constructor:
+  ADCP.General.Policy.mk {F J X : Type} [Field F] {L L' : ℕ} (color : X → ADCP.General.Mask J F L → Fin L')
+    (query : X → Finset J)
+    (localize : ∀ (Y : X) (U U' : ADCP.General.Mask J F L), (∀ ν ∈ query Y, U ν = U' ν) → color Y U = color Y U') :
+    ADCP.General.Policy F J X L L'
+def SimpleGraph.boxProd.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → SimpleGraph α → SimpleGraph β → SimpleGraph (α × β) :=
+fun {α} {β} G H => { Adj := fun x y => G.Adj x.1 y.1 ∧ x.2 = y.2 ∨ H.Adj x.2 y.2 ∧ x.1 = y.1, symm := ⋯, loopless := ⋯ }
+def ADCP.boxPower : {V : Type} → SimpleGraph V → (n : ℕ) → SimpleGraph (ADCP.BoxVertex V n) :=
+fun {V} G x => Nat.brecOn x (ADCP.boxPower._f G)
+ADCP.Power.power_adj_iff {V : Type} (G : SimpleGraph V) (n : ℕ) (x y : ADCP.Power.Vec V n) :
+  (ADCP.boxPower G n).Adj ((ADCP.Power.vecEquiv n) x) ((ADCP.Power.vecEquiv n) y) ↔ ADCP.Power.Adj G x y
+ADCP.Power.dominationNumber_boxPower {V : Type} (G : SimpleGraph V) [Fintype V] (n : ℕ) :
+  ADCP.dominationNumber (ADCP.boxPower G n) = ADCP.Power.gamma G n
+'IndependentReview.fixed_graph_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem IndependentReview.fully_explicit.{u_1} : ∀ {W : Type u_1} [inst : Fintype W] [Nonempty W] (G : SimpleGraph W)
+  (ε : ℝ),
+  0 < ε →
+    ∃ N,
+      ∀ n ≥ N,
+        |(1 + ↑n * (2 * ↑G.edgeSet.ncard / ↑(Fintype.card W))) * ↑(minimum G n) / ↑(Fintype.card W) ^ n - 1| < ε :=
+fun {W} [Fintype W] [Nonempty W] G ε hε =>
+  let H := SimpleGraph.comap (⇑(Fintype.equivFin W).symm) G;
+  let e := SimpleGraph.Iso.comap (Fintype.equivFin W).symm G;
+  let x := Nonempty.intro ⟨0, Fintype.card_pos⟩;
+  have hE := Nat.card_congr e.mapEdgeSet;
+  have hD := fun n =>
+    Eq.trans (IsLeast.unique (isLeast_card H n) (min_spec n))
+      (le_antisymm (min_le_of_iso e.symm n) (min_le_of_iso e n));
+  have hd := Metric.tendsto_atTop.mp (ADCP.adcp_explicit H) ε hε;
+  Eq.mp
+    (congrArg Exists
+      (funext fun N =>
+        forall_congr fun n =>
+          implies_congr (Eq.refl (n ≥ N))
+            (congrFun'
+              (congrArg LT.lt
+                (congrFun'
+                  (congrArg dist
+                    (congr
+                      (congrArg HDiv.hDiv
+                        (congr
+                          (congrArg HMul.hMul
+                            (congrArg (HAdd.hAdd 1)
+                              (congrArg (HMul.hMul ↑n)
+                                (congr (congrArg HDiv.hDiv (congrArg (HMul.hMul 2) (congrArg Nat.cast hE)))
+                                  (congrArg Nat.cast (Fintype.card_fin (Fintype.card W)))))))
+                          (congrArg Nat.cast ((fun n => hD n) n))))
+                      (congrFun' (congrArg HPow.hPow (congrArg Nat.cast (Fintype.card_fin (Fintype.card W)))) n)))
+                  1))
+              ε)))
+    hd
+'IndependentReview.fully_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+root=ADCP.adcp_explicit visited=38820 remaining=0 own=881 ownThms=660 modules=79
+axioms=#[Quot.sound, Classical.choice, propext] unsafe=#[] missing=#[]
+modules=#[General, ADCP.Foundation.Blocks, ADCP.Foundation.Graph, ADCP.Foundation.Independence, ADCP.Packing.Bound, ADCP.Packing.Drift, ADCP.Packing.History, ADCP.Packing.Neighbors, ADCP.Packing.Process, ADCP.Packing.Schedule, ADCP.Packing.System, General.Actions.Batch, General.Actions.Cost, General.Actions.Interface, General.Actions.Movement, General.Actions.Parameters, General.Actions.Recode, General.Backup.Mean, General.Backup.MeanDegree, General.Backup.Rate, General.Backup.Spread, General.Backup.Tests, General.Counting.Loss, General.Counting.LossDuplicates, General.Counting.LossMarks, General.Counting.Record, General.Counting.RecordBase, General.Counting.RecordCount, General.Counting.RecordDecode, General.Counting.RecordRecover, General.Counting.RecordShort, General.Geometry.Pairs, General.Geometry.Stars, General.Geometry.StarsCount, General.Geometry.StarsJoint, General.Geometry.StarsMate, General.Matching.Average, General.Matching.Base, General.Matching.Web, General.Matching.WebCost, General.Matching.WebMean, General.Matching.WebPacking, General.Matching.WebPick, General.Matching.WebSystem, General.Policy.Aggregate, General.Policy.Captured, General.Policy.Expense, General.Policy.Freeze, General.Policy.Matchings, General.Policy.Queries, General.Policy.QueriesPolicy, General.Policy.QueriesRecord, General.Policy.Rules, General.Policy.Selection, General.Policy.Supply, General.Powers.Graph, General.Powers.IterStep, General.Powers.Iteration, General.Powers.Lift, General.Powers.LiftBase, General.Powers.LiftLaw, General.Primary.Gate, General.Primary.MeanDegree, General.Primary.Rate, General.Primary.Tests, General.Probability.Realize, General.Probability.RealizeBase, General.Probability.RealizeField, General.Probability.Spread, General.Probability.Tests, General.Probability.Variance, Power.Foundation.Basic, Power.Foundation.Count, Power.Foundation.Lower, Power.Foundation.Prefixes, Power.Foundation.Product, Power.Foundation.Recursive, Power.Foundation.Repair, Power.Foundation.Update]
+ownTheorems=#[ADCP.adcp, ADCP.adcp_explicit, ADCP.averageDegree_eq_mean, ADCP.dominationNumber_eq_of_iso, ADCP.dominationNumber_le, ADCP.dominationNumber_spec, ADCP.instFiniteBoxVertex, ADCP.isDominatingSet_iff, ADCP.Blocks.expect_eval, ADCP.Blocks.split_symm_coord, ADCP.General.adcp_of_supply, ADCP.General.backupCost_nonneg, ADCP.General.backupPointRate_le_one, ADCP.General.backupPointRate_pos, ADCP.General.backupPoint_bias, ADCP.General.backupRate_eq, ADCP.General.backupRate_le_one, ADCP.General.backupRate_pos, ADCP.General.batch_supply, ADCP.General.exists_coins, ADCP.General.exists_encode, ADCP.General.exists_frame, ADCP.General.exists_palettes, ADCP.General.exists_rows, ADCP.General.expense_large, ADCP.General.fee_pos, ADCP.General.fix_seed, ADCP.General.frame_of_card_lt, ADCP.General.input_card, ADCP.General.le_backupWidth, ADCP.General.markRate_lt_one, ADCP.General.markRate_mul_ratio, ADCP.General.markRate_pos, ADCP.General.one_sub_ratio, ADCP.General.prefix_of_supply, ADCP.General.ratio_lt_one, ADCP.General.ratio_pos, ADCP.General.rows_sub_one_pos, ADCP.General.supply, ADCP.IsDominatingSet.map, ADCP.Packing.choose_horizon, ADCP.Packing.finite_growth, ADCP.Packing.target_bounds, ADCP.Packing.target_sum, ADCP.Palette.expect_mul_of_disjoint, ADCP.Palette.expect_prod_blocks, ADCP.Power.adcp_of_prefix, ADCP.Power.card_neighbors, ADCP.Power.card_vec, ADCP.Power.density_eq, ADCP.Power.density_lower, ADCP.Power.density_lower_bound, ADCP.Power.density_zero_average, ADCP.Power.dominationNumber_boxPower, ADCP.Power.fraction_bound_of_prefix, ADCP.Power.fraction_le_one, ADCP.Power.fraction_nonneg, ADCP.Power.gamma_le, ADCP.Power.gamma_lower, ADCP.Power.gamma_spec, ADCP.Power.meanU_le_degree, ADCP.Power.mean_neighbors, ADCP.Power.missing_eq, ADCP.Power.power_adj_iff, ADCP.Power.prefix_lengths, ADCP.Power.prefix_recurrence, ADCP.Power.repair_count, ADCP.averageDegree._proof_1, ADCP.averageDegree.eq_1, ADCP.instFiniteBoxVertex._proof_1, ADCP.instFiniteBoxVertex._proof_2, ADCP.isDominatingSet_iff._simp_1_2, ADCP.isDominatingSet_iff._simp_1_3, ADCP.isDominatingSet_iff._simp_1_4, ADCP.isDominatingSet_iff._simp_1_5, ADCP.isDominatingSet_iff._simp_1_6, ADCP.normalizedDominationDensity._proof_1, ADCP.normalizedDominationDensity.eq_1, _private.General.Backup.Rate.0.ADCP.General.prob_product_le_one, _private.General.Matching.Average.0.ADCP.General.cost_cap, _private.General.Matching.Average.0.ADCP.General.discard, _private.General.Policy.Expense.0.ADCP.General.fixed_expenses, _private.General.Powers.Graph.0.ADCP.General.dyadic, _private.General.Probability.Realize.0.ADCP.General.reserve_probability, _private.Power.Foundation.Lower.0.ADCP.Power.ball_weight_le, _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom, _private.Power.Foundation.Lower.0.ADCP.Power.cover_weight_le, _private.Power.Foundation.Lower.0.ADCP.Power.denom_pos, _private.Power.Foundation.Product.0.ADCP.Power.adj_succ_iff, _private.Power.Foundation.Repair.0.ADCP.Power.append_adj_left, _private.Power.Foundation.Repair.0.ADCP.Power.append_touch_right, _private.Power.Foundation.Repair.0.ADCP.Power.repair_color, ADCP.Blocks.coord._proof_1, ADCP.General.Frame.address_mul, ADCP.General.Frame.away_card, ADCP.General.Frame.axis_add, ADCP.General.Frame.axis_identify, ADCP.General.Frame.axis_identify_pair, ADCP.General.Frame.axis_injective, ADCP.General.Frame.axis_inter, ADCP.General.Frame.axis_inter_pair, ADCP.General.Frame.axis_neg, ADCP.General.Frame.axis_of_ne, ADCP.General.Frame.axis_same, ADCP.General.Frame.axis_sub, ADCP.General.Frame.axis_zero, ADCP.General.Frame.backupCheck_injOn, ADCP.General.Frame.backupCheck_slide, ADCP.General.Frame.backupLineCheck_injOn, ADCP.General.Frame.backupLineTests_iff, ADCP.General.Frame.backupLine_sparse, ADCP.General.Frame.backupMark_eq_iff, ADCP.General.Frame.backupMark_mate, ADCP.General.Frame.backupMark_shade_inj, ADCP.General.Frame.backupMark_slide, ADCP.General.Frame.backupPointTests_iff, ADCP.General.Frame.backupPoint_sparse, ADCP.General.Frame.backup_lineCost_le, ADCP.General.Frame.backup_pointCost_le, ADCP.General.Frame.block_mul, ADCP.General.Frame.capture_eq_block, ADCP.General.Frame.capture_injective, ADCP.General.Frame.capture_line, ADCP.General.Frame.capture_mem_query, ADCP.General.Frame.capture_shade_inj, ADCP.General.Frame.capture_slide, ADCP.General.Frame.capture_slide_injective, ADCP.General.Frame.capture_target_injective, ADCP.General.Frame.captured, ADCP.General.Frame.card_backup_checks, ADCP.General.Frame.card_backup_line_checks, ADCP.General.Frame.card_backup_line_marks, ADCP.General.Frame.card_backup_marks, ADCP.General.Frame.card_irregular_line_le, ADCP.General.Frame.card_irregular_line_le_dirs, ADCP.General.Frame.card_irregular_target_le, ADCP.General.Frame.card_query_le, ADCP.General.Frame.center_add_axis, ADCP.General.Frame.center_add_axis_injective, ADCP.General.Frame.center_center, ADCP.General.Frame.center_injective, ADCP.General.Frame.choose_both, ADCP.General.Frame.decode_first, ADCP.General.Frame.decode_next, ADCP.General.Frame.decode_proposed, ADCP.General.Frame.decoded_card, ADCP.General.Frame.decoded_pair, ADCP.General.Frame.decoded_sum, ADCP.General.Frame.decoded_unique, ADCP.General.Frame.dirAt_add, ADCP.General.Frame.dirAt_offset, ADCP.General.Frame.dist_add_axis_left, ADCP.General.Frame.dist_ne_zero, ADCP.General.Frame.duo_inj, ADCP.General.Frame.duo_sorted, ADCP.General.Frame.duplicateTotal, ADCP.General.Frame.emb_ne_zero, ADCP.General.Frame.eq_add_axis_of_center_eq, ADCP.General.Frame.expect_backupLineTests, ADCP.General.Frame.expect_backupPointTests, ADCP.General.Frame.expect_card_query_le, ADCP.General.Frame.expect_duplicates_at_le, ADCP.General.Frame.expect_duplicates_le, ADCP.General.Frame.expect_label, ADCP.General.Frame.expect_label_mem, ADCP.General.Frame.expect_label_of_offset, ADCP.General.Frame.expect_loss_eq, ADCP.General.Frame.expect_loss_le, ADCP.General.Frame.expect_outside_palette, ADCP.General.Frame.expect_queryCost_le, ADCP.General.Frame.expect_same_row, ADCP.General.Frame.expect_singleMark, ADCP.General.Frame.expect_sx, ADCP.General.Frame.expect_sx_zero, ADCP.General.Frame.expect_trial_mark, ADCP.General.Frame.expect_trial_marks, ADCP.General.Frame.expect_trial_pair, ADCP.General.Frame.firstChance_le, ADCP.General.Frame.firstChance_pos, ADCP.General.Frame.firstLineCost, ADCP.General.Frame.firstLineTests_card, ADCP.General.Frame.firstLineTests_iff, ADCP.General.Frame.firstLineTests_mean, ADCP.General.Frame.firstLineTests_sparse, ADCP.General.Frame.firstLine_line, ADCP.General.Frame.firstPointCost, ADCP.General.Frame.firstPointTests_card, ADCP.General.Frame.firstPointTests_iff, ADCP.General.Frame.firstPointTests_mean, ADCP.General.Frame.firstPointTests_sparse, ADCP.General.Frame.firstRate_le, ADCP.General.Frame.firstRate_pos, ADCP.General.Frame.firstRound, ADCP.General.Frame.freeze, ADCP.General.Frame.hit_inj, ADCP.General.Frame.incidence, ADCP.General.Frame.ind_of_ite, ADCP.General.Frame.inj, ADCP.General.Frame.joint_add_axis_injective, ADCP.General.Frame.joint_add_axis_left, ADCP.General.Frame.joint_center_left, ADCP.General.Frame.joint_comm, ADCP.General.Frame.joint_eq_add, ADCP.General.Frame.joint_eq_iff, ADCP.General.Frame.joint_left_inj, ADCP.General.Frame.joint_mate_eq_iff, ADCP.General.Frame.joint_mate_mate, ADCP.General.Frame.joint_ne_center, ADCP.General.Frame.joint_right_inj, ADCP.General.Frame.joint_right_mem, ADCP.General.Frame.joint_target_injective, ADCP.General.Frame.label_add_axis, ADCP.General.Frame.label_add_axis_dist, ADCP.General.Frame.label_add_axis_eq_iff, ADCP.General.Frame.label_add_axis_injective, ADCP.General.Frame.label_add_axis_same, ADCP.General.Frame.label_center, ADCP.General.Frame.label_injective, ADCP.General.Frame.lineAverage, ADCP.General.Frame.line_cross, ADCP.General.Frame.line_hit_congr, ADCP.General.Frame.line_line, ADCP.General.Frame.line_slide, ADCP.General.Frame.lossTotal, ADCP.General.Frame.loss_nonneg, ADCP.General.Frame.markedDir_spec, ADCP.General.Frame.mate_fst_ne, ADCP.General.Frame.mate_mate, ADCP.General.Frame.mate_ne, ADCP.General.Frame.mem_away, ADCP.General.Frame.mem_pairs, ADCP.General.Frame.moves_act, ADCP.General.Frame.needed_proposed, ADCP.General.Frame.nextLine_line, ADCP.General.Frame.offSum_eq_sub, ADCP.General.Frame.offSum_hit, ADCP.General.Frame.outside, ADCP.General.Frame.paint_congr, ADCP.General.Frame.part_add, ADCP.General.Frame.part_unit, ADCP.General.Frame.pass_first, ADCP.General.Frame.pass_first_pairs, ADCP.General.Frame.pass_next, ADCP.General.Frame.permitted_le_records, ADCP.General.Frame.phase_ne_zero, ADCP.General.Frame.pick_backup_congr, ADCP.General.Frame.pointAverage, ADCP.General.Frame.policy_record_bound, ADCP.General.Frame.probe_coat, ADCP.General.Frame.probe_proposed, ADCP.General.Frame.probe_short, ADCP.General.Frame.proposed_hit, ADCP.General.Frame.record_bound, ADCP.General.Frame.recorded_mem, ADCP.General.Frame.recorded_of_loss_lt_one, ADCP.General.Frame.records_le_reports, ADCP.General.Frame.recover, ADCP.General.Frame.recover_act, ADCP.General.Frame.reports_le_outcomes, ADCP.General.Frame.sameRow_card, ADCP.General.Frame.selected_unique, ADCP.General.Frame.slide_injective, ADCP.General.Frame.slide_of_line_eq, ADCP.General.Frame.slide_zero, ADCP.General.Frame.slope_injective, ADCP.General.Frame.slope_mate_mul, ADCP.General.Frame.slope_mate_sub, ADCP.General.Frame.slope_sub_ne_zero, ADCP.General.Frame.smul_mate, ADCP.General.Frame.solo_inj, ADCP.General.Frame.sorted_inj, ADCP.General.Frame.sorted_mem, ADCP.General.Frame.state_ge, ADCP.General.Frame.sum_hit, ADCP.General.Frame.sum_ind_card, ADCP.General.Frame.sum_ind_mem, ADCP.General.Frame.sx_add, ADCP.General.Frame.sx_add_axis, ADCP.General.Frame.sx_axis, ADCP.General.Frame.sx_center, ADCP.General.Frame.sx_joint, ADCP.General.Frame.sx_single, ADCP.General.Frame.sx_sub, ADCP.General.Frame.sy_add, ADCP.General.Frame.sy_add_axis, ADCP.General.Frame.sy_axis, ADCP.General.Frame.sy_center, ADCP.General.Frame.sy_joint, ADCP.General.Frame.sy_single, ADCP.General.Frame.sy_sub, ADCP.General.Frame.total_update, ADCP.General.Frame.web_root, ADCP.General.Labels.block_law, ADCP.General.Labels.capacity_pos, ADCP.General.Labels.card_recodeSet, ADCP.General.Labels.change_block, ADCP.General.Labels.exceptions_mean, ADCP.General.Labels.expect_state_table, ADCP.General.Labels.good_of_target, ADCP.General.Labels.initial, ADCP.General.Labels.mem_expand, ADCP.General.Labels.mem_recodeSet, ADCP.General.Labels.mem_seen, ADCP.General.Labels.outcomes_le, ADCP.General.Labels.parameters, ADCP.General.Labels.pick_seed, ADCP.General.Labels.powers_large, ADCP.General.Labels.realize_offer, ADCP.General.Labels.recodeSet_equal, ADCP.General.Labels.recodeSet_law, ADCP.General.Labels.reduction_of_step, ADCP.General.Labels.seen_pad, ADCP.General.Labels.step_of_supply, ADCP.General.Labels.targets, ADCP.General.Labels.translate_here, ADCP.General.Labels.translate_there, ADCP.General.Labels.weight_le_capacity, ADCP.General.Labels.weight_le_degree, ADCP.General.Labels.weight_le_joint, ADCP.General.Labels.weight_pad, ADCP.General.Labels.weight_pad_lt, ADCP.General.Moves.spec, ADCP.General.Policy.localize, ADCP.General.Spread.cover, ADCP.General.Spread.empty, ADCP.General.Spread.neighbors, ADCP.General.Spread.one, ADCP.General.Spread.union, ADCP.General.Tests.costBound, ADCP.General.Tests.costFactor_nonneg, ADCP.General.Tests.expect_count_sq, ADCP.General.Tests.expect_holds, ADCP.General.Tests.expect_samples, ADCP.General.Tests.ind_and, ADCP.General.Tests.ind_iff, ADCP.General.Tests.ind_le, ADCP.General.Tests.ind_nonneg, ADCP.General.Tests.ind_not, ADCP.General.Tests.independent, ADCP.General.Tests.mean_not, ADCP.General.Tests.sparse_bound, ADCP.General.Web.card_fiber, ADCP.General.Web.card_line_offers, ADCP.General.Web.card_live_le, ADCP.General.Web.card_offer, ADCP.General.Web.card_pins, ADCP.General.Web.card_point_offers, ADCP.General.Web.card_roots, ADCP.General.Web.card_unmatched_le, ADCP.General.Web.card_vertices, ADCP.General.Web.card_vertices_le, ADCP.General.Web.choose_packing, ADCP.General.Web.choose_packing_mean, ADCP.General.Web.choose_packing_of_err, ADCP.General.Web.cross, ADCP.General.Web.deg_line, ADCP.General.Web.deg_point, ADCP.General.Web.degree_le, ADCP.General.Web.err_eq, ADCP.General.Web.expect_card_deps_le, ADCP.General.Web.expect_err_eq, ADCP.General.Web.expect_err_le, ADCP.General.Web.fixed, ADCP.General.Web.inj, ADCP.General.Web.inl_mem_live, ADCP.General.Web.inl_mem_pins, ADCP.General.Web.inl_mem_play, ADCP.General.Web.inl_mem_vertices, ADCP.General.Web.inr_mem_live, ADCP.General.Web.inr_mem_pins, ADCP.General.Web.inr_mem_vertices, ADCP.General.Web.linear_pins, ADCP.General.Web.mem_active, ADCP.General.Web.mem_potential, ADCP.General.Web.onto, ADCP.General.Web.pick_congr, ADCP.General.Web.pick_eq_some_iff, ADCP.General.Web.pick_inj, ADCP.General.Web.pick_some_spec, ADCP.General.Web.pins_subset, ADCP.General.Web.pins_subset_live_iff, ADCP.General.Web.same, ADCP.General.Web.sum_live, ADCP.General.Web.sum_root, ADCP.General.Web.sum_root_shades, ADCP.General.Web.sum_vertices, ADCP.General.Web.unmatched_mean_le, ADCP.General.backupPointRate.eq_1, ADCP.General.backupPoint_bias._proof_1_1, ADCP.General.backupRate.eq_1, ADCP.General.backupRate_eq._proof_1_1, ADCP.General.backupRate_eq._proof_1_2, ADCP.General.batch_supply._proof_1_1, ADCP.General.batch_supply._proof_1_2, ADCP.General.batch_supply._proof_1_3, ADCP.General.batch_supply._proof_1_6, ADCP.General.debit.eq_1, ADCP.General.envMean._proof_1, ADCP.General.exists_coins._proof_1_1, ADCP.General.exists_coins._proof_1_2, ADCP.General.exists_frame._proof_1_1, ADCP.General.expense_large._proof_1_1, ADCP.General.fee._proof_1, ADCP.General.fee._proof_2, ADCP.General.flags.eq_1, ADCP.General.input_card._simp_1_1, ADCP.General.markRate.eq_1, ADCP.General.prefix_of_supply._proof_1_1, ADCP.General.prefix_of_supply._proof_1_2, ADCP.General.queryCost._proof_1, ADCP.General.ratio.eq_1, ADCP.General.rows_sub_one_pos._proof_1_1, ADCP.Packing.System.avg_add, ADCP.Packing.System.avg_const, ADCP.Packing.System.avg_le, ADCP.Packing.System.avg_mul, ADCP.Packing.System.avg_nonneg, ADCP.Packing.System.avg_succ, ADCP.Packing.System.avg_zero, ADCP.Packing.System.card_neighbors, ADCP.Packing.System.card_neighbors_le, ADCP.Packing.System.choice_congr, ADCP.Packing.System.choice_eq_some_iff, ADCP.Packing.System.cumulative, ADCP.Packing.System.deg_le, ADCP.Packing.System.deg_step_add_hits, ADCP.Packing.System.degree, ADCP.Packing.System.degree_defect, ADCP.Packing.System.deps_endpoint_subset, ADCP.Packing.System.deps_tail_subset, ADCP.Packing.System.energy_estimate, ADCP.Packing.System.err_step, ADCP.Packing.System.error_step, ADCP.Packing.System.expect_card_deps_le, ADCP.Packing.System.hits_le, ADCP.Packing.System.incident_disjoint, ADCP.Packing.System.linear, ADCP.Packing.System.mem_active, ADCP.Packing.System.mem_deps_self, ADCP.Packing.System.mem_inc, ADCP.Packing.System.mem_neighbors_symm, ADCP.Packing.System.mem_play_iff, ADCP.Packing.System.mem_play_iff_choice_none, ADCP.Packing.System.mem_step_iff_not_inc, ADCP.Packing.System.neighbors_subset, ADCP.Packing.System.picked_subset_active, ADCP.Packing.System.play_choice_congr, ADCP.Packing.System.play_eq_sdiff, ADCP.Packing.System.play_subset, ADCP.Packing.System.pop_antitone, ADCP.Packing.System.pop_bound, ADCP.Packing.System.pop_decrement, ADCP.Packing.System.pop_step, ADCP.Packing.System.small_population, ADCP.Packing.System.step_subset, ADCP.Packing.System.sum_hits, ADCP.Packing.System.sum_hits_le, ADCP.Packing.System.sum_neighbors, ADCP.Packing.System.sum_step_card, ADCP.Packing.System.uniform, ADCP.Packing.errorFactor._proof_1, ADCP.Packing.errorFactor._proof_2, ADCP.Packing.target.eq_2, ADCP.Packing.target_bounds._proof_1_1, ADCP.Packing.target_sum._proof_1_1, ADCP.Packing.target_sum._proof_1_2, ADCP.Power.Lift.adj_update, ADCP.Power.density.eq_1, ADCP.Power.fraction.eq_1, ADCP.Power.fraction_bound_of_prefix._proof_1_1, ADCP.Power.fraction_bound_of_prefix._proof_1_2, ADCP.Power.fraction_bound_of_prefix._proof_1_3, ADCP.Power.gamma._proof_1, ADCP.Power.graph._proof_1, ADCP.Power.graph._proof_2, ADCP.Power.meanU._proof_1, ADCP.Power.meanU.eq_1, ADCP.Power.missing.eq_1, ADCP.Power.missing_eq._simp_1_5, ADCP.Power.power_adj_iff._simp_1_5, ADCP.Power.prefix_lengths._proof_1_1, ADCP.Power.prefix_lengths._proof_1_2, ADCP.Power.prefix_lengths._proof_1_3, ADCP.Power.prefix_lengths._proof_1_4, ADCP.Power.prefix_lengths._proof_1_5, ADCP.Power.prefix_lengths._proof_1_6, ADCP.Power.prefix_lengths._proof_1_7, _private.ADCP.Foundation.Independence.0.ADCP.Palette.exchange._proof_1, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.decrement_sq, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.err_step_le, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.linear_term, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.pair_charge, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_hits_sq_le, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_square, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.vertex_step, _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_deps_cons_le, _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_newest, _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step, _private.General.Backup.Mean.0.ADCP.General.Frame.missing_mean, _private.General.Backup.Tests.0.ADCP.General.Frame.forall_erase_iff, _private.General.Counting.LossDuplicates.0.ADCP.General.Frame.expect_needed_pair_le, _private.General.Geometry.StarsCount.0.ADCP.General.Frame.expect_by_translation, _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements, _private.General.Matching.WebPacking.0.ADCP.General.Web.err_cap_le, _private.General.Matching.WebSystem.0.ADCP.General.Web.shared_pins_eq, _private.General.Policy.Freeze.0.ADCP.General.Frame.subtract_cost, _private.General.Powers.IterStep.0.ADCP.General.Labels.pad_le, _private.General.Powers.Iteration.0.ADCP.General.Labels.final_lift, _private.General.Powers.Iteration.0.ADCP.General.Labels.iterate, _private.General.Powers.Iteration.0.ADCP.General.Labels.reserve_pos, _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target, _private.General.Powers.Lift.0.ADCP.General.Labels.mem_outcomes, _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom._proof_1_1, _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom._proof_1_2, _private.Power.Foundation.Lower.0.ADCP.Power.cover_weight_le._simp_1_1, ADCP.General.Frame.address.eq_1, ADCP.General.Frame.away_card._proof_1_1, ADCP.General.Frame.backupCheck.eq_1, ADCP.General.Frame.backupLineTests.eq_1, ADCP.General.Frame.backupLineTests_iff._simp_1_2, ADCP.General.Frame.backupLineTests_iff._simp_1_3, ADCP.General.Frame.backupLineTests_iff._simp_1_7, ADCP.General.Frame.backupPointTests_iff._simp_1_2, ADCP.General.Frame.backupPointTests_iff._simp_1_3, ADCP.General.Frame.backupPointTests_iff._simp_1_4, ADCP.General.Frame.block.eq_1, ADCP.General.Frame.card_backup_marks._simp_1_1, ADCP.General.Frame.card_backup_marks._simp_1_2, ADCP.General.Frame.card_backup_marks._simp_1_3, ADCP.General.Frame.card_backup_marks._simp_1_4, ADCP.General.Frame.center.eq_1, ADCP.General.Frame.center_add_axis._abel_1_2, ADCP.General.Frame.dist.eq_1, ADCP.General.Frame.eq_add_axis_of_center_eq._abel_1_1, ADCP.General.Frame.expect_label_of_offset._simp_1_1, ADCP.General.Frame.expect_outside_palette._simp_1_1, ADCP.General.Frame.expect_outside_palette._simp_1_2, ADCP.General.Frame.expect_same_row._simp_1_1, ADCP.General.Frame.expect_trial_mark._simp_1_1, ADCP.General.Frame.expect_trial_mark._simp_1_2, ADCP.General.Frame.expect_trial_marks._simp_1_1, ADCP.General.Frame.expect_trial_pair._simp_1_1, ADCP.General.Frame.expect_trial_pair._simp_1_2, ADCP.General.Frame.expect_trial_pair._simp_1_3, ADCP.General.Frame.firstLine.congr_simp, ADCP.General.Frame.firstLineCost._proof_1_1, ADCP.General.Frame.firstLineCost._proof_1_2, ADCP.General.Frame.firstLineTests_iff._simp_1_1, ADCP.General.Frame.firstLineTests_iff._simp_1_2, ADCP.General.Frame.firstLineTests_sparse._proof_1_1, ADCP.General.Frame.firstLine_line._simp_1, ADCP.General.Frame.firstPointCost._proof_1_5, ADCP.General.Frame.firstPointCost._simp_1_1, ADCP.General.Frame.firstPointCost._simp_1_2, ADCP.General.Frame.firstPointCost._simp_1_3, ADCP.General.Frame.firstPointCost._simp_1_4, ADCP.General.Frame.firstPointTests_iff._simp_1_2, ADCP.General.Frame.firstPointTests_sparse._proof_1_1, ADCP.General.Frame.firstRound._proof_1_1, ADCP.General.Frame.freeze._simp_1_1, ADCP.General.Frame.goodHistories._proof_1, ADCP.General.Frame.hit_inj._simp_1_2, ADCP.General.Frame.incidence._simp_1_1, ADCP.General.Frame.incidence._simp_1_2, ADCP.General.Frame.incidence._simp_1_3, ADCP.General.Frame.incidence._simp_1_4, ADCP.General.Frame.incidence._simp_1_5, ADCP.General.Frame.joint.eq_1, ADCP.General.Frame.label.eq_1, ADCP.General.Frame.markedDir.eq_1, ADCP.General.Frame.mate_mate._simp_1_2, ADCP.General.Frame.moves._proof_1, ADCP.General.Frame.needed.congr_simp, ADCP.General.Frame.nextLine_line._simp_1, ADCP.General.Frame.offSum_hit._abel_1_1, ADCP.General.Frame.part_add._simp_1_2, ADCP.General.Frame.pick_backup_congr._simp_1_1, ADCP.General.Frame.policy._proof_1, ADCP.General.Frame.probe_short._abel_1_1, ADCP.General.Frame.reports_le_outcomes._simp_1_1, ADCP.General.Frame.reports_le_outcomes._simp_1_3, ADCP.General.Frame.reports_le_outcomes._simp_1_4, ADCP.General.Frame.selected.congr_simp, ADCP.General.Frame.sorted_inj._proof_1_1, ADCP.General.Frame.sorted_inj._proof_1_2, ADCP.General.Frame.sorted_inj._proof_1_3, ADCP.General.Frame.sorted_inj._proof_1_4, ADCP.General.Frame.total_update._simp_1_2, ADCP.General.Frame.web._proof_1, ADCP.General.Labels.capacity.eq_1, ADCP.General.Labels.change_block._abel_1_1, ADCP.General.Labels.mem_recodeSet._simp_1_2, ADCP.General.Labels.mem_recodeSet._simp_1_3, ADCP.General.Labels.mem_recodeSet._simp_1_4, ADCP.General.Labels.mem_seen._simp_1_2, ADCP.General.Labels.mem_seen._simp_1_3, ADCP.General.Labels.translate._proof_1, ADCP.General.Labels.translate._proof_2, ADCP.General.Labels.weight._proof_1, ADCP.General.Labels.weight.eq_1, ADCP.General.Tests.costBound._proof_1_1, ADCP.General.Tests.costFactor._proof_1, ADCP.General.Tests.expect_samples._simp_1_1, ADCP.General.Tests.expect_samples._simp_1_2, ADCP.General.Tests.ind.eq_1, ADCP.General.Tests.sparse_bound._simp_1_1, ADCP.General.Tests.sparse_bound._simp_1_2, ADCP.General.Web.card_line_offers._simp_1_1, ADCP.General.Web.card_point_offers._simp_1_1, ADCP.General.Web.deg_line._simp_1_1, ADCP.General.Web.deg_point._simp_1_1, ADCP.General.Web.expect_err_eq._simp_1_1, ADCP.General.Web.inl_mem_pins._simp_1, ADCP.General.Web.inl_mem_pins._simp_1_2, ADCP.General.Web.inl_mem_vertices._simp_1, ADCP.General.Web.inr_mem_pins._simp_1, ADCP.General.Web.inr_mem_vertices._simp_1, ADCP.General.Web.live.eq_1, ADCP.General.Web.mem_potential._simp_1, ADCP.General.Web.pick.eq_1, ADCP.General.Web.pins.eq_1, ADCP.General.Web.system._proof_1, ADCP.Packing.System.avg._proof_1, ADCP.Packing.System.choice.eq_2, ADCP.Packing.System.deg.eq_1, ADCP.Packing.System.deps.eq_2, ADCP.Packing.System.err.eq_1, ADCP.Packing.System.expect_card_deps_le._simp_1_4, ADCP.Packing.System.hits.eq_1, ADCP.Packing.System.hits_le._simp_1_2, ADCP.Packing.System.hits_le._simp_1_3, ADCP.Packing.System.hits_le._simp_1_4, ADCP.Packing.System.mem_active._simp_1, ADCP.Packing.System.mem_inc._simp_1, ADCP.Packing.System.mem_step_iff_not_inc._simp_1_1, ADCP.Packing.System.neighbors.eq_1, ADCP.Packing.System.picked._proof_1, ADCP.Packing.System.picked.eq_2, ADCP.Packing.System.play._proof_1, ADCP.Packing.System.play.eq_1, ADCP.Packing.System.play.eq_2, ADCP.Packing.System.play_choice_congr._simp_1_4, ADCP.Packing.System.play_eq_sdiff._simp_1_5, ADCP.Packing.System.play_eq_sdiff._simp_1_6, ADCP.Packing.System.play_eq_sdiff._simp_1_7, ADCP.Packing.System.pop_step._simp_1_2, ADCP.Packing.System.pop_step._simp_1_3, ADCP.Packing.System.step.eq_1, ADCP.Packing.System.sum_hits._simp_1_1, _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_square._simp_1_1, _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_deps_cons_le._simp_1_4, _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._proof_1_4, _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._proof_1_5, _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._simp_1_2, _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._simp_1_3, _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements._abel_1_1, _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements._abel_1_2, _private.General.Powers.IterStep.0.ADCP.General.Labels.pad_le._proof_1_1, _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target._proof_1_1, _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target._proof_1_2]
+dep ADCP.Foundation.Graph ADCP.BoxVertex
+dep ADCP.Foundation.Graph ADCP.IsDominatingSet
+dep General ADCP.adcp
+dep General ADCP.adcp_explicit
+dep ADCP.Foundation.Graph ADCP.averageDegree
+dep ADCP.Foundation.Graph ADCP.averageDegree_eq_mean
+dep ADCP.Foundation.Graph ADCP.boxPower
+dep ADCP.Foundation.Graph ADCP.dominationNumber
+dep ADCP.Foundation.Graph ADCP.dominationNumber_eq_of_iso
+dep ADCP.Foundation.Graph ADCP.dominationNumber_le
+dep ADCP.Foundation.Graph ADCP.dominationNumber_spec
+dep ADCP.Foundation.Graph ADCP.instFiniteBoxVertex
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff
+dep ADCP.Foundation.Graph ADCP.normalizedDominationDensity
+dep ADCP.Foundation.Blocks ADCP.Blocks.coord
+dep ADCP.Foundation.Blocks ADCP.Blocks.expect_eval
+dep ADCP.Foundation.Blocks ADCP.Blocks.split
+dep ADCP.Foundation.Blocks ADCP.Blocks.split_symm_coord
+dep ADCP.Foundation.Graph ADCP.BoxVertex._f
+dep ADCP.Foundation.Graph ADCP.BoxVertex.match_1
+dep General.Actions.Batch ADCP.General.BatchSupply
+dep General.Matching.Base ADCP.General.Dir
+dep General.Actions.Interface ADCP.General.FiniteResult
+dep General.Policy.Rules ADCP.General.Flags
+dep General.Matching.Base ADCP.General.Frame
+dep General.Powers.LiftBase ADCP.General.Labels
+dep General.Actions.Interface ADCP.General.Mask
+dep General.Actions.Interface ADCP.General.Moves
+dep General.Matching.Base ADCP.General.Paint
+dep General.Matching.Base ADCP.General.Place
+dep General.Matching.Base ADCP.General.Plane
+dep General.Actions.Interface ADCP.General.Policy
+dep General.Actions.Batch ADCP.General.Ready
+dep General.Probability.Tests ADCP.General.Sample
+dep General.Matching.Base ADCP.General.Shade
+dep General.Probability.Spread ADCP.General.Spread
+dep General.Matching.Base ADCP.General.State
+dep General.Actions.Interface ADCP.General.Supply
+dep General.Probability.Tests ADCP.General.Tests
+dep General.Actions.Interface ADCP.General.Token
+dep General.Policy.Rules ADCP.General.Trial
+dep General.Matching.Web ADCP.General.Web
+dep General.Powers.Graph ADCP.General.adcp_of_supply
+dep General.Backup.Rate ADCP.General.backupCost
+dep General.Backup.Rate ADCP.General.backupCost_nonneg
+dep General.Backup.Rate ADCP.General.backupPointRate
+dep General.Backup.Rate ADCP.General.backupPointRate_le_one
+dep General.Backup.Rate ADCP.General.backupPointRate_pos
+dep General.Backup.Rate ADCP.General.backupPoint_bias
+dep General.Backup.Rate ADCP.General.backupRate
+dep General.Backup.Rate ADCP.General.backupRate_eq
+dep General.Backup.Rate ADCP.General.backupRate_le_one
+dep General.Backup.Rate ADCP.General.backupRate_pos
+dep General.Backup.Rate ADCP.General.backupWidth
+dep General.Policy.Supply ADCP.General.batch_supply
+dep General.Policy.Expense ADCP.General.debit
+dep General.Actions.Batch ADCP.General.envMean
+dep General.Probability.Realize ADCP.General.exists_coins
+dep General.Policy.Queries ADCP.General.exists_encode
+dep General.Probability.RealizeField ADCP.General.exists_frame
+dep General.Probability.Realize ADCP.General.exists_palettes
+dep General.Probability.RealizeField ADCP.General.exists_rows
+dep General.Actions.Interface ADCP.General.expected
+dep General.Policy.Expense ADCP.General.expense_large
+dep General.Policy.Expense ADCP.General.fee
+dep General.Policy.Expense ADCP.General.fee_pos
+dep General.Policy.Selection ADCP.General.fix_seed
+dep General.Policy.Rules ADCP.General.flags
+dep General.Probability.RealizeField ADCP.General.frame_of_card_lt
+dep General.Policy.Selection ADCP.General.input_card
+dep General.Backup.Rate ADCP.General.le_backupWidth
+dep General.Probability.RealizeBase ADCP.General.markRate
+dep General.Probability.RealizeBase ADCP.General.markRate_lt_one
+dep General.Probability.RealizeBase ADCP.General.markRate_mul_ratio
+dep General.Probability.RealizeBase ADCP.General.markRate_pos
+dep General.Probability.RealizeBase ADCP.General.one_sub_ratio
+dep General.Actions.Interface ADCP.General.outcomes
+dep General.Powers.Graph ADCP.General.prefix_of_supply
+dep General.Actions.Interface ADCP.General.queryCost
+dep General.Probability.RealizeBase ADCP.General.ratio
+dep General.Probability.RealizeBase ADCP.General.ratio_lt_one
+dep General.Probability.RealizeBase ADCP.General.ratio_pos
+dep General.Probability.RealizeBase ADCP.General.rows_sub_one_pos
+dep General.Policy.Supply ADCP.General.supply
+dep General.Policy.Rules ADCP.General.table
+dep ADCP.Foundation.Graph ADCP.IsDominatingSet.map
+dep ADCP.Packing.System ADCP.Packing.System
+dep ADCP.Packing.Bound ADCP.Packing.choose_horizon
+dep ADCP.Packing.Bound ADCP.Packing.errorFactor
+dep ADCP.Packing.Schedule ADCP.Packing.finite_growth
+dep ADCP.Packing.Bound ADCP.Packing.margin
+dep ADCP.Packing.System ADCP.Packing.target
+dep ADCP.Packing.Schedule ADCP.Packing.target_bounds
+dep ADCP.Packing.Schedule ADCP.Packing.target_sum
+dep ADCP.Foundation.Independence ADCP.Palette.expect_mul_of_disjoint
+dep ADCP.Foundation.Independence ADCP.Palette.expect_prod_blocks
+dep ADCP.Foundation.Independence ADCP.Palette.reads
+dep Power.Foundation.Basic ADCP.Power.Adj
+dep Power.Foundation.Basic ADCP.Power.Dominates
+dep Power.Foundation.Basic ADCP.Power.GoodPrefix
+dep Power.Foundation.Basic ADCP.Power.PrefixSupply
+dep Power.Foundation.Basic ADCP.Power.Sees
+dep Power.Foundation.Basic ADCP.Power.Touch
+dep Power.Foundation.Basic ADCP.Power.Vec
+dep Power.Foundation.Recursive ADCP.Power.adcp_of_prefix
+dep Power.Foundation.Basic ADCP.Power.available
+dep Power.Foundation.Lower ADCP.Power.card_neighbors
+dep Power.Foundation.Basic ADCP.Power.card_vec
+dep Power.Foundation.Basic ADCP.Power.density
+dep Power.Foundation.Product ADCP.Power.density_eq
+dep Power.Foundation.Lower ADCP.Power.density_lower
+dep Power.Foundation.Lower ADCP.Power.density_lower_bound
+dep Power.Foundation.Recursive ADCP.Power.density_zero_average
+dep Power.Foundation.Product ADCP.Power.dominationNumber_boxPower
+dep Power.Foundation.Recursive ADCP.Power.fraction
+dep Power.Foundation.Recursive ADCP.Power.fraction_bound_of_prefix
+dep Power.Foundation.Recursive ADCP.Power.fraction_le_one
+dep Power.Foundation.Recursive ADCP.Power.fraction_nonneg
+dep Power.Foundation.Basic ADCP.Power.gamma
+dep Power.Foundation.Basic ADCP.Power.gamma_le
+dep Power.Foundation.Lower ADCP.Power.gamma_lower
+dep Power.Foundation.Basic ADCP.Power.gamma_spec
+dep Power.Foundation.Basic ADCP.Power.graph
+dep Power.Foundation.Basic ADCP.Power.meanU
+dep Power.Foundation.Count ADCP.Power.meanU_le_degree
+dep Power.Foundation.Lower ADCP.Power.mean_neighbors
+dep Power.Foundation.Basic ADCP.Power.missing
+dep Power.Foundation.Count ADCP.Power.missing_eq
+dep Power.Foundation.Product ADCP.Power.power_adj_iff
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths
+dep Power.Foundation.Recursive ADCP.Power.prefix_recurrence
+dep Power.Foundation.Repair ADCP.Power.repair_count
+dep Power.Foundation.Product ADCP.Power.vecEquiv
+dep Power.Foundation.Product ADCP.Power.vecIsoBoxPower
+dep ADCP.Foundation.Graph ADCP.averageDegree._proof_1
+dep ADCP.Foundation.Graph ADCP.averageDegree.eq_1
+dep ADCP.Foundation.Graph ADCP.boxPower._f
+dep ADCP.Foundation.Graph ADCP.instFiniteBoxVertex._proof_1
+dep ADCP.Foundation.Graph ADCP.instFiniteBoxVertex._proof_2
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff._simp_1_2
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff._simp_1_3
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff._simp_1_4
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff._simp_1_5
+dep ADCP.Foundation.Graph ADCP.isDominatingSet_iff._simp_1_6
+dep ADCP.Foundation.Graph ADCP.normalizedDominationDensity._proof_1
+dep Power.Foundation.Product ADCP.normalizedDominationDensity.eq_1
+dep ADCP.Foundation.Independence _private.ADCP.Foundation.Independence.0.ADCP.Palette.exchange
+dep General.Backup.Rate _private.General.Backup.Rate.0.ADCP.General.prob_product_le_one
+dep General.Matching.Average _private.General.Matching.Average.0.ADCP.General.cost_cap
+dep General.Matching.Average _private.General.Matching.Average.0.ADCP.General.discard
+dep General.Policy.Expense _private.General.Policy.Expense.0.ADCP.General.fixed_expenses
+dep General.Powers.Graph _private.General.Powers.Graph.0.ADCP.General.dyadic
+dep General.Probability.Realize _private.General.Probability.Realize.0.ADCP.General.reserve_probability
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.ball
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.ball_weight_le
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.cover_weight_le
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.denom
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.denom_pos
+dep Power.Foundation.Product _private.Power.Foundation.Product.0.ADCP.Power.adj_succ_iff
+dep Power.Foundation.Repair _private.Power.Foundation.Repair.0.ADCP.Power.append_adj_left
+dep Power.Foundation.Repair _private.Power.Foundation.Repair.0.ADCP.Power.append_touch_right
+dep Power.Foundation.Repair _private.Power.Foundation.Repair.0.ADCP.Power.repair_color
+dep ADCP.Foundation.Blocks ADCP.Blocks.coord._proof_1
+dep General.Policy.Rules ADCP.General.Flags.mark
+dep General.Policy.Rules ADCP.General.Flags.mk
+dep General.Policy.Rules ADCP.General.Flags.reserve
+dep General.Counting.RecordBase ADCP.General.Frame.Action
+dep General.Counting.RecordBase ADCP.General.Frame.History
+dep General.Counting.RecordBase ADCP.General.Frame.Report
+dep General.Counting.RecordDecode ADCP.General.Frame.address
+dep General.Counting.RecordDecode ADCP.General.Frame.address_mul
+dep General.Geometry.Pairs ADCP.General.Frame.away
+dep General.Geometry.Pairs ADCP.General.Frame.away_card
+dep General.Matching.Base ADCP.General.Frame.axis
+dep General.Geometry.Stars ADCP.General.Frame.axis_add
+dep General.Geometry.StarsJoint ADCP.General.Frame.axis_identify
+dep General.Geometry.StarsJoint ADCP.General.Frame.axis_identify_pair
+dep General.Geometry.Stars ADCP.General.Frame.axis_injective
+dep General.Geometry.Stars ADCP.General.Frame.axis_inter
+dep General.Geometry.StarsJoint ADCP.General.Frame.axis_inter_pair
+dep General.Geometry.Stars ADCP.General.Frame.axis_neg
+dep General.Geometry.Stars ADCP.General.Frame.axis_of_ne
+dep General.Geometry.Stars ADCP.General.Frame.axis_same
+dep General.Geometry.Stars ADCP.General.Frame.axis_sub
+dep General.Geometry.Stars ADCP.General.Frame.axis_zero
+dep General.Policy.Rules ADCP.General.Frame.backup
+dep General.Backup.Tests ADCP.General.Frame.backupCheck
+dep General.Backup.Tests ADCP.General.Frame.backupCheck_injOn
+dep General.Backup.Tests ADCP.General.Frame.backupCheck_slide
+dep General.Backup.Tests ADCP.General.Frame.backupLineCheck_injOn
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests_iff
+dep General.Backup.Spread ADCP.General.Frame.backupLine_sparse
+dep General.Backup.Tests ADCP.General.Frame.backupMark
+dep General.Backup.Tests ADCP.General.Frame.backupMark_eq_iff
+dep General.Backup.Tests ADCP.General.Frame.backupMark_mate
+dep General.Backup.Spread ADCP.General.Frame.backupMark_shade_inj
+dep General.Backup.Tests ADCP.General.Frame.backupMark_slide
+dep General.Backup.Tests ADCP.General.Frame.backupPointTests
+dep General.Backup.Tests ADCP.General.Frame.backupPointTests_iff
+dep General.Backup.Spread ADCP.General.Frame.backupPoint_sparse
+dep General.Backup.MeanDegree ADCP.General.Frame.backup_lineCost_le
+dep General.Backup.MeanDegree ADCP.General.Frame.backup_pointCost_le
+dep General.Matching.Base ADCP.General.Frame.block
+dep General.Geometry.StarsMate ADCP.General.Frame.block_mul
+dep General.Matching.Base ADCP.General.Frame.capture
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_eq_block
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_injective
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_line
+dep General.Policy.Queries ADCP.General.Frame.capture_mem_query
+dep General.Backup.Spread ADCP.General.Frame.capture_shade_inj
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_slide
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_slide_injective
+dep General.Geometry.StarsMate ADCP.General.Frame.capture_target_injective
+dep General.Policy.Captured ADCP.General.Frame.captured
+dep General.Backup.Tests ADCP.General.Frame.card_backup_checks
+dep General.Backup.Tests ADCP.General.Frame.card_backup_line_checks
+dep General.Backup.Tests ADCP.General.Frame.card_backup_line_marks
+dep General.Backup.Tests ADCP.General.Frame.card_backup_marks
+dep General.Geometry.StarsCount ADCP.General.Frame.card_irregular_line_le
+dep General.Geometry.StarsCount ADCP.General.Frame.card_irregular_line_le_dirs
+dep General.Geometry.StarsCount ADCP.General.Frame.card_irregular_target_le
+dep General.Policy.Queries ADCP.General.Frame.card_query_le
+dep General.Matching.Base ADCP.General.Frame.center
+dep General.Geometry.Stars ADCP.General.Frame.center_add_axis
+dep General.Geometry.Stars ADCP.General.Frame.center_add_axis_injective
+dep General.Geometry.Stars ADCP.General.Frame.center_center
+dep General.Geometry.Stars ADCP.General.Frame.center_injective
+dep General.Policy.Matchings ADCP.General.Frame.choose_both
+dep General.Counting.RecordBase ADCP.General.Frame.coat
+dep General.Counting.RecordRecover ADCP.General.Frame.decode_first
+dep General.Counting.RecordRecover ADCP.General.Frame.decode_next
+dep General.Counting.RecordRecover ADCP.General.Frame.decode_proposed
+dep General.Counting.RecordDecode ADCP.General.Frame.decoded
+dep General.Counting.RecordCount ADCP.General.Frame.decoded_card
+dep General.Counting.RecordDecode ADCP.General.Frame.decoded_pair
+dep General.Counting.RecordCount ADCP.General.Frame.decoded_sum
+dep General.Counting.RecordDecode ADCP.General.Frame.decoded_unique
+dep General.Counting.RecordShort ADCP.General.Frame.dirAt
+dep General.Counting.RecordShort ADCP.General.Frame.dirAt_add
+dep General.Counting.RecordShort ADCP.General.Frame.dirAt_offset
+dep General.Matching.Base ADCP.General.Frame.dist
+dep General.Geometry.StarsJoint ADCP.General.Frame.dist_add_axis_left
+dep General.Geometry.StarsJoint ADCP.General.Frame.dist_ne_zero
+dep General.Primary.Tests ADCP.General.Frame.duo
+dep General.Primary.Tests ADCP.General.Frame.duo_inj
+dep General.Primary.Tests ADCP.General.Frame.duo_sorted
+dep General.Policy.Aggregate ADCP.General.Frame.duplicateTotal
+dep General.Counting.RecordBase ADCP.General.Frame.duplicates
+dep General.Matching.Base ADCP.General.Frame.emb
+dep General.Geometry.StarsMate ADCP.General.Frame.emb_ne_zero
+dep General.Geometry.Stars ADCP.General.Frame.eq_add_axis_of_center_eq
+dep General.Backup.Mean ADCP.General.Frame.expect_backupLineTests
+dep General.Backup.Mean ADCP.General.Frame.expect_backupPointTests
+dep General.Policy.Queries ADCP.General.Frame.expect_card_query_le
+dep General.Counting.LossDuplicates ADCP.General.Frame.expect_duplicates_at_le
+dep General.Counting.LossDuplicates ADCP.General.Frame.expect_duplicates_le
+dep General.Geometry.StarsCount ADCP.General.Frame.expect_label
+dep General.Geometry.StarsCount ADCP.General.Frame.expect_label_mem
+dep General.Counting.LossMarks ADCP.General.Frame.expect_label_of_offset
+dep General.Counting.Loss ADCP.General.Frame.expect_loss_eq
+dep General.Counting.Loss ADCP.General.Frame.expect_loss_le
+dep General.Counting.Loss ADCP.General.Frame.expect_outside_palette
+dep General.Policy.QueriesPolicy ADCP.General.Frame.expect_queryCost_le
+dep General.Counting.Loss ADCP.General.Frame.expect_same_row
+dep General.Counting.LossMarks ADCP.General.Frame.expect_singleMark
+dep General.Geometry.StarsCount ADCP.General.Frame.expect_sx
+dep General.Geometry.StarsCount ADCP.General.Frame.expect_sx_zero
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_mark
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_marks
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_pair
+dep General.Primary.Rate ADCP.General.Frame.firstChance
+dep General.Primary.Rate ADCP.General.Frame.firstChance_le
+dep General.Primary.Rate ADCP.General.Frame.firstChance_pos
+dep General.Policy.Rules ADCP.General.Frame.firstLine
+dep General.Primary.MeanDegree ADCP.General.Frame.firstLineCost
+dep General.Primary.Tests ADCP.General.Frame.firstLineTests
+dep General.Primary.Tests ADCP.General.Frame.firstLineTests_card
+dep General.Primary.Gate ADCP.General.Frame.firstLineTests_iff
+dep General.Primary.Rate ADCP.General.Frame.firstLineTests_mean
+dep General.Primary.Tests ADCP.General.Frame.firstLineTests_sparse
+dep General.Policy.Rules ADCP.General.Frame.firstLine_line
+dep General.Counting.RecordBase ADCP.General.Frame.firstPick
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost
+dep General.Primary.Tests ADCP.General.Frame.firstPointTests
+dep General.Primary.Tests ADCP.General.Frame.firstPointTests_card
+dep General.Primary.Gate ADCP.General.Frame.firstPointTests_iff
+dep General.Primary.Rate ADCP.General.Frame.firstPointTests_mean
+dep General.Primary.Tests ADCP.General.Frame.firstPointTests_sparse
+dep General.Primary.Rate ADCP.General.Frame.firstRate
+dep General.Primary.Rate ADCP.General.Frame.firstRate_le
+dep General.Primary.Rate ADCP.General.Frame.firstRate_pos
+dep General.Primary.MeanDegree ADCP.General.Frame.firstRound
+dep General.Policy.Freeze ADCP.General.Frame.freeze
+dep General.Policy.Matchings ADCP.General.Frame.goodHistories
+dep General.Matching.Base ADCP.General.Frame.hit
+dep General.Actions.Movement ADCP.General.Frame.hit_inj
+dep General.Geometry.Pairs ADCP.General.Frame.incidence
+dep General.Actions.Movement ADCP.General.Frame.increment
+dep General.Policy.Matchings ADCP.General.Frame.ind_of_ite
+dep General.Matching.Base ADCP.General.Frame.inj
+dep General.Matching.Base ADCP.General.Frame.joint
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_add_axis_injective
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_add_axis_left
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_center_left
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_comm
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_eq_add
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_eq_iff
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_left_inj
+dep General.Geometry.StarsMate ADCP.General.Frame.joint_mate_eq_iff
+dep General.Geometry.StarsMate ADCP.General.Frame.joint_mate_mate
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_ne_center
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_right_inj
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_right_mem
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint_target_injective
+dep General.Matching.Base ADCP.General.Frame.label
+dep General.Geometry.Stars ADCP.General.Frame.label_add_axis
+dep General.Geometry.StarsJoint ADCP.General.Frame.label_add_axis_dist
+dep General.Geometry.StarsJoint ADCP.General.Frame.label_add_axis_eq_iff
+dep General.Geometry.Stars ADCP.General.Frame.label_add_axis_injective
+dep General.Geometry.Stars ADCP.General.Frame.label_add_axis_same
+dep General.Geometry.Stars ADCP.General.Frame.label_center
+dep General.Geometry.Stars ADCP.General.Frame.label_injective
+dep General.Matching.Base ADCP.General.Frame.line
+dep General.Matching.Average ADCP.General.Frame.lineAverage
+dep General.Geometry.Stars ADCP.General.Frame.line_cross
+dep General.Counting.RecordShort ADCP.General.Frame.line_hit_congr
+dep General.Geometry.Stars ADCP.General.Frame.line_line
+dep General.Geometry.Stars ADCP.General.Frame.line_slide
+dep General.Counting.RecordBase ADCP.General.Frame.loss
+dep General.Policy.Aggregate ADCP.General.Frame.lossTotal
+dep General.Counting.RecordBase ADCP.General.Frame.loss_nonneg
+dep General.Counting.RecordBase ADCP.General.Frame.markedDir
+dep General.Counting.RecordBase ADCP.General.Frame.markedDir_spec
+dep General.Matching.Base ADCP.General.Frame.mate
+dep General.Geometry.StarsMate ADCP.General.Frame.mate_fst_ne
+dep General.Geometry.StarsMate ADCP.General.Frame.mate_mate
+dep General.Geometry.StarsMate ADCP.General.Frame.mate_ne
+dep General.Geometry.Pairs ADCP.General.Frame.mem_away
+dep General.Geometry.Pairs ADCP.General.Frame.mem_pairs
+dep General.Matching.Base ADCP.General.Frame.mk
+dep General.Actions.Movement ADCP.General.Frame.moves
+dep General.Actions.Movement ADCP.General.Frame.moves_act
+dep General.Counting.RecordBase ADCP.General.Frame.needed
+dep General.Counting.RecordDecode ADCP.General.Frame.needed_proposed
+dep General.Policy.Rules ADCP.General.Frame.nextLine
+dep General.Policy.Rules ADCP.General.Frame.nextLine_line
+dep General.Counting.RecordBase ADCP.General.Frame.nextPick
+dep General.Counting.RecordShort ADCP.General.Frame.offSum
+dep General.Counting.RecordShort ADCP.General.Frame.offSum_eq_sub
+dep General.Counting.RecordShort ADCP.General.Frame.offSum_hit
+dep General.Matching.Base ADCP.General.Frame.outside
+dep General.Counting.RecordBase ADCP.General.Frame.paint
+dep General.Policy.QueriesPolicy ADCP.General.Frame.paint_congr
+dep General.Geometry.Pairs ADCP.General.Frame.pairs
+dep General.Actions.Movement ADCP.General.Frame.part
+dep General.Actions.Movement ADCP.General.Frame.part_add
+dep General.Actions.Movement ADCP.General.Frame.part_unit
+dep General.Policy.Rules ADCP.General.Frame.pass_first
+dep General.Primary.Gate ADCP.General.Frame.pass_first_pairs
+dep General.Policy.Rules ADCP.General.Frame.pass_next
+dep General.Counting.Record ADCP.General.Frame.permitted_le_records
+dep General.Geometry.StarsMate ADCP.General.Frame.phase_ne_zero
+dep General.Policy.Queries ADCP.General.Frame.pick_backup_congr
+dep General.Matching.Average ADCP.General.Frame.pointAverage
+dep General.Policy.QueriesPolicy ADCP.General.Frame.policy
+dep General.Policy.QueriesRecord ADCP.General.Frame.policy_record_bound
+dep General.Policy.Rules ADCP.General.Frame.primary
+dep General.Counting.RecordDecode ADCP.General.Frame.probe
+dep General.Counting.RecordDecode ADCP.General.Frame.probe_coat
+dep General.Counting.RecordDecode ADCP.General.Frame.probe_proposed
+dep General.Counting.RecordShort ADCP.General.Frame.probe_short
+dep General.Matching.Base ADCP.General.Frame.proposed
+dep General.Counting.RecordShort ADCP.General.Frame.proposed_hit
+dep General.Policy.Queries ADCP.General.Frame.query
+dep General.Counting.Record ADCP.General.Frame.record_bound
+dep General.Counting.RecordBase ADCP.General.Frame.recorded
+dep General.Counting.RecordBase ADCP.General.Frame.recorded_mem
+dep General.Counting.RecordBase ADCP.General.Frame.recorded_of_loss_lt_one
+dep General.Counting.Record ADCP.General.Frame.records
+dep General.Counting.Record ADCP.General.Frame.records_le_reports
+dep General.Counting.RecordRecover ADCP.General.Frame.recover
+dep General.Counting.RecordRecover ADCP.General.Frame.recover_act
+dep General.Geometry.StarsCount ADCP.General.Frame.regular
+dep General.Counting.Record ADCP.General.Frame.report
+dep General.Counting.Record ADCP.General.Frame.reports_le_outcomes
+dep General.Geometry.Pairs ADCP.General.Frame.sameRow_card
+dep General.Counting.RecordDecode ADCP.General.Frame.selected
+dep General.Counting.RecordDecode ADCP.General.Frame.selected_unique
+dep General.Policy.Rules ADCP.General.Frame.singleMark
+dep General.Matching.Base ADCP.General.Frame.slide
+dep General.Geometry.Stars ADCP.General.Frame.slide_injective
+dep General.Geometry.Stars ADCP.General.Frame.slide_of_line_eq
+dep General.Geometry.Stars ADCP.General.Frame.slide_zero
+dep General.Matching.Base ADCP.General.Frame.slope
+dep General.Geometry.Stars ADCP.General.Frame.slope_injective
+dep General.Geometry.StarsMate ADCP.General.Frame.slope_mate_mul
+dep General.Geometry.StarsMate ADCP.General.Frame.slope_mate_sub
+dep General.Geometry.Stars ADCP.General.Frame.slope_sub_ne_zero
+dep General.Geometry.StarsMate ADCP.General.Frame.smul_mate
+dep General.Primary.Tests ADCP.General.Frame.solo
+dep General.Primary.Tests ADCP.General.Frame.solo_inj
+dep General.Geometry.Pairs ADCP.General.Frame.sorted
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_inj
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_mem
+dep General.Matching.Average ADCP.General.Frame.state_ge
+dep General.Counting.RecordShort ADCP.General.Frame.sum_hit
+dep General.Counting.RecordCount ADCP.General.Frame.sum_ind_card
+dep General.Counting.RecordCount ADCP.General.Frame.sum_ind_mem
+dep General.Matching.Base ADCP.General.Frame.sum₁
+dep General.Matching.Base ADCP.General.Frame.sum₂
+dep General.Geometry.Stars ADCP.General.Frame.sx_add
+dep General.Geometry.Stars ADCP.General.Frame.sx_add_axis
+dep General.Geometry.Stars ADCP.General.Frame.sx_axis
+dep General.Geometry.Stars ADCP.General.Frame.sx_center
+dep General.Geometry.StarsJoint ADCP.General.Frame.sx_joint
+dep General.Geometry.StarsCount ADCP.General.Frame.sx_single
+dep General.Geometry.Stars ADCP.General.Frame.sx_sub
+dep General.Geometry.Stars ADCP.General.Frame.sy_add
+dep General.Geometry.Stars ADCP.General.Frame.sy_add_axis
+dep General.Geometry.Stars ADCP.General.Frame.sy_axis
+dep General.Geometry.Stars ADCP.General.Frame.sy_center
+dep General.Geometry.StarsJoint ADCP.General.Frame.sy_joint
+dep General.Geometry.StarsCount ADCP.General.Frame.sy_single
+dep General.Geometry.Stars ADCP.General.Frame.sy_sub
+dep General.Actions.Movement ADCP.General.Frame.total
+dep General.Actions.Movement ADCP.General.Frame.total_update
+dep General.Geometry.Stars ADCP.General.Frame.web
+dep General.Geometry.Stars ADCP.General.Frame.web_root
+dep General.Primary.Tests ADCP.General.Frame.width
+dep General.Matching.Base ADCP.General.Frame.ζ
+dep General.Actions.Recode ADCP.General.Labels.Code
+dep General.Powers.IterStep ADCP.General.Labels.Reduction
+dep General.Powers.Lift ADCP.General.Labels.Step
+dep General.Powers.Iteration ADCP.General.Labels.Target
+dep General.Powers.LiftLaw ADCP.General.Labels.block
+dep General.Powers.LiftLaw ADCP.General.Labels.block_law
+dep General.Actions.Cost ADCP.General.Labels.capacity
+dep General.Actions.Cost ADCP.General.Labels.capacity_pos
+dep General.Actions.Recode ADCP.General.Labels.card_recodeSet
+dep General.Powers.Lift ADCP.General.Labels.change_block
+dep General.Actions.Cost ADCP.General.Labels.exceptions
+dep General.Actions.Cost ADCP.General.Labels.exceptions_mean
+dep General.Powers.Lift ADCP.General.Labels.expand
+dep General.Powers.Lift ADCP.General.Labels.expect_state_table
+dep General.Powers.Graph ADCP.General.Labels.good_of_target
+dep General.Powers.LiftBase ADCP.General.Labels.initial
+dep General.Powers.LiftBase ADCP.General.Labels.joint
+dep General.Powers.LiftBase ADCP.General.Labels.label
+dep General.Powers.Lift ADCP.General.Labels.mem_expand
+dep General.Actions.Recode ADCP.General.Labels.mem_recodeSet
+dep General.Powers.LiftBase ADCP.General.Labels.mem_seen
+dep General.Powers.LiftBase ADCP.General.Labels.mk
+dep General.Powers.LiftLaw ADCP.General.Labels.offers
+dep General.Powers.Lift ADCP.General.Labels.outcomes_le
+dep General.Powers.LiftBase ADCP.General.Labels.pad
+dep General.Actions.Parameters ADCP.General.Labels.parameters
+dep General.Powers.LiftBase ADCP.General.Labels.phase
+dep General.Powers.Lift ADCP.General.Labels.pick_seed
+dep General.Actions.Parameters ADCP.General.Labels.powers_large
+dep General.Powers.LiftLaw ADCP.General.Labels.realize_offer
+dep General.Actions.Recode ADCP.General.Labels.recodeSet
+dep General.Actions.Recode ADCP.General.Labels.recodeSet_equal
+dep General.Actions.Recode ADCP.General.Labels.recodeSet_law
+dep General.Powers.LiftLaw ADCP.General.Labels.recolor
+dep General.Powers.IterStep ADCP.General.Labels.reduction_of_step
+dep General.Powers.LiftBase ADCP.General.Labels.seen
+dep General.Powers.LiftBase ADCP.General.Labels.seen_pad
+dep General.Powers.Lift ADCP.General.Labels.state
+dep General.Powers.Lift ADCP.General.Labels.step_of_supply
+dep General.Powers.Lift ADCP.General.Labels.table
+dep General.Powers.Iteration ADCP.General.Labels.targets
+dep General.Actions.Recode ADCP.General.Labels.translate
+dep General.Actions.Recode ADCP.General.Labels.translate_here
+dep General.Actions.Recode ADCP.General.Labels.translate_there
+dep General.Powers.LiftBase ADCP.General.Labels.weight
+dep General.Powers.LiftBase ADCP.General.Labels.weight_le_capacity
+dep General.Powers.LiftBase ADCP.General.Labels.weight_le_degree
+dep General.Powers.LiftBase ADCP.General.Labels.weight_le_joint
+dep General.Powers.LiftBase ADCP.General.Labels.weight_pad
+dep General.Powers.LiftBase ADCP.General.Labels.weight_pad_lt
+dep General.Actions.Interface ADCP.General.Moves.act
+dep General.Actions.Interface ADCP.General.Moves.mk
+dep General.Actions.Interface ADCP.General.Moves.shift
+dep General.Actions.Interface ADCP.General.Moves.spec
+dep General.Actions.Interface ADCP.General.Policy.color
+dep General.Actions.Interface ADCP.General.Policy.localize
+dep General.Actions.Interface ADCP.General.Policy.mk
+dep General.Actions.Interface ADCP.General.Policy.query
+dep General.Probability.Spread ADCP.General.Spread.cover
+dep General.Probability.Spread ADCP.General.Spread.empty
+dep General.Probability.Spread ADCP.General.Spread.neighbors
+dep General.Probability.Spread ADCP.General.Spread.one
+dep General.Probability.Spread ADCP.General.Spread.union
+dep General.Probability.Tests ADCP.General.Tests.checks
+dep General.Probability.Tests ADCP.General.Tests.coins
+dep General.Probability.Variance ADCP.General.Tests.costBound
+dep General.Probability.Variance ADCP.General.Tests.costFactor
+dep General.Probability.Variance ADCP.General.Tests.costFactor_nonneg
+dep General.Probability.Variance ADCP.General.Tests.expect_count_sq
+dep General.Probability.Tests ADCP.General.Tests.expect_holds
+dep General.Probability.Tests ADCP.General.Tests.expect_samples
+dep General.Probability.Tests ADCP.General.Tests.holds
+dep General.Probability.Tests ADCP.General.Tests.ind
+dep General.Probability.Tests ADCP.General.Tests.ind_and
+dep General.Probability.Tests ADCP.General.Tests.ind_iff
+dep General.Probability.Tests ADCP.General.Tests.ind_le
+dep General.Probability.Tests ADCP.General.Tests.ind_nonneg
+dep General.Primary.Rate ADCP.General.Tests.ind_not
+dep General.Probability.Tests ADCP.General.Tests.independent
+dep General.Probability.Tests ADCP.General.Tests.marks
+dep General.Primary.Rate ADCP.General.Tests.mean_not
+dep General.Probability.Tests ADCP.General.Tests.mk
+dep General.Probability.Tests ADCP.General.Tests.separate
+dep General.Probability.Spread ADCP.General.Tests.sparse
+dep General.Probability.Spread ADCP.General.Tests.sparse_bound
+dep General.Matching.Web ADCP.General.Web.Offer
+dep General.Matching.Web ADCP.General.Web.Vertex
+dep General.Matching.WebSystem ADCP.General.Web.card_fiber
+dep General.Matching.WebSystem ADCP.General.Web.card_line_offers
+dep General.Matching.WebSystem ADCP.General.Web.card_live_le
+dep General.Matching.WebSystem ADCP.General.Web.card_offer
+dep General.Matching.WebSystem ADCP.General.Web.card_pins
+dep General.Matching.WebSystem ADCP.General.Web.card_point_offers
+dep General.Matching.WebSystem ADCP.General.Web.card_roots
+dep General.Matching.WebPick ADCP.General.Web.card_unmatched_le
+dep General.Matching.WebSystem ADCP.General.Web.card_vertices
+dep General.Matching.WebSystem ADCP.General.Web.card_vertices_le
+dep General.Matching.WebPacking ADCP.General.Web.choose_packing
+dep General.Matching.WebPacking ADCP.General.Web.choose_packing_mean
+dep General.Matching.WebPacking ADCP.General.Web.choose_packing_of_err
+dep General.Matching.Web ADCP.General.Web.cross
+dep General.Matching.WebMean ADCP.General.Web.deg_line
+dep General.Matching.WebMean ADCP.General.Web.deg_point
+dep General.Matching.WebSystem ADCP.General.Web.degree_le
+dep General.Policy.Queries ADCP.General.Web.dependencies
+dep General.Matching.WebMean ADCP.General.Web.err_eq
+dep General.Matching.WebPick ADCP.General.Web.expect_card_deps_le
+dep General.Matching.WebMean ADCP.General.Web.expect_err_eq
+dep General.Matching.WebMean ADCP.General.Web.expect_err_le
+dep General.Matching.Web ADCP.General.Web.fixed
+dep General.Matching.Web ADCP.General.Web.inj
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_live
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_pins
+dep General.Matching.WebPick ADCP.General.Web.inl_mem_play
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_vertices
+dep General.Matching.WebSystem ADCP.General.Web.inr_mem_live
+dep General.Matching.WebSystem ADCP.General.Web.inr_mem_pins
+dep General.Matching.WebSystem ADCP.General.Web.inr_mem_vertices
+dep General.Matching.WebCost ADCP.General.Web.lineCost
+dep General.Matching.WebSystem ADCP.General.Web.linear_pins
+dep General.Matching.Web ADCP.General.Web.live
+dep General.Matching.WebPick ADCP.General.Web.mem_active
+dep General.Matching.WebSystem ADCP.General.Web.mem_potential
+dep General.Matching.Web ADCP.General.Web.mk
+dep General.Matching.Web ADCP.General.Web.onto
+dep General.Matching.Web ADCP.General.Web.pass
+dep General.Matching.WebPick ADCP.General.Web.pick
+dep General.Matching.WebPick ADCP.General.Web.pick_congr
+dep General.Matching.WebPick ADCP.General.Web.pick_eq_some_iff
+dep General.Matching.WebPick ADCP.General.Web.pick_inj
+dep General.Matching.WebPick ADCP.General.Web.pick_some_spec
+dep General.Matching.Web ADCP.General.Web.pins
+dep General.Matching.WebSystem ADCP.General.Web.pins_subset
+dep General.Matching.WebPick ADCP.General.Web.pins_subset_live_iff
+dep General.Matching.WebCost ADCP.General.Web.pointCost
+dep General.Matching.WebSystem ADCP.General.Web.potential
+dep General.Matching.Web ADCP.General.Web.root
+dep General.Matching.Web ADCP.General.Web.same
+dep General.Matching.Web ADCP.General.Web.step
+dep General.Matching.WebMean ADCP.General.Web.sum_live
+dep General.Matching.WebSystem ADCP.General.Web.sum_root
+dep General.Matching.WebMean ADCP.General.Web.sum_root_shades
+dep General.Matching.WebSystem ADCP.General.Web.sum_vertices
+dep General.Matching.WebSystem ADCP.General.Web.system
+dep General.Matching.WebPacking ADCP.General.Web.unmatched_mean_le
+dep General.Matching.Web ADCP.General.Web.vertices
+dep General.Backup.Rate ADCP.General.backupPointRate.eq_1
+dep General.Backup.Rate ADCP.General.backupPoint_bias._proof_1_1
+dep General.Backup.Rate ADCP.General.backupRate.eq_1
+dep General.Backup.Rate ADCP.General.backupRate_eq._proof_1_1
+dep General.Backup.Rate ADCP.General.backupRate_eq._proof_1_2
+dep General.Policy.Supply ADCP.General.batch_supply._proof_1_1
+dep General.Policy.Supply ADCP.General.batch_supply._proof_1_2
+dep General.Policy.Supply ADCP.General.batch_supply._proof_1_3
+dep General.Policy.Supply ADCP.General.batch_supply._proof_1_6
+dep General.Policy.Captured ADCP.General.debit.eq_1
+dep General.Actions.Batch ADCP.General.envMean._proof_1
+dep General.Probability.Realize ADCP.General.exists_coins._proof_1_1
+dep General.Probability.Realize ADCP.General.exists_coins._proof_1_2
+dep General.Probability.RealizeField ADCP.General.exists_frame._proof_1_1
+dep General.Policy.Expense ADCP.General.expense_large._proof_1_1
+dep General.Policy.Expense ADCP.General.fee._proof_1
+dep General.Policy.Expense ADCP.General.fee._proof_2
+dep General.Primary.Gate ADCP.General.flags.eq_1
+dep General.Policy.Selection ADCP.General.input_card._simp_1_1
+dep General.Probability.RealizeBase ADCP.General.markRate.eq_1
+dep General.Powers.Graph ADCP.General.prefix_of_supply._proof_1_1
+dep General.Powers.Graph ADCP.General.prefix_of_supply._proof_1_2
+dep General.Actions.Interface ADCP.General.queryCost._proof_1
+dep General.Probability.Realize ADCP.General.ratio.eq_1
+dep General.Probability.RealizeBase ADCP.General.rows_sub_one_pos._proof_1_1
+dep ADCP.Packing.System ADCP.Packing.System.active
+dep ADCP.Packing.Process ADCP.Packing.System.avg
+dep ADCP.Packing.Process ADCP.Packing.System.avg_add
+dep ADCP.Packing.Process ADCP.Packing.System.avg_const
+dep ADCP.Packing.Process ADCP.Packing.System.avg_le
+dep ADCP.Packing.Process ADCP.Packing.System.avg_mul
+dep ADCP.Packing.Process ADCP.Packing.System.avg_nonneg
+dep ADCP.Packing.Process ADCP.Packing.System.avg_succ
+dep ADCP.Packing.Process ADCP.Packing.System.avg_zero
+dep ADCP.Packing.Neighbors ADCP.Packing.System.card_neighbors
+dep ADCP.Packing.Neighbors ADCP.Packing.System.card_neighbors_le
+dep ADCP.Packing.History ADCP.Packing.System.choice
+dep ADCP.Packing.History ADCP.Packing.System.choice_congr
+dep ADCP.Packing.History ADCP.Packing.System.choice_eq_some_iff
+dep ADCP.Packing.Bound ADCP.Packing.System.cumulative
+dep ADCP.Packing.System ADCP.Packing.System.deg
+dep ADCP.Packing.System ADCP.Packing.System.deg_le
+dep ADCP.Packing.Neighbors ADCP.Packing.System.deg_step_add_hits
+dep ADCP.Packing.System ADCP.Packing.System.degree
+dep ADCP.Packing.Process ADCP.Packing.System.degree_defect
+dep ADCP.Packing.History ADCP.Packing.System.deps
+dep ADCP.Packing.History ADCP.Packing.System.deps_endpoint_subset
+dep ADCP.Packing.History ADCP.Packing.System.deps_tail_subset
+dep ADCP.Packing.System ADCP.Packing.System.edge
+dep ADCP.Packing.System ADCP.Packing.System.eligible
+dep ADCP.Packing.Bound ADCP.Packing.System.energy
+dep ADCP.Packing.Bound ADCP.Packing.System.energy_estimate
+dep ADCP.Packing.System ADCP.Packing.System.err
+dep ADCP.Packing.Drift ADCP.Packing.System.err_step
+dep ADCP.Packing.Process ADCP.Packing.System.error_step
+dep ADCP.Packing.History ADCP.Packing.System.expect_card_deps_le
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits_le
+dep ADCP.Packing.System ADCP.Packing.System.inc
+dep ADCP.Packing.Neighbors ADCP.Packing.System.incident_disjoint
+dep ADCP.Packing.System ADCP.Packing.System.linear
+dep ADCP.Packing.System ADCP.Packing.System.mem_active
+dep ADCP.Packing.History ADCP.Packing.System.mem_deps_self
+dep ADCP.Packing.System ADCP.Packing.System.mem_inc
+dep ADCP.Packing.Neighbors ADCP.Packing.System.mem_neighbors_symm
+dep ADCP.Packing.History ADCP.Packing.System.mem_play_iff
+dep ADCP.Packing.History ADCP.Packing.System.mem_play_iff_choice_none
+dep ADCP.Packing.History ADCP.Packing.System.mem_step_iff_not_inc
+dep ADCP.Packing.System ADCP.Packing.System.mk
+dep ADCP.Packing.Neighbors ADCP.Packing.System.neighbors
+dep ADCP.Packing.Neighbors ADCP.Packing.System.neighbors_subset
+dep ADCP.Packing.History ADCP.Packing.System.picked
+dep ADCP.Packing.History ADCP.Packing.System.picked_subset_active
+dep ADCP.Packing.System ADCP.Packing.System.play
+dep ADCP.Packing.History ADCP.Packing.System.play_choice_congr
+dep ADCP.Packing.History ADCP.Packing.System.play_eq_sdiff
+dep ADCP.Packing.System ADCP.Packing.System.play_subset
+dep ADCP.Packing.Process ADCP.Packing.System.pop
+dep ADCP.Packing.Process ADCP.Packing.System.pop_antitone
+dep ADCP.Packing.Process ADCP.Packing.System.pop_bound
+dep ADCP.Packing.Bound ADCP.Packing.System.pop_decrement
+dep ADCP.Packing.Process ADCP.Packing.System.pop_step
+dep ADCP.Packing.Bound ADCP.Packing.System.small_population
+dep ADCP.Packing.System ADCP.Packing.System.step
+dep ADCP.Packing.System ADCP.Packing.System.step_subset
+dep ADCP.Packing.Neighbors ADCP.Packing.System.sum_hits
+dep ADCP.Packing.Neighbors ADCP.Packing.System.sum_hits_le
+dep ADCP.Packing.Neighbors ADCP.Packing.System.sum_neighbors
+dep ADCP.Packing.Process ADCP.Packing.System.sum_step_card
+dep ADCP.Packing.System ADCP.Packing.System.uniform
+dep ADCP.Packing.Bound ADCP.Packing.errorFactor._proof_1
+dep ADCP.Packing.Bound ADCP.Packing.errorFactor._proof_2
+dep ADCP.Packing.System ADCP.Packing.target._f
+dep ADCP.Packing.Schedule ADCP.Packing.target.eq_2
+dep ADCP.Packing.System ADCP.Packing.target.match_1
+dep ADCP.Packing.Schedule ADCP.Packing.target_bounds._proof_1_1
+dep ADCP.Packing.Schedule ADCP.Packing.target_sum._proof_1_1
+dep ADCP.Packing.Schedule ADCP.Packing.target_sum._proof_1_2
+dep Power.Foundation.Update ADCP.Power.Lift.adj_update
+dep Power.Foundation.Product ADCP.Power.density.eq_1
+dep Power.Foundation.Recursive ADCP.Power.fraction.eq_1
+dep Power.Foundation.Recursive ADCP.Power.fraction_bound_of_prefix._proof_1_1
+dep Power.Foundation.Recursive ADCP.Power.fraction_bound_of_prefix._proof_1_2
+dep Power.Foundation.Recursive ADCP.Power.fraction_bound_of_prefix._proof_1_3
+dep Power.Foundation.Basic ADCP.Power.gamma._proof_1
+dep Power.Foundation.Basic ADCP.Power.graph._proof_1
+dep Power.Foundation.Basic ADCP.Power.graph._proof_2
+dep Power.Foundation.Basic ADCP.Power.meanU._proof_1
+dep Power.Foundation.Count ADCP.Power.meanU.eq_1
+dep Power.Foundation.Count ADCP.Power.missing.eq_1
+dep Power.Foundation.Count ADCP.Power.missing_eq._simp_1_5
+dep Power.Foundation.Product ADCP.Power.power_adj_iff._simp_1_5
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_1
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_2
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_3
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_4
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_5
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_6
+dep Power.Foundation.Prefixes ADCP.Power.prefix_lengths._proof_1_7
+dep Power.Foundation.Product ADCP.Power.vecEquiv._f
+dep Power.Foundation.Product ADCP.Power.vecEquiv.match_1
+dep ADCP.Foundation.Independence _private.ADCP.Foundation.Independence.0.ADCP.Palette.exchange._proof_1
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.decrement_sq
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.err_step_le
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.linear_term
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.pair_charge
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_hits_sq_le
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_square
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.vertex_step
+dep ADCP.Packing.History _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_deps_cons_le
+dep ADCP.Packing.History _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_newest
+dep ADCP.Packing.Neighbors _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step
+dep General.Backup.Mean _private.General.Backup.Mean.0.ADCP.General.Frame.missing_mean
+dep General.Backup.Tests _private.General.Backup.Tests.0.ADCP.General.Frame.forall_erase_iff
+dep General.Counting.LossDuplicates _private.General.Counting.LossDuplicates.0.ADCP.General.Frame.expect_needed_pair_le
+dep General.Geometry.StarsCount _private.General.Geometry.StarsCount.0.ADCP.General.Frame.expect_by_translation
+dep General.Geometry.StarsJoint _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements
+dep General.Matching.WebPacking _private.General.Matching.WebPacking.0.ADCP.General.Web.err_cap_le
+dep General.Matching.WebSystem _private.General.Matching.WebSystem.0.ADCP.General.Web.shared_pins_eq
+dep General.Policy.Freeze _private.General.Policy.Freeze.0.ADCP.General.Frame.subtract_cost
+dep General.Powers.IterStep _private.General.Powers.IterStep.0.ADCP.General.Labels.pad_le
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.final_lift
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.iterate
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.reserve_pos
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target
+dep General.Powers.Lift _private.General.Powers.Lift.0.ADCP.General.Labels.mem_outcomes
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom._proof_1_1
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.card_ball_le_denom._proof_1_2
+dep Power.Foundation.Lower _private.Power.Foundation.Lower.0.ADCP.Power.cover_weight_le._simp_1_1
+dep General.Counting.RecordDecode ADCP.General.Frame.address.eq_1
+dep General.Geometry.Pairs ADCP.General.Frame.away_card._proof_1_1
+dep General.Backup.Tests ADCP.General.Frame.backupCheck.eq_1
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests.eq_1
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests_iff._simp_1_2
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests_iff._simp_1_3
+dep General.Backup.Tests ADCP.General.Frame.backupLineTests_iff._simp_1_7
+dep General.Backup.Tests ADCP.General.Frame.backupPointTests_iff._simp_1_2
+dep General.Backup.Tests ADCP.General.Frame.backupPointTests_iff._simp_1_3
+dep General.Backup.Tests ADCP.General.Frame.backupPointTests_iff._simp_1_4
+dep General.Geometry.StarsMate ADCP.General.Frame.block.eq_1
+dep General.Backup.Tests ADCP.General.Frame.card_backup_marks._simp_1_1
+dep General.Backup.Tests ADCP.General.Frame.card_backup_marks._simp_1_2
+dep General.Backup.Tests ADCP.General.Frame.card_backup_marks._simp_1_3
+dep General.Backup.Tests ADCP.General.Frame.card_backup_marks._simp_1_4
+dep General.Geometry.Stars ADCP.General.Frame.center.eq_1
+dep General.Geometry.Stars ADCP.General.Frame.center_add_axis._abel_1_2
+dep General.Counting.RecordDecode ADCP.General.Frame.decoded.match_1
+dep General.Geometry.StarsJoint ADCP.General.Frame.dist.eq_1
+dep General.Geometry.Stars ADCP.General.Frame.eq_add_axis_of_center_eq._abel_1_1
+dep General.Counting.LossMarks ADCP.General.Frame.expect_label_of_offset._simp_1_1
+dep General.Counting.Loss ADCP.General.Frame.expect_outside_palette._simp_1_1
+dep General.Counting.Loss ADCP.General.Frame.expect_outside_palette._simp_1_2
+dep General.Counting.Loss ADCP.General.Frame.expect_same_row._simp_1_1
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_mark._simp_1_1
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_mark._simp_1_2
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_marks._simp_1_1
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_pair._simp_1_1
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_pair._simp_1_2
+dep General.Counting.LossMarks ADCP.General.Frame.expect_trial_pair._simp_1_3
+dep General.Policy.Rules ADCP.General.Frame.firstLine.congr_simp
+dep General.Primary.MeanDegree ADCP.General.Frame.firstLineCost._proof_1_1
+dep General.Primary.MeanDegree ADCP.General.Frame.firstLineCost._proof_1_2
+dep General.Primary.Gate ADCP.General.Frame.firstLineTests_iff._simp_1_1
+dep General.Primary.Gate ADCP.General.Frame.firstLineTests_iff._simp_1_2
+dep General.Primary.Tests ADCP.General.Frame.firstLineTests_sparse._proof_1_1
+dep General.Policy.Rules ADCP.General.Frame.firstLine_line._simp_1
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost._proof_1_5
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost._simp_1_1
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost._simp_1_2
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost._simp_1_3
+dep General.Primary.MeanDegree ADCP.General.Frame.firstPointCost._simp_1_4
+dep General.Primary.Gate ADCP.General.Frame.firstPointTests_iff._simp_1_2
+dep General.Primary.Tests ADCP.General.Frame.firstPointTests_sparse._proof_1_1
+dep General.Primary.MeanDegree ADCP.General.Frame.firstRound._proof_1_1
+dep General.Policy.Freeze ADCP.General.Frame.freeze._simp_1_1
+dep General.Policy.Matchings ADCP.General.Frame.goodHistories._proof_1
+dep General.Actions.Movement ADCP.General.Frame.hit_inj._simp_1_2
+dep General.Geometry.Pairs ADCP.General.Frame.incidence._simp_1_1
+dep General.Geometry.Pairs ADCP.General.Frame.incidence._simp_1_2
+dep General.Geometry.Pairs ADCP.General.Frame.incidence._simp_1_3
+dep General.Geometry.Pairs ADCP.General.Frame.incidence._simp_1_4
+dep General.Geometry.Pairs ADCP.General.Frame.incidence._simp_1_5
+dep General.Geometry.StarsJoint ADCP.General.Frame.joint.eq_1
+dep General.Geometry.Stars ADCP.General.Frame.label.eq_1
+dep General.Counting.RecordBase ADCP.General.Frame.markedDir.eq_1
+dep General.Geometry.StarsMate ADCP.General.Frame.mate_mate._simp_1_2
+dep General.Actions.Movement ADCP.General.Frame.moves._proof_1
+dep General.Counting.RecordRecover ADCP.General.Frame.needed.congr_simp
+dep General.Policy.Rules ADCP.General.Frame.nextLine_line._simp_1
+dep General.Counting.RecordShort ADCP.General.Frame.offSum_hit._abel_1_1
+dep General.Actions.Movement ADCP.General.Frame.part_add._simp_1_2
+dep General.Policy.Queries ADCP.General.Frame.pick_backup_congr._simp_1_1
+dep General.Policy.QueriesPolicy ADCP.General.Frame.policy._proof_1
+dep General.Counting.RecordShort ADCP.General.Frame.probe_short._abel_1_1
+dep General.Counting.Record ADCP.General.Frame.reports_le_outcomes._simp_1_1
+dep General.Counting.Record ADCP.General.Frame.reports_le_outcomes._simp_1_3
+dep General.Counting.Record ADCP.General.Frame.reports_le_outcomes._simp_1_4
+dep General.Counting.RecordRecover ADCP.General.Frame.selected.congr_simp
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_inj._proof_1_1
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_inj._proof_1_2
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_inj._proof_1_3
+dep General.Geometry.Pairs ADCP.General.Frame.sorted_inj._proof_1_4
+dep General.Actions.Movement ADCP.General.Frame.total_update._simp_1_2
+dep General.Geometry.Stars ADCP.General.Frame.web._proof_1
+dep General.Powers.LiftBase ADCP.General.Labels.capacity.eq_1
+dep General.Powers.Lift ADCP.General.Labels.change_block._abel_1_1
+dep General.Actions.Recode ADCP.General.Labels.mem_recodeSet._simp_1_2
+dep General.Actions.Recode ADCP.General.Labels.mem_recodeSet._simp_1_3
+dep General.Actions.Recode ADCP.General.Labels.mem_recodeSet._simp_1_4
+dep General.Powers.LiftBase ADCP.General.Labels.mem_seen._simp_1_2
+dep General.Powers.LiftBase ADCP.General.Labels.mem_seen._simp_1_3
+dep General.Actions.Recode ADCP.General.Labels.translate._proof_1
+dep General.Actions.Recode ADCP.General.Labels.translate._proof_2
+dep General.Powers.LiftBase ADCP.General.Labels.weight._proof_1
+dep General.Powers.LiftLaw ADCP.General.Labels.weight.eq_1
+dep General.Probability.Variance ADCP.General.Tests.costBound._proof_1_1
+dep General.Probability.Variance ADCP.General.Tests.costFactor._proof_1
+dep General.Probability.Tests ADCP.General.Tests.expect_samples._simp_1_1
+dep General.Probability.Tests ADCP.General.Tests.expect_samples._simp_1_2
+dep General.Probability.Tests ADCP.General.Tests.ind.eq_1
+dep General.Probability.Spread ADCP.General.Tests.sparse_bound._simp_1_1
+dep General.Probability.Spread ADCP.General.Tests.sparse_bound._simp_1_2
+dep General.Matching.WebSystem ADCP.General.Web.card_line_offers._simp_1_1
+dep General.Matching.WebSystem ADCP.General.Web.card_point_offers._simp_1_1
+dep General.Matching.WebMean ADCP.General.Web.deg_line._simp_1_1
+dep General.Matching.WebMean ADCP.General.Web.deg_point._simp_1_1
+dep General.Matching.WebMean ADCP.General.Web.expect_err_eq._simp_1_1
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_pins._simp_1
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_pins._simp_1_2
+dep General.Matching.WebSystem ADCP.General.Web.inl_mem_vertices._simp_1
+dep General.Matching.WebSystem ADCP.General.Web.inr_mem_pins._simp_1
+dep General.Matching.WebSystem ADCP.General.Web.inr_mem_vertices._simp_1
+dep General.Matching.WebSystem ADCP.General.Web.live.eq_1
+dep General.Matching.WebSystem ADCP.General.Web.mem_potential._simp_1
+dep General.Matching.WebPick ADCP.General.Web.pick.eq_1
+dep General.Matching.WebSystem ADCP.General.Web.pins.eq_1
+dep General.Matching.WebSystem ADCP.General.Web.system._proof_1
+dep ADCP.Packing.Process ADCP.Packing.System.avg._proof_1
+dep ADCP.Packing.History ADCP.Packing.System.choice._f
+dep ADCP.Packing.History ADCP.Packing.System.choice.eq_2
+dep ADCP.Packing.History ADCP.Packing.System.choice.match_1
+dep ADCP.Packing.History ADCP.Packing.System.choice_eq_some_iff.match_1_7
+dep ADCP.Packing.Neighbors ADCP.Packing.System.deg.eq_1
+dep ADCP.Packing.History ADCP.Packing.System.deps._f
+dep ADCP.Packing.History ADCP.Packing.System.deps.eq_2
+dep General.Matching.WebMean ADCP.Packing.System.err.eq_1
+dep ADCP.Packing.History ADCP.Packing.System.expect_card_deps_le._simp_1_4
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits.eq_1
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits_le._simp_1_2
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits_le._simp_1_3
+dep ADCP.Packing.Neighbors ADCP.Packing.System.hits_le._simp_1_4
+dep ADCP.Packing.System ADCP.Packing.System.mem_active._simp_1
+dep ADCP.Packing.System ADCP.Packing.System.mem_inc._simp_1
+dep ADCP.Packing.History ADCP.Packing.System.mem_step_iff_not_inc._simp_1_1
+dep ADCP.Packing.Neighbors ADCP.Packing.System.neighbors.eq_1
+dep ADCP.Packing.History ADCP.Packing.System.picked._f
+dep ADCP.Packing.History ADCP.Packing.System.picked._proof_1
+dep ADCP.Packing.History ADCP.Packing.System.picked.eq_2
+dep ADCP.Packing.History ADCP.Packing.System.picked.match_1
+dep ADCP.Packing.System ADCP.Packing.System.play._f
+dep ADCP.Packing.System ADCP.Packing.System.play._proof_1
+dep ADCP.Packing.System ADCP.Packing.System.play.eq_1
+dep ADCP.Packing.System ADCP.Packing.System.play.eq_2
+dep ADCP.Packing.System ADCP.Packing.System.play.match_1
+dep ADCP.Packing.History ADCP.Packing.System.play_choice_congr._simp_1_4
+dep ADCP.Packing.History ADCP.Packing.System.play_eq_sdiff._simp_1_5
+dep ADCP.Packing.History ADCP.Packing.System.play_eq_sdiff._simp_1_6
+dep ADCP.Packing.History ADCP.Packing.System.play_eq_sdiff._simp_1_7
+dep ADCP.Packing.Process ADCP.Packing.System.pop_step._simp_1_2
+dep ADCP.Packing.Process ADCP.Packing.System.pop_step._simp_1_3
+dep ADCP.Packing.History ADCP.Packing.System.step.eq_1
+dep ADCP.Packing.Neighbors ADCP.Packing.System.sum_hits._simp_1_1
+dep ADCP.Packing.Drift _private.ADCP.Packing.Drift.0.ADCP.Packing.System.sum_square._simp_1_1
+dep ADCP.Packing.History _private.ADCP.Packing.History.0.ADCP.Packing.System.expect_deps_cons_le._simp_1_4
+dep ADCP.Packing.Neighbors _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._proof_1_4
+dep ADCP.Packing.Neighbors _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._proof_1_5
+dep ADCP.Packing.Neighbors _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._simp_1_2
+dep ADCP.Packing.Neighbors _private.ADCP.Packing.Neighbors.0.ADCP.Packing.System.incident_step._simp_1_3
+dep General.Geometry.StarsJoint _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements._abel_1_1
+dep General.Geometry.StarsJoint _private.General.Geometry.StarsJoint.0.ADCP.General.Frame.displacements._abel_1_2
+dep General.Powers.IterStep _private.General.Powers.IterStep.0.ADCP.General.Labels.pad_le._proof_1_1
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target._proof_1_1
+dep General.Powers.Iteration _private.General.Powers.Iteration.0.ADCP.General.Labels.shift_target._proof_1_2

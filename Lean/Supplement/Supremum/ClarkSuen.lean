@@ -10,7 +10,7 @@ at a time, using minimality of the first set of centers.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -92,4 +92,4 @@ theorem frac_box_lower (A B : Factor) :
   field_simp
   linarith only [h]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

@@ -9,7 +9,7 @@ independent, so their variances add.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -30,7 +30,7 @@ theorem deg_eq_degree (A : Factor) (x : A.V) [Fintype (A.G.neighborSet x)] :
     simp [neighbors]
   rw [deg, h, A.G.card_neighborFinset_eq_degree]
 
-theorem mean_eq_average (A : Factor) : A.mean = ACPD.averageDegree A.G := by
+theorem mean_eq_average (A : Factor) : A.mean = ADCP.averageDegree A.G := by
   rw [averageDegree_eq_mean]
   exact expect_congr rfl fun x _ => A.deg_eq_degree x
 
@@ -159,4 +159,4 @@ theorem second_bundle_le (A : I → Factor) :
   rw [(bundle_familyList A).second, (bundle_familyList A).mean, ← sum_familyList A second]
   exact second_chain_le _
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

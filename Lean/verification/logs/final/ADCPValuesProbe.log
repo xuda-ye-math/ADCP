@@ -1,0 +1,8 @@
+'ADCPValuesProbe.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.gamma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.rho_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.bridge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.any_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPValuesProbe.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

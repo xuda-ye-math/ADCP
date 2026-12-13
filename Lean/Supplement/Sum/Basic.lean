@@ -9,7 +9,7 @@ These weights are unchanged after taking a box product with a fixed factor.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -126,4 +126,4 @@ theorem frac_box_disj (W A B : Factor) :
     ⟨SimpleGraph.Iso.boxProdSumDistrib W.G A.G B.G⟩
   rw [h.frac, frac_disj, rightShare_box]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

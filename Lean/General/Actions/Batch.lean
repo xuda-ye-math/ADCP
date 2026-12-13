@@ -8,7 +8,7 @@ the second-label alphabet size `L`, the block laws, and the block scale `b`.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -39,4 +39,4 @@ def BatchSupply (F : Type) [Field F] [Fintype F] [DecidableEq F] : Prop :=
       (J' : ℝ) ≤ 1 / (1 + (1-τ) / ((m:ℝ)-1)) * Fintype.card J ∧
       Ready F J J' τ (C / ((m:ℝ)-1)^2)
 
-end ACPD.General
+end ADCP.General

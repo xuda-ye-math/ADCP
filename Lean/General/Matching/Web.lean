@@ -10,7 +10,7 @@ Only offers with zero final pad are eligible, making the padded offer count
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -47,4 +47,4 @@ def pass (Q : D → X → Shade K 𝕂 → Prop) (y : X) (w : Shade K 𝕂) :=
   ∀ a, Q a (W.root a y) w
 
 end Web
-end ACPD.General
+end ADCP.General

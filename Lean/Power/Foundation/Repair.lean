@@ -3,7 +3,7 @@ import Power.Foundation.Basic
 /-! # Repairing missing labels using a cover of any suffix -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset
 open scoped Classical
 
@@ -72,4 +72,4 @@ theorem repair_count (G : SimpleGraph V) {b d Q : ℕ} (C : Vec V b → Fin Q) :
   rw [sum_add_distrib, ← sum_mul, ← sum_mul, hmiss, sum_card_fiberwise_eq_card_filter, hs] at h
   simpa using h
 
-end ACPD.Power
+end ADCP.Power

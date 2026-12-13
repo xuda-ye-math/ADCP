@@ -10,7 +10,7 @@ larger prescribed output alphabet.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset General
 open scoped Classical BigOperators
 
@@ -64,4 +64,4 @@ theorem lift_enumerated {I : Type} [Fintype I] [DecidableEq I]
     (mul_le_mul_of_nonneg_right hc (by positivity))
 
 end Reduction
-end ACPD.Mixed
+end ADCP.Mixed

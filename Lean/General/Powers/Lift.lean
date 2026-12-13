@@ -11,7 +11,7 @@ Averaging over a uniform shift pays exactly the query penalty in the supply.
 -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Finset Filter Blocks
 open Power (Vec)
 open scoped Classical BigOperators
@@ -189,4 +189,4 @@ theorem step_of_supply [Nonempty V] (G : SimpleGraph V) (hs : Supply F) :
   unfold capacity at he hseed hcost ⊢
   linarith only [he, hcost, hseed]
 
-end ACPD.General.Labels
+end ADCP.General.Labels

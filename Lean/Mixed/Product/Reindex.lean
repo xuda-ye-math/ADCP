@@ -9,7 +9,7 @@ original list exactly. Both constructions include empty products.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open scoped Classical BigOperators
 
 variable {I J : Type} [Fintype I] [Fintype J]
@@ -109,4 +109,4 @@ theorem batches (J : Type) [Fintype J] [DecidableEq J] {L : List Factor} {n : â„
     rw [List.map_ofFn]
     exact (bundle_fin (chain âˆ˜ B)).symm.trans (bundle_reindex e _)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

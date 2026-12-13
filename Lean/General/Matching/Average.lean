@@ -9,7 +9,7 @@ can have a large error. Their exact frequency allows a quadratic bound.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -94,4 +94,4 @@ theorem state_ge (K 𝕂 : Type) [AddCommGroup K] [Field 𝕂] [Fintype K] [Fint
     congrArg (fun Y : State K 𝕂 L => (Y.2.1 0).1) h)
 
 end Frame
-end ACPD.General
+end ADCP.General

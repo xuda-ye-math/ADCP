@@ -4,7 +4,7 @@ import Mixed.Labels.Stage
 /-! # Stopping the reductions before choosing the size of the input graphs -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -107,4 +107,4 @@ theorem uniform_prefix {η : ℝ} (hη : 0 < η) (hsmall : η < 1/4) :
     exact lift_ready hs hr B hB
   exact prefix_of_finished hη hT (finish hc hη hsmall hQ)
 
-end ACPD.Mixed
+end ADCP.Mixed

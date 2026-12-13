@@ -5,7 +5,7 @@ import General.Probability.RealizeBase
 /-! # Free tests at a primary point and at a primary line -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -124,4 +124,4 @@ theorem firstLineTests_sparse (a : Dir F K) (Y : State K 𝕂 L) (w : 𝕂) (T :
   · simpa only [firstLineTests, image_empty] using
       (Spread.empty (X := K × 𝕂) T (width F K))
 
-end ACPD.General.Frame
+end ADCP.General.Frame

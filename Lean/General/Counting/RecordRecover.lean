@@ -9,7 +9,7 @@ For a backup the very same probe must be absent from the permitted table.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -76,4 +76,4 @@ theorem recover_act [CharP F 2] {C : Paint K 𝕂 L} {e : Action F K 𝕂 L}
   rw [address_mul] at he
   exact he
 
-end ACPD.General.Frame
+end ADCP.General.Frame

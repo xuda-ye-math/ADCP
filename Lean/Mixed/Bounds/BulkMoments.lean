@@ -10,7 +10,7 @@ one move.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -133,4 +133,4 @@ theorem lower_density_budget (L : List Factor) {s : ℝ} (hs : 0 ≤ s)
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   linarith only [hs]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

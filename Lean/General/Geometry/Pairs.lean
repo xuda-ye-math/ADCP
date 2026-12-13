@@ -10,7 +10,7 @@ outside its row, one pair for each. No formula for the total count is needed.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -98,4 +98,4 @@ theorem away_card (a : Dir F K) :
   omega
 
 end Pairs
-end ACPD.General.Frame
+end ADCP.General.Frame

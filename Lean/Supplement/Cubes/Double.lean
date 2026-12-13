@@ -8,7 +8,7 @@ a cover in dimension 2n+1. This includes the case of dimension zero.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Cube
+namespace ADCP.Mixed.Cube
 open Finset Factor
 open scoped BigOperators Fin.CommRing
 
@@ -105,4 +105,4 @@ theorem doubled (n : ℕ) : 2 * g (2*n+1) ≤ g n := by
   field_simp
   linarith
 
-end ACPD.Mixed.Cube
+end ADCP.Mixed.Cube

@@ -10,7 +10,7 @@ and `lowerModel s = f(s)` match eq. (6.2) (`eq:curves`).
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor
@@ -64,4 +64,4 @@ theorem momentRange_bddBelow (μ R : ℝ) : BddBelow (momentRange μ R) :=
 theorem capRange_bddAbove (μ D : ℝ) : BddAbove (capRange μ D) :=
   (momentRange_bddAbove μ D).mono (capRange_subset le_rfl)
 
-end ACPD.Mixed
+end ADCP.Mixed

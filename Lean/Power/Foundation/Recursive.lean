@@ -14,7 +14,7 @@ is needed, even if the graph consists mostly of isolated vertices.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset
 open scoped Topology Asymptotics Classical
 
@@ -91,7 +91,7 @@ theorem fraction_bound_of_prefix (hμ : 0 < averageDegree G) (h : PrefixSupply G
       (Nat.cast_nonneg (α := ℝ) b)) hp]
 
 /-- The suffix can itself be treated by the same prefix construction. -/
-theorem acpd_of_prefix (hμ : 0 < averageDegree G) (h : PrefixSupply G) :
+theorem adcp_of_prefix (hμ : 0 < averageDegree G) (h : PrefixSupply G) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) := by
   rw [funext (density_eq G)]
   apply tendsto_order.mpr
@@ -179,4 +179,4 @@ theorem density_zero_average (hμ : averageDegree G = 0) (n : ℕ) :
   field_simp
   ring
 
-end ACPD.Power
+end ADCP.Power

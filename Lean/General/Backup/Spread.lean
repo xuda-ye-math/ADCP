@@ -11,7 +11,7 @@ mask entry excludes exactly the given direction at regular positions.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -90,4 +90,4 @@ theorem backupLine_sparse [CharP F 2] (a : Dir F K) (Y : State K 𝕂 L) (z : Sh
         hb⟩, rfl⟩
     · exact fun _ hb => (g.capture_slide_injective (mem_erase.mp hb).1 Y hκ z.2).injOn
 
-end ACPD.General.Frame
+end ADCP.General.Frame

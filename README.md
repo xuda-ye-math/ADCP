@@ -1,4 +1,4 @@
-# ACPD · 笛卡尔积中的渐近支配数
+# ADCP · 笛卡尔积中的渐近支配数
 
 本仓库包含论文 *Asymptotic Domination in Cartesian Products of Graphs* 的完整 LaTeX 源码、模块化 Pseudo Proofs 证明库以及 Lean 4 形式化验证代码。
 

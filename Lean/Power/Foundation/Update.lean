@@ -3,7 +3,7 @@ import Power.Foundation.Basic
 /-! # Updating a single block in a power -/
 
 noncomputable section
-namespace ACPD.Power.Lift
+namespace ADCP.Power.Lift
 open Blocks
 
 variable {V J : Type} [Fintype J] [DecidableEq J] {b : ℕ} {G : SimpleGraph V}
@@ -21,4 +21,4 @@ lemma adj_update (z : J → Vec V b) {j : J} {y : Vec V b} (hy : Adj G (z j) y) 
     simpa using heq l hl
   · simp [hk]
 
-end ACPD.Power.Lift
+end ADCP.Power.Lift

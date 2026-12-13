@@ -12,7 +12,7 @@ import Supplement.Tails.Moments
 # Finite estimates, examples and consequences
 
 This library depends on the mixed-product construction. The other five
-libraries (`ACPD`, `Power`, `General`, `Mixed`, and `Covering`) are independent
+libraries (`ADCP`, `Power`, `General`, `Mixed`, and `Covering`) are independent
 of `Supplement`.
 
 * `Reduction` matches the initial collision constant and the order of
@@ -27,5 +27,5 @@ of `Supplement`.
   vanishing additive error using connected factors.
 * `Tails` gives separate upper and lower tests and a moment condition.
 
-All public results are in the namespace `ACPD.Mixed`.
+All public results are in the namespace `ADCP.Mixed`.
 -/

@@ -9,7 +9,7 @@ vertex of a path of length p. The left graph is allowed to be empty.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.PathJoin
+namespace ADCP.Mixed.PathJoin
 open Finset SimpleGraph Factor
 open scoped Classical BigOperators
 
@@ -97,4 +97,4 @@ theorem sum_right :
   rw [sum_add_distrib, path_sum]
   simp
 
-end ACPD.Mixed.PathJoin
+end ADCP.Mixed.PathJoin

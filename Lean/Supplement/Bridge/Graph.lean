@@ -10,7 +10,7 @@ across the two parts.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor Finset SimpleGraph
 open scoped BigOperators Classical
 
@@ -128,7 +128,7 @@ theorem sum_path_deg :
     ∑ x : Fin m, (path m).deg x = 2 * ((m:ℝ) - 1) := by
   have h := mean_eq_average (path m)
   rw [mean, Fintype.expect_eq_sum_div_card, path_order] at h
-  change _ = ACPD.averageDegree (pathGraph m) at h
+  change _ = ADCP.averageDegree (pathGraph m) at h
   rw [Power.path_average_degree, Nat.cast_sub (NeZero.one_le : 1 ≤ m), Nat.cast_one] at h
   exact (div_left_inj' (Nat.cast_ne_zero.mpr (NeZero.ne m) : (m:ℝ) ≠ 0)).mp h
 
@@ -142,7 +142,7 @@ theorem mean_eq : (letterGraph m).mean = ((m:ℝ)+1)/2 := by
   field_simp
   ring
 
-theorem average_eq : ACPD.averageDegree (joined m) = ((m:ℝ)+1)/2 :=
+theorem average_eq : ADCP.averageDegree (joined m) = ((m:ℝ)+1)/2 :=
   (mean_eq_average (letterGraph m)).symm.trans (mean_eq m)
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

@@ -12,7 +12,7 @@ Proposition 3 absorbs the marking cost `t p (D_*/t)^6 ≤ K^{-1}`.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -110,4 +110,4 @@ theorem density_expo (ε : ℝ) (he : 0 < ε) :
     (Expo.repair_cost hC hθ' ht hv hlo (zero_le_one.trans hD)
       (zero_lt_one.trans_le hk) hdk hp htp)) hs) hf
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

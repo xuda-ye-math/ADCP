@@ -1,9 +1,9 @@
-import ACPD.Foundation.Graph
+import ADCP.Foundation.Graph
 
 /-! # From density to an edge-count asymptotic -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter
 open scoped Topology Asymptotics
 
@@ -41,4 +41,4 @@ theorem edge_asymptotic_of_density (hμ : 0 < averageDegree G)
   rw [averageDegree, ← mul_div_assoc, div_div_eq_mul_div, pow_succ]
   ring
 
-end ACPD.Power
+end ADCP.Power

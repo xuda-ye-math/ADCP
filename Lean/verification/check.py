@@ -1,4 +1,4 @@
-"""Check all theorems in the ACPD, Power, General, Mixed, Supplement and Covering libraries with the pinned Lean toolchain.
+"""Check all theorems in the ADCP, Power, General, Mixed, Supplement and Covering libraries with the pinned Lean toolchain.
 Run with Python 3.10+ and Lake. --clean uses a temporary build directory,
 sharing only the dependencies in .lake/packages. It leaves existing builds intact.
 """
@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 from snapshot import dependencies, sources
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBS = ("ACPD", "Power", "General", "Mixed", "Supplement", "Covering")
+LIBS = ("ADCP", "Power", "General", "Mixed", "Supplement", "Covering")
 AUDITS = {"Audit": 12, "PowerAudit": 13, "GeneralAudit": 11,
           "MixedAudit": 16, "ExtremalAudit": 16, "SurplusAudit": 9,
           "ConnectedAudit": 13, "SupplementAudit": 20, "ExamplesAudit": 25,
@@ -67,7 +67,7 @@ def check(project: Path) -> None:
     for name, count in AUDITS.items():
         audit = run(project, name, "lake", "env", "lean", "-DwarningAsError=true",
                     f"verification/{name}.lean")
-        reports = re.findall(r"'(ACPD[.\w]*)' depends on axioms: \[([^\]]+)\]", audit)
+        reports = re.findall(r"'(ADCP[.\w]*)' depends on axioms: \[([^\]]+)\]", audit)
         if len(reports) != count or any(set(s.split(", ")) != ALLOWED for _, s in reports):
             raise SystemExit(f"Unexpected axiom report in {name}")
         statements.update(n for n, _ in reports)
@@ -90,7 +90,7 @@ def check(project: Path) -> None:
     run(project, "Replay-compile", "lake", "env", "lean", "-DwarningAsError=true",
         "verification/Replay.lean")
     output = run(project, "Replay", "lake", "env", "lean", "--run", "verification/Replay.lean")
-    verified = set(re.findall(r"^Verified (ACPD[.\w]*)$", output, re.M))
+    verified = set(re.findall(r"^Verified (ADCP[.\w]*)$", output, re.M))
     if "Fresh kernel replay passed." not in output or verified != statements:
         raise SystemExit("Incomplete dependency replay")
     output = run(project, "leanchecker", "lake", "env", "leanchecker", "-v", *LIBS,
@@ -106,7 +106,7 @@ if args.clean:
     packages = ROOT / ".lake" / "packages"
     if not (packages / "mathlib").exists():
         raise SystemExit("Run lake exe cache get in the Lean directory first.")
-    with tempfile.TemporaryDirectory(prefix="acpd-verify-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="adcp-verify-") as tmp:
         out = Path(tmp)
         for name in ["lean-toolchain", "lake-manifest.json", "lakefile.toml"]:
             shutil.copy2(ROOT / name, out / name)

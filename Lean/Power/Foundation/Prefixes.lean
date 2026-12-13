@@ -3,7 +3,7 @@ import Power.Foundation.Basic
 /-! # Selecting prefix lengths from dyadic progressions -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset
 
 variable {V : Type} [Fintype V]
@@ -56,4 +56,4 @@ theorem prefix_lengths {G : SimpleGraph V} (h : PrefixSupply G) {k : ℕ} (hk : 
       _ ≤ _ := Nat.mul_le_mul_left 2 hbt
   · exact Nat.mul_le_mul hB.2 (by omega)
 
-end ACPD.Power
+end ADCP.Power

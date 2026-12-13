@@ -10,7 +10,7 @@ all those fibers. This works for arbitrary connected factors G and H.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -115,4 +115,4 @@ theorem connectedDominationNumber_box_le (hG : G.Connected) (hH : H.Connected) :
     ((card_union_le _ _).trans_eq ?_)
   rw [card_product, card_product, hd, card_univ, card_univ, card_singleton, mul_one]
 
-end ACPD.Mixed
+end ADCP.Mixed

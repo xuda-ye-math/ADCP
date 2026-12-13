@@ -3,7 +3,7 @@ import General.Probability.Tests
 /-! # Controlling intersections between lists of tested coordinates -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -120,4 +120,4 @@ theorem sparse_bound {T : Finset X} {e : X → Tests I J U} {d : ℕ}
   tauto
 
 end Tests
-end ACPD.General
+end ADCP.General

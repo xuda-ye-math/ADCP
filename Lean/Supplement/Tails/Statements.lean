@@ -9,7 +9,7 @@ reals since the neighbor condition alone does not assume an upper bound.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Filter Finset
 open scoped Topology Classical BigOperators
 
@@ -90,4 +90,4 @@ theorem neighbor_jump_liminf (hm : Tendsto (fun i => (chain (L i)).mean) l atTop
   filter_upwards [hl] with i hi
   exact hba.trans (EReal.coe_lt_coe_iff.mpr hi)
 
-end ACPD.Mixed
+end ADCP.Mixed

@@ -9,7 +9,7 @@ displacement in each row uniquely recovers the unordered pair `{a, b}`.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 
 variable {F K 𝕂 : Type} [Field F] [AddCommGroup K] [Module F K]
     [Field 𝕂] [Algebra F 𝕂]
@@ -182,4 +182,4 @@ theorem joint_eq_iff (hab : a.1 ≠ b.1) (hcd : c.1 ≠ d.1)
     · rfl
     · exact g.joint_comm _ _ _ _
 
-end ACPD.General.Frame
+end ADCP.General.Frame

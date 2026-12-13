@@ -130,7 +130,7 @@ Theorem~\ref{thm:products} imposes no upper bound on the factor orders and allow
 
 \begin{corollary}\label{cor:powers}
 (a) For every fixed graph $G$,
-\begin{equation}\label{eq:acpd}
+\begin{equation}\label{eq:adcp}
   \cD(G^{\square n}) = \frac{(1 + n\bar{d}(G))\gamma(G^{\square n})}{\card{V(G)}^n} \longrightarrow 1 \qquad (n \to \infty),
 \end{equation}
 and if $\card{E(G)} > 0$, then
@@ -145,7 +145,7 @@ and if $\card{E(G)} > 0$, then
 \end{corollary}
 
 \begin{proof}
-For part (a), if $G$ is edgeless then $\gamma(G^{\square n}) = \card{V(G)}^n$ and $\cD(G^{\square n}) = 1$ for all $n$. Otherwise $\bar{d}(G) = 2\card{E(G)}/\card{V(G)} > 0$, so $n\bar{d}(G) \to \infty$ while the maximum degree of $G$ is fixed; Theorem~\ref{thm:products} gives \eqref{eq:acpd}, and substituting $\bar{d}(G)$ gives \eqref{eq:leading} since $1 + n\bar{d}(G) \sim n\bar{d}(G)$. For part (b), each path $P_{m_i}$ ($m_i \Ge 2$) has maximum degree at most $2$ and mean degree $2(1 - 1/m_i) \Ge 1$, so $\Lambda \Ge n \to \infty$; Theorem~\ref{thm:products} with~$\Delta = 2$~yields~\eqref{eq:grid}.
+For part (a), if $G$ is edgeless then $\gamma(G^{\square n}) = \card{V(G)}^n$ and $\cD(G^{\square n}) = 1$ for all $n$. Otherwise $\bar{d}(G) = 2\card{E(G)}/\card{V(G)} > 0$, so $n\bar{d}(G) \to \infty$ while the maximum degree of $G$ is fixed; Theorem~\ref{thm:products} gives \eqref{eq:adcp}, and substituting $\bar{d}(G)$ gives \eqref{eq:leading} since $1 + n\bar{d}(G) \sim n\bar{d}(G)$. For part (b), each path $P_{m_i}$ ($m_i \Ge 2$) has maximum degree at most $2$ and mean degree $2(1 - 1/m_i) \Ge 1$, so $\Lambda \Ge n \to \infty$; Theorem~\ref{thm:products} with~$\Delta = 2$~yields~\eqref{eq:grid}.
 \end{proof}
 
 Retaining a largest complete factor as the suffix graph $B$ in Proposition~\ref{prop:partial} removes the fixed degree cap for Hamming graphs and settles radius-one covering codes uniformly across all alphabets.

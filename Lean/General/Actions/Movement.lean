@@ -9,7 +9,7 @@ state `X ∈ Ω` by `Δ_a(δ v, s)`.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 
 variable {F K 𝕂 : Type} {L : ℕ} [Field F] [AddCommGroup K] [Module F K]
@@ -98,4 +98,4 @@ theorem moves_act_block (a : Dir F K) (x : 𝕂) (s : Fin L) (X : State K 𝕂 L
 @[simp] theorem moves_shift (P : K × 𝕂 → F) (χ : K × 𝕂 → Fin L) (X : State K 𝕂 L) :
     (g.moves L).shift P χ X = X + g.total P χ := rfl
 
-end ACPD.General.Frame
+end ADCP.General.Frame

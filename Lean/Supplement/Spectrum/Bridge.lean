@@ -9,7 +9,7 @@ unbounded targets.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Filter
 open scoped Topology
 
@@ -79,4 +79,4 @@ theorem uniform_bridge_approximation {ε : ℝ} (he : 0 < ε) :
   rw [abs_lt]
   constructor <;> linarith only [ha,hb,hc,hd]
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

@@ -3,7 +3,7 @@ import Power.Foundation.Lower
 /-! # The number of colors seen and missing -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset
 open scoped BigOperators Classical
 
@@ -29,4 +29,4 @@ theorem missing_eq (G : SimpleGraph V) (F : Vec V b → Fin q) :
   simp_rw [← card_filter, hm]
   rw [sum_sub_distrib, sum_const, card_univ, card_vec, nsmul_eq_mul, Nat.cast_pow, mul_comm]
 
-end ACPD.Power
+end ADCP.Power

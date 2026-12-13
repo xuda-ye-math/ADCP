@@ -1,6 +1,6 @@
-import ACPD.Binary.Permutations
+import ADCP.Binary.Permutations
 import Power.Foundation.Update
-import ACPD.Binary.Existence
+import ADCP.Binary.Existence
 import Power.Foundation.Basic
 
 /-!
@@ -13,7 +13,7 @@ that block at the destination.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset
 open scoped BigOperators Classical
 
@@ -237,4 +237,4 @@ theorem lift_step (hp : Flips G p) (hq : 0 < q) (F : Vec V b → Fin q)
   rw [← hJ]
   exact ⟨r, hr, Lift.color m R F π ξ G p, hlabel, by linarith only [hseed, hquery, hcost]⟩
 
-end ACPD.Power
+end ADCP.Power

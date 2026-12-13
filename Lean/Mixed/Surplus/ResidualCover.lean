@@ -11,7 +11,7 @@ and the same set of requested reserve vertices is used at each step.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -100,4 +100,4 @@ theorem cover (A : Factor) (S : Finset A.V)
     exact A.mass_compl _
 
 end Residual
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

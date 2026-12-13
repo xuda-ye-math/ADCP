@@ -10,7 +10,7 @@ from the current phase shifts all proposed label differences equally.
 -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Finset
 open Power (Vec)
 open scoped Classical BigOperators
@@ -46,4 +46,4 @@ theorem block_law [Fintype V] (a : Token F L) :
   exact expect_congr rfl fun x _ =>
     recodeSet_law (D.phase x) (D.label x) (D.seen G x) a
 
-end ACPD.General.Labels
+end ADCP.General.Labels

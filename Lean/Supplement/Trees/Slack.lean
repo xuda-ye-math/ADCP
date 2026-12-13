@@ -8,7 +8,7 @@ total surplus at the uninflated price actually converges to one.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor Filter Real Hubs
 open scoped Classical BigOperators Topology
 
@@ -111,4 +111,4 @@ theorem zero_slack_criterion_fails :
   simp only [surplusAt, add_zero, one_mul] at hz
   exact one_ne_zero (tendsto_nhds_unique hz (h Slack.rows Slack.large Slack.gap hd))
 
-end ACPD.Mixed
+end ADCP.Mixed

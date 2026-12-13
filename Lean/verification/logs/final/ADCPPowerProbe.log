@@ -1,0 +1,91 @@
+Power.adcp_path : ∀ (m : ℕ), 2 ≤ m → Tendsto (normalizedDominationDensity (pathGraph m)) atTop (𝓝 1)
+Power.path_asymptotic : ∀ (m : ℕ),
+  2 ≤ m → (fun n => ↑(dominationNumber (boxPower (pathGraph m) n))) ~[atTop] fun n => ↑m ^ (n + 1) / (2 * ↑n * (↑m - 1))
+@Power.adcp_bipartite : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nonempty V],
+  G.IsBipartite → Power.NoIsolates G → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+@Power.bipartite_asymptotic : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nonempty V],
+  G.IsBipartite →
+    Power.NoIsolates G →
+      (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
+        ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
+@Power.adcp_connected_bipartite : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nontrivial V],
+  G.IsBipartite → G.Connected → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+@Power.adcp_tree : ∀ {V : Type} {G : SimpleGraph V} [inst : Fintype V] [Nontrivial V],
+  G.IsTree → Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
+'ADCP.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.lift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.prefix_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.density_upper_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_of_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_average_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPowerAudit.treeLeading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPowerAudit.pathRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+positive control found ADCP.adcp_p3 and ADCP.frozen_supply under ADCP.adcp_pathGraph_three
+ADCP.Power.adcp_path: 731 project declarations; required chain present, P3 absent
+ADCP.Power.path_density_limit: 740 project declarations; required chain present, P3 absent
+project modules for path_asymptotic: [Power.Path,
+ ADCP.Binary.Aggregate,
+ ADCP.Binary.ConeModel,
+ ADCP.Binary.Estimates,
+ ADCP.Binary.Existence,
+ ADCP.Binary.First,
+ ADCP.Binary.Frozen,
+ ADCP.Binary.Geometry,
+ ADCP.Binary.Palette,
+ ADCP.Binary.PaletteGain,
+ ADCP.Binary.PaletteRule,
+ ADCP.Binary.Parameters,
+ ADCP.Binary.Permutations,
+ ADCP.Binary.PrimaryMean,
+ ADCP.Binary.RowMean,
+ ADCP.Binary.Run,
+ ADCP.Binary.Selection,
+ ADCP.Binary.Virtual,
+ ADCP.Foundation.Blocks,
+ ADCP.Foundation.Graph,
+ ADCP.Foundation.Independence,
+ ADCP.Packing.Bound,
+ ADCP.Packing.Drift,
+ ADCP.Packing.History,
+ ADCP.Packing.Neighbors,
+ ADCP.Packing.Process,
+ ADCP.Packing.Schedule,
+ ADCP.Packing.System,
+ Power.Bipartite.Bridge,
+ Power.Bipartite.Cover,
+ Power.Bipartite.Fixed,
+ Power.Bipartite.Iteration,
+ Power.Bipartite.Lift,
+ Power.Bipartite.Repair,
+ Power.Foundation.Asymptotics,
+ Power.Foundation.Basic,
+ Power.Foundation.Count,
+ Power.Foundation.Lower,
+ Power.Foundation.Paths,
+ Power.Foundation.Prefixes,
+ Power.Foundation.Product,
+ Power.Foundation.Repair,
+ Power.Foundation.Update,
+ ADCP.Binary.Cone.Action,
+ ADCP.Binary.Cone.Algebra,
+ ADCP.Binary.Cone.Counts,
+ ADCP.Binary.Cone.Lines,
+ ADCP.Binary.Cone.Records,
+ ADCP.Binary.Degree.Bound,
+ ADCP.Binary.Degree.Local,
+ ADCP.Binary.Degree.Tests]
+declarations from ADCP.GraphTheorem: []
+ADCP.Power.path_asymptotic: 741 project declarations; required chain present, P3 absent
+ADCP.Power.adcp_bipartite: 730 project declarations; required chain present, P3 absent
+ADCP.Power.bipartite_asymptotic: 733 project declarations; required chain present, P3 absent
+ADCP.Power.adcp_connected_bipartite: 731 project declarations; required chain present, P3 absent
+ADCP.Power.adcp_tree: 732 project declarations; required chain present, P3 absent

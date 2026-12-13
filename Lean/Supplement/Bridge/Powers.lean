@@ -10,7 +10,7 @@ individual positions.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor Finset
 open scoped BigOperators Classical
 
@@ -95,4 +95,4 @@ theorem path_lower (m : ℕ) [NeZero m] (n : ℕ) :
   apply le_of_mul_le_mul_left _ hs
   linarith
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

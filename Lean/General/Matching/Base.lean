@@ -1,5 +1,5 @@
 import General.Actions.Interface
-import ACPD.Packing.History
+import ADCP.Packing.History
 
 /-!
 # Finite-field lines and distinct slopes (Section 4.2)
@@ -12,7 +12,7 @@ offset `h ∈ K` and short coordinates `c ∈ U^K` (`U = Fin L`) fixed.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -101,4 +101,4 @@ def proposed [NeZero L] (a : Dir F K) (Y : State K 𝕂 L) : Paint K 𝕂 L :=
   (Y.1, g.label a Y.2.1, ∑ k ∈ univ.erase a.1, Y.2.2 k)
 
 end Frame
-end ACPD.General
+end ADCP.General

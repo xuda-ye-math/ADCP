@@ -10,7 +10,7 @@ blocks whenever `Σ₁ z ≠ 0`.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 
 variable {F K 𝕂 : Type} {L : ℕ} [Field F] [AddCommGroup K] [Module F K]
     [Field 𝕂] [Algebra F 𝕂]
@@ -119,4 +119,4 @@ theorem joint_mate_eq_iff [CharP F 2] {z : Plane K 𝕂} {w : 𝕂} (hκ : κ �
     · exact Or.inl ⟨rfl, rfl⟩
     · exact Or.inr ⟨rfl, mate_mate _ _⟩
 
-end ACPD.General.Frame
+end ADCP.General.Frame

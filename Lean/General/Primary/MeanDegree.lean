@@ -3,7 +3,7 @@ import General.Primary.Rate
 /-! # Point and line costs away from the exceptional positions -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -103,4 +103,4 @@ theorem firstLineCost (a : Dir F K) (Y : State K 𝕂 L) (z : Shade K 𝕂)
     exact g.firstLineTests_mean hf hb (mem_filter.mp hx).2
   · exact g.firstLineTests_sparse a Y z.2 T
 
-end ACPD.General.Frame
+end ADCP.General.Frame

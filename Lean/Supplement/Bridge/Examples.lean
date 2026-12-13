@@ -8,7 +8,7 @@ on the dimension. Even the uninflated surplus vanishes eventually.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Hubs Factor Filter Real
 open scoped Topology
 
@@ -72,4 +72,4 @@ theorem divergent_example :
   ⟨fun n => letterGraph (larger n), properties zero_lt_one
     (larger_ratio.eventually (eventually_ge_atTop _)), divergent larger_ratio⟩
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

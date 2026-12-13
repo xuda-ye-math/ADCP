@@ -9,7 +9,7 @@ any proposed row, even when that row was used by the actual move.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 
 variable {F K 𝕂 : Type} {L : ℕ} [Field F] [AddCommGroup K] [Module F K]
@@ -68,4 +68,4 @@ theorem proposed_hit {a b : Dir F K} (hab : a.1 ≠ b.1) (X : State K 𝕂 L) (x
       (X.1 + (b.2 : F) • b.1, g.label a (X.2.1 + g.axis b x), offSum X.2.2 a.1 + t) := by
   exact Prod.ext rfl (Prod.ext rfl (g.offSum_hit hab X x t))
 
-end ACPD.General.Frame
+end ADCP.General.Frame

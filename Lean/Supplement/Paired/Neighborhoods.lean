@@ -9,7 +9,7 @@ mass of the additional shared neighbors is negligible.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired
+namespace ADCP.Mixed.Paired
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -141,4 +141,4 @@ theorem coverage_rate (d l p : ℕ) :
   rw [size_eq, card_centers]
   ring
 
-end ACPD.Mixed.Paired
+end ADCP.Mixed.Paired

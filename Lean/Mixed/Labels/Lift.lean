@@ -11,7 +11,7 @@ queries that row. Averaging over the independent shift pays the query penalty.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset General
 open General.Labels (capacity exceptions exceptions_mean)
 open scoped Classical BigOperators
@@ -164,4 +164,4 @@ theorem lift_ready {J : Type} [Fintype J] [DecidableEq J]
   unfold capacity
   linarith only [hcost]
 
-end ACPD.Mixed
+end ADCP.Mixed

@@ -9,7 +9,7 @@ degree is zero when the word has no available move.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -84,4 +84,4 @@ theorem expect_highNeighbors (A : Factor) (D : ℝ) :
   rw [sum_comm]
   simp_rw [h]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

@@ -3,7 +3,7 @@ import General.Actions.Cost
 /-! # Equal marginals for all nonzero first-label increments `δ ∈ Fˣ` (Section 4.5, Lemma 12) -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Finset
 open scoped Classical BigOperators
 
@@ -81,4 +81,4 @@ theorem recodeSet_law (a : Token F L) :
       rw [← expect_sum_comm]
       simp only [sum_boole, filter_mem_eq_inter, univ_inter, card_recodeSet, Fintype.expect_const]
 
-end ACPD.General.Labels
+end ADCP.General.Labels

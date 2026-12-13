@@ -10,7 +10,7 @@ with exactly the mean left over from the star factor.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Star
+namespace ADCP.Mixed.Star
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -96,4 +96,4 @@ theorem product {μ u : ℝ} (hμ : RationalRate μ) (hμ2 : 2 ≤ μ)
     linarith only [energy_le_of_deg_le hd, hL, A.mean_nonneg]
   · linarith only [hL,ha]
 
-end ACPD.Mixed.Star
+end ADCP.Mixed.Star

@@ -10,7 +10,7 @@ Comparison with stars forces both bounds to be equalities on every component.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 open Finset
 open scoped Classical BigOperators
 
@@ -94,4 +94,4 @@ theorem Matching.deg_le (h : Matching A) (x : A.V) : A.deg x ≤ 1 := by
 theorem Matching.mean_le (h : Matching A) : A.mean ≤ 1 :=
   mean_le_of_deg_le h.deg_le
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

@@ -10,7 +10,7 @@ the only charges in the fixed-table count.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -30,4 +30,4 @@ theorem policy_record_bound (g : Frame F K 𝕂) (u : Flags K 𝕂) (W₀ W : Fi
   g.record_bound u W₀ W w₀ w₁ U hW encode henc (g.policy u W₀ W w₀ w₁ encode)
     (fun _ => rfl) X
 
-end ACPD.General.Frame
+end ADCP.General.Frame

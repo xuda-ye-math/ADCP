@@ -10,7 +10,7 @@ costs at most 1/w² of the whole graph.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -101,4 +101,4 @@ theorem connectedFrac_sublist {L : List Factor} {w : ℝ}
     exact (connectedFrac_box_le hbox.ofBoxProdLeft hbox.ofBoxProdRight).trans
       (add_le_add_right (one_div_le_one_div_of_le (by positivity) hb) _)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

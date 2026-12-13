@@ -12,7 +12,7 @@ remainder thus contributes at most `C * (1+D/P) * D/P`.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hamming
+namespace ADCP.Mixed.Hamming
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -92,4 +92,4 @@ theorem uniform_complete (ε : ℝ) (hε : 0 < ε) :
   rw [show ε + 1 = 1 + (η + η) by unfold η; ring]
   exact normalize hη hC (by positivity) B.mean_nonneg (by linarith only [hsmall])
 
-end ACPD.Mixed.Hamming
+end ADCP.Mixed.Hamming

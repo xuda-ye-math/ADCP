@@ -9,7 +9,7 @@ The same construction works simultaneously for every other factor.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 
 /-- Replication leaves both degree moments and every product fraction unchanged. -/
 theorem exists_copies (A : Factor) {n : ℕ} (hn : 0 < n) :
@@ -87,4 +87,4 @@ theorem exists_small_mix (A B : Factor) (h : B.mean = A.mean) {ε : ℝ} (hε : 
     have hlt := (lt_div_iff₀ hb).mp hε'
     linarith only [hlt, ht, mul_nonneg ht.le A.second_nonneg]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

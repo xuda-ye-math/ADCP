@@ -13,7 +13,7 @@ in the first stage), since both offer horizons `s₀` and `s₁` are independent
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -88,4 +88,4 @@ theorem choose_both (hm : 3 ≤ Fintype.card K) (ht₀ : 0 < τ) (ht : τ < 1) (
       (fun a => g.lineAverage P₁ L₁ hK₁ a
         (g.backup_lineCost_le (W := W) hm ht₀ ht hf hb hP a))
 
-end ACPD.General.Frame
+end ADCP.General.Frame

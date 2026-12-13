@@ -8,7 +8,7 @@ per shade, and each colored line has one per point of its root fiber.
 -/
 
 noncomputable section
-namespace ACPD.General.Web
+namespace ADCP.General.Web
 open Finset
 open scoped Classical BigOperators
 
@@ -244,4 +244,4 @@ def system (K : Type) [Fintype K] [Zero K] [DecidableEq K] :
   degree := W.degree_le
 
 end Offers
-end ACPD.General.Web
+end ADCP.General.Web

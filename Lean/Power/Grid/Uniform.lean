@@ -10,7 +10,7 @@ thresholds for smaller orders completes the proof.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset SimpleGraph
 open scoped Topology Asymptotics
 
@@ -92,7 +92,7 @@ theorem uniform_path_density
       |normalizedDominationDensity (pathGraph m) n - 1| < δ := by
     apply (Finset.eventually_all _).mpr
     intro m hm
-    have h := Metric.tendsto_nhds.mp (acpd_path m (mem_Ico.mp hm).1) δ hδ
+    have h := Metric.tendsto_nhds.mp (adcp_path m (mem_Ico.mp hm).1) δ hδ
     simpa only [Real.dist_eq] using h
   filter_upwards [hs, hM] with n hn hn'
   intro m hm
@@ -139,4 +139,4 @@ theorem varying_path_asymptotic (m : ℕ → ℕ) (hm : ∀ n, 2 ≤ m n) :
   field_simp
   ring
 
-end ACPD.Power
+end ADCP.Power

@@ -10,7 +10,7 @@ then the marking argument treats the residual demand.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Real
@@ -101,4 +101,4 @@ theorem bound (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1/16) :
   exact add_le_add (add_le_add (add_le_add h₂ h₃) hsuf) hfull
 
 end Savings
-end ACPD.Mixed
+end ADCP.Mixed

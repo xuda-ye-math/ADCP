@@ -9,7 +9,7 @@ power. The degrees in the clique alone give the leading second moment.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Hubs Factor Filter Finset
 open scoped Topology Classical BigOperators
 
@@ -112,4 +112,4 @@ theorem zero_surplus (hm : Tendsto m atTop atTop) :
   have hn' : (2:ℝ) ≤ n := by exact_mod_cast hn
   nlinarith
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

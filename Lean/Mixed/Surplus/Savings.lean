@@ -9,7 +9,7 @@ marks. This keeps the exponential term at the original second moment.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Real
@@ -91,4 +91,4 @@ theorem smaller {L : List Factor} (hM : 0 ≤ M) (hθ : 0 < θ)
   nlinarith only [h,hD,hM]
 
 end Savings
-end ACPD.Mixed
+end ADCP.Mixed

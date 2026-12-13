@@ -9,7 +9,7 @@ m-vertex path has domination number asymptotic to m^(n+1)/(2n(m-1)).
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter SimpleGraph
 open scoped Topology Asymptotics
 
@@ -26,16 +26,16 @@ theorem path_no_isolates {m : ℕ} (hm : 2 ≤ m) : NoIsolates (pathGraph m) := 
   exact (pathGraph_preconnected m).exists_adj_of_nontrivial
 
 /-- The normalized density limit for every fixed path with at least two vertices. -/
-theorem acpd_path (m : ℕ) (hm : 2 ≤ m) :
+theorem adcp_path (m : ℕ) (hm : 2 ≤ m) :
     Tendsto (normalizedDominationDensity (pathGraph m)) atTop (𝓝 1) := by
   have : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.mpr hm
-  exact acpd_of_flips (path_flips m) (path_no_isolates hm)
+  exact adcp_of_flips (path_flips m) (path_no_isolates hm)
 
 /-- The same limit with the path's average degree written out. -/
 theorem path_density_limit (m : ℕ) (hm : 2 ≤ m) :
     Tendsto (fun n : ℕ => (1 + n * (2 * ((m : ℝ) - 1) / m)) *
       dominationNumber (boxPower (pathGraph m) n) / (m : ℝ)^n) atTop (𝓝 1) := by
-  apply (acpd_path m hm).congr
+  apply (adcp_path m hm).congr
   intro n
   rw [normalizedDominationDensity, path_average_degree, Fintype.card_fin,
     Nat.cast_sub (by omega : 1 ≤ m), Nat.cast_one]
@@ -46,8 +46,8 @@ theorem path_asymptotic (m : ℕ) (hm : 2 ≤ m) :
       (fun n : ℕ => (m : ℝ)^(n+1) / (2 * (n : ℝ) * ((m : ℝ) - 1))) := by
   have : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.mpr hm
   have hμ := averageDegree_pos (path_no_isolates hm)
-  have h := edge_asymptotic_of_density hμ (acpd_path m hm)
+  have h := edge_asymptotic_of_density hμ (adcp_path m hm)
   simpa only [path_edges, Fintype.card_fin, Nat.cast_sub (by omega : 1 ≤ m),
     Nat.cast_one] using h
 
-end ACPD.Power
+end ADCP.Power

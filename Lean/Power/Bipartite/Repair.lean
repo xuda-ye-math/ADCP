@@ -10,7 +10,7 @@ An edge in that coordinate changes the syndrome by precisely its label.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset
 open scoped Classical
 
@@ -98,4 +98,4 @@ theorem repair [Nonempty V] (hp : Flips G p) (hn : NoIsolates G)
   field_simp
   linarith only [h₁, h₂]
 
-end ACPD.Power
+end ADCP.Power

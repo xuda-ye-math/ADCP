@@ -10,7 +10,7 @@ space. This realizes the exact probability without any rounding.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -76,4 +76,4 @@ theorem exists_palettes (𝕂 : Type) [Fintype 𝕂] (hm : 3 ≤ m) (ht : τ < 1
   obtain ⟨W₀, hsub, hW₀⟩ := exists_subset_card_eq hsmall
   exact ⟨W₀, W, hsub, hW, hW₀⟩
 
-end ACPD.General
+end ADCP.General

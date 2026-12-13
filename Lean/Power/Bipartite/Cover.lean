@@ -11,7 +11,7 @@ makes the deficit arbitrarily small while preserving this rate.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset Filter
 open scoped BigOperators Topology Classical
 
@@ -60,4 +60,4 @@ theorem prefix_of_lift (hμ : 0 < averageDegree G) (hs : LiftStep G) : PrefixSup
   filter_upwards [ready_iterate hs hr hr' h j] with k hk
   exact ready_good hμ hε hk hj
 
-end ACPD.Power
+end ADCP.Power

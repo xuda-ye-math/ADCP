@@ -10,7 +10,7 @@ all leaves and differ from all hub neighborhoods by negligible mass.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired.Sizes
+namespace ADCP.Mixed.Paired.Sizes
 open Filter Real Hubs Factor Finset
 open scoped Classical BigOperators Topology
 
@@ -131,4 +131,4 @@ theorem second_limit (ha : 1 < a) (hc : 0 < c) :
   rw [profile, min_eq_right ((div_le_one hp).mpr ha.le), mul_one_div] at h
   exact h
 
-end ACPD.Mixed.Paired.Sizes
+end ADCP.Mixed.Paired.Sizes

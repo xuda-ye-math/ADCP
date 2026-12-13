@@ -10,7 +10,7 @@ For smaller means, a mixture of disjoint stars and isolated vertices works.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 
 /-- No change in just the last factor, preserving its mean, improves the cost. -/
 def LocalMinimum (W A : Factor) : Prop :=
@@ -72,4 +72,4 @@ theorem LocalMinimum.frac_le (h : LocalMinimum W A) :
   unfold ε at hub
   linarith only [hub]
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

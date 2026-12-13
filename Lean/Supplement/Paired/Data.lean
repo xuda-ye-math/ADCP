@@ -9,7 +9,7 @@ neighbors of the fixed vertex.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired
+namespace ADCP.Mixed.Paired
 open Finset SimpleGraph Factor
 open scoped Classical BigOperators
 
@@ -72,4 +72,4 @@ theorem data (hd : 0 < d) (l p : ℕ) :
     SameDegreeData (graph d l p false) (graph d l p true) :=
   ⟨same_degree,endpoint_eq d l p,largest_eq hd⟩
 
-end ACPD.Mixed.Paired
+end ADCP.Mixed.Paired

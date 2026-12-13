@@ -11,7 +11,7 @@ We add one unused label to keep every subsequent step admissible.
 -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Filter
 open scoped Classical Topology
 
@@ -73,4 +73,4 @@ theorem reduction_of_step [Nonempty V] (hs : Step F G C)
     exact le_trans (mul_le_mul_of_nonneg_left
       (sub_le_sub_left (mul_le_mul_of_nonneg_right hc hcap.le) _) (Nat.cast_nonneg J)) hw
 
-end ACPD.General.Labels
+end ADCP.General.Labels

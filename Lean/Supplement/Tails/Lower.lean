@@ -8,7 +8,7 @@ degree is at most the original degree plus the chosen threshold.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Finset
 open scoped Classical BigOperators
 
@@ -53,4 +53,4 @@ theorem uniform_jump_tail_lower (ε : ℝ) (he : 0 < ε) :
   refine ⟨ε/4,by positivity,fun L h => ?_⟩
   linarith only [jump_tail_density L (by positivity : 0 ≤ ε/4),h,he]
 
-end ACPD.Mixed
+end ADCP.Mixed

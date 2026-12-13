@@ -10,7 +10,7 @@ of the extension field and of the dependence between tokens of one block.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -128,4 +128,4 @@ theorem backup_lineCost_le (a : Dir F K) (Y : State K 𝕂 L) (z : Shade K 𝕂)
     exact g.expect_backupLineTests hf hb hP hκ (mem_filter.mp ht).2 a
   · exact g.backupLine_sparse a Y z T hκ ((Nat.le_succ _).trans hd)
 
-end ACPD.General.Frame
+end ADCP.General.Frame

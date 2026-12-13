@@ -11,7 +11,7 @@ mark probability per action.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Filter
 
 def fee (T : ℕ) : ℝ := 4 + 3 * (T : ℝ) + 4 * (T : ℝ)^2
@@ -84,4 +84,4 @@ theorem expense_large (hm : 3 ≤ m) (ht₀ : 0 < τ) (ht : τ < 1)
   rw [← add_mul, ← mul_one_div (fee T)]
   exact mul_le_mul_of_nonneg_right htotal (by positivity)
 
-end ACPD.General
+end ADCP.General

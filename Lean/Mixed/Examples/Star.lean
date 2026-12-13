@@ -11,7 +11,7 @@ regimes the same threshold on the total mean suffices for the matching factors.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor
 
 namespace Star
@@ -111,4 +111,4 @@ theorem star_extremal (ε : ℝ) (he : 0 < ε) :
       _ ≤ (1 + 8*η) * lowerModel s := hcost
       _ = _ := by unfold η; ring
 
-end ACPD.Mixed
+end ADCP.Mixed

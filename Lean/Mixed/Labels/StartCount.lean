@@ -4,7 +4,7 @@ import General.Probability.Tests
 /-! # Collisions under a uniform joint labeling -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -102,4 +102,4 @@ theorem seen_spoil (H : Factor) (φ : H.V → F × Fin b) (x : H.V) :
   exact hs.trans (add_le_add (Nat.cast_le.mpr hc) le_rfl)
 
 end Label
-end ACPD.Mixed
+end ADCP.Mixed

@@ -9,7 +9,7 @@ the degree threshold, the required mean is uniform in all factor lists.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor
 
 private theorem density_after_trim {L M : List Factor} {δ : ℝ} (hδ : 0 ≤ δ)
@@ -49,4 +49,4 @@ theorem uniform_degree_tail_upper (ε : ℝ) (he : 0 < ε) :
   apply lt_of_mul_lt_mul_left _ hsmall.le
   linarith only [h₂,h₃,hδe]
 
-end ACPD.Mixed
+end ADCP.Mixed

@@ -8,7 +8,7 @@ degree incident to a small set without a maximum degree assumption.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -51,4 +51,4 @@ theorem sum_deg_le_mass (A : Factor) (T : Finset A.V) :
   exact div_le_div_of_nonneg_right
     (hc.trans (mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg _))) (by positivity)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

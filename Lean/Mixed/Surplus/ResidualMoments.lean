@@ -8,7 +8,7 @@ to U. Reversing those edges bounds both losses by the degree sum on U.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Residual
+namespace ADCP.Mixed.Factor.Residual
 open Finset
 open scoped Classical BigOperators
 
@@ -83,4 +83,4 @@ theorem mean_induced (U : Finset A.V) [Nonempty ↥(Uᶜ : Finset A.V)] :
     ← mul_div_assoc, ← add_div]
   exact div_le_div_of_nonneg_right (lost_degree A U) (by positivity)
 
-end ACPD.Mixed.Factor.Residual
+end ADCP.Mixed.Factor.Residual

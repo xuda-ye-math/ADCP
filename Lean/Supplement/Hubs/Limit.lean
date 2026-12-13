@@ -10,7 +10,7 @@ the full hub degree per center in the union of their neighborhoods.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor Filter Real
 open scoped Classical BigOperators Topology
 
@@ -152,4 +152,4 @@ theorem power_limit (ha : 0 < a) (hC : 0 < C)
     Tendsto (fun n => normalizedDominationDensity (A n).G n) atTop (𝓝 (profile a c)) :=
   tendsto_order.mpr ⟨lower_limit ha hm he hb T ht hd hj, upper_limit ha hC hm he hb S hp hs⟩
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

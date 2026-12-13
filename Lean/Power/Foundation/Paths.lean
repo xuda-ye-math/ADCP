@@ -1,9 +1,9 @@
-import ACPD.Foundation.Graph
+import ADCP.Foundation.Graph
 
 /-! # Degrees and number of edges of a path -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset SimpleGraph
 open scoped Classical
 
@@ -46,4 +46,4 @@ theorem path_degree_le_two {m : ℕ} (x : Fin m) : (pathGraph m).degree x ≤ 2 
   rw [mem_insert, mem_singleton]
   omega
 
-end ACPD.Power
+end ADCP.Power

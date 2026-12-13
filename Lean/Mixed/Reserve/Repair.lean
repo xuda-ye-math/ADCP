@@ -9,7 +9,7 @@ prefix by a graph isomorphism or reassociating the product preserves it.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -94,4 +94,4 @@ def reserve (B : Factor) (T : Finset B.V) : Demand where
   change ((univ : Finset B.V).card : ℝ) / Fintype.card B.V = 1
   rw [card_univ, div_self (by positivity)]
 
-end ACPD.Mixed
+end ADCP.Mixed

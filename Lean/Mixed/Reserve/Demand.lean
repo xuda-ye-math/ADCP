@@ -9,7 +9,7 @@ pair with second coordinate in T. The price is that cost on B alone.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -25,4 +25,4 @@ structure Demand where
   repair : ∀ (A B : Factor) {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q] (f : A.V → Q),
     (Fintype.card Q:ℝ) * cost (A.box B) ≤ mass + ((Fintype.card Q:ℝ) - A.weight f) * cost B
 
-end ACPD.Mixed
+end ADCP.Mixed

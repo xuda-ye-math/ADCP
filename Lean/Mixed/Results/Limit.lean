@@ -4,7 +4,7 @@ import Mixed.Product.Lower
 /-! # Uniform density estimates for bounded-degree Cartesian products (Section 5.2, Theorem 1) -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Filter
@@ -122,4 +122,4 @@ theorem varying_mixed_density {ι : Type*} {l : Filter ι} {I : ι → Type}
   rw [Real.dist_eq]
   exact h _ (A n) hcap hlarge
 
-end ACPD.Mixed
+end ADCP.Mixed

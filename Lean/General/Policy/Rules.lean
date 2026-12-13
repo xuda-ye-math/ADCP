@@ -4,7 +4,7 @@ import General.Probability.Tests
 /-! # The two matching rules and their common randomness -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -88,4 +88,4 @@ theorem pass_next (W : Finset 𝕂) (U : Mask (K × 𝕂) F L) (Y : State K 𝕂
     exact ⟨h, hw, hs a, hd a⟩
 
 end Frame
-end ACPD.General
+end ADCP.General

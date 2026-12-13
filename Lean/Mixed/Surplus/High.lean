@@ -11,7 +11,7 @@ targets by a single open neighborhood.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset SurplusCount
 open scoped Classical BigOperators
 
@@ -88,4 +88,4 @@ theorem cover_high_surplus (L : List Factor) {T S : Finset (chain L).V} {h : ℝ
       rintro ⟨a,z⟩ hz ⟨b,t⟩ ht
       exact fun he => ((hu a z hz).trans_lt (hw b t ht)).ne (congrArg (maxCoordDeg L) he)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

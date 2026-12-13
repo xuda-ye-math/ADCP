@@ -10,7 +10,7 @@ successful records.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -72,4 +72,4 @@ theorem freeze {D : ℝ}
   simp only [cost, expect_add_distrib, expect_sub_distrib, Fintype.expect_const] at hπ
   exact hπ
 
-end ACPD.General.Frame
+end ADCP.General.Frame

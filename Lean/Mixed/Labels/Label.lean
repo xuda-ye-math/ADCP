@@ -10,7 +10,7 @@ distinct joint labels `(P(y), χ(y))`, giving `u_*(P, χ) ≤ u(P, χ)` (eq. (4.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset General
 open scoped Classical BigOperators
 
@@ -79,4 +79,4 @@ lemma of_similar (h : A.Similar B) (hd : HasLabel A F L u) : HasLabel B F L u :=
   · simpa [ψ'] using hl
 
 end HasLabel
-end ACPD.Mixed
+end ADCP.Mixed

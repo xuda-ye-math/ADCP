@@ -2,13 +2,13 @@
 
 **结论**　没有发现所核公开定理把支配问题换成较弱问题、漏掉孤立点、遗漏极值可行对象或依靠空可行集成立。几个容易误读的地方是均值必须可实现、极值近似采用相对误差、单个乘积序列的 surplus 等价判据有对数差的适用条件，以及混合 Hamming 的坐标小量条件只作充分条件。
 
-审核根据只读快照 /tmp/acpd-split-wGlInP 中的 Lean 源码和顶层说明进行。以下行号均指该快照。测试文件 /tmp/ACPDMixedProbe.lean 仅导入 Mixed，在 /data/projects/ACPD/Lean 的已有编译环境中运行。审核覆盖定义、定理接口、关键证明连接和公理依赖，不涉及源码外的文献表述，也没有重建全部依赖。
+审核根据只读快照 /tmp/adcp-split-wGlInP 中的 Lean 源码和顶层说明进行。以下行号均指该快照。测试文件 /tmp/ADCPMixedProbe.lean 仅导入 Mixed，在 /data/projects/ADCP/Lean 的已有编译环境中运行。审核覆盖定义、定理接口、关键证明连接和公理依赖，不涉及源码外的文献表述，也没有重建全部依赖。
 
 ## 1. 词、图和支配数
 
 - Mixed/Basic.lean 16–46 的 Factor 只要求非空有限顶点型和 SimpleGraph。各坐标可用不同顶点类型、不同基数和不同图，重复因子也允许。连通性、正最小度、正平均度、正则性均未要求。无边图、单点图、部分孤立的图都符合。顶点型与积的索引型限 Lean 的 Type 0，所有通常意义的有限对象都有这种表示。空顶点图不在范围内，其密度的分母本来也会为零。
 - bundle 的词是依赖函数。相邻要求某坐标上的两个字母相邻且其余坐标相同。简单图无环保证恰好一处不同。chain 以单顶点无边图为空积，递归取 Mathlib 笛卡尔图积。Mixed/Product.lean 49–84 用同构把任意有限族与保留重数的列表对接。空索引族的积有一个顶点。有限索引的可判等实例可用经典逻辑取得，独立测试的 Row 中不需要该字段。
-- ACPD/GraphModel.lean 106–136 的 IsDominatingSet 是所选点的**闭**邻域之并覆盖全图。dominationNumber 是所有此类集合基数的自然数下确界。全体顶点给出可行集，dominationNumber_spec、dominationNumber_le 分别证明达到与最小性。孤立点只能自身覆盖。独立测试另以“集合外的每个词都有集合内的邻居”为定义，枚举所有覆盖集合并取有限最小值，再证明相邻、支配及最小值逐一等价（测试 36–58、114–143）。
+- ADCP/GraphModel.lean 106–136 的 IsDominatingSet 是所选点的**闭**邻域之并覆盖全图。dominationNumber 是所有此类集合基数的自然数下确界。全体顶点给出可行集，dominationNumber_spec、dominationNumber_le 分别证明达到与最小性。孤立点只能自身覆盖。独立测试另以“集合外的每个词都有集合内的邻居”为定义，枚举所有覆盖集合并取有限最小值，再证明相邻、支配及最小值逐一等价（测试 36–58、114–143）。
 
 ## 2. 归一化、总平均度、因子二阶矩
 
@@ -20,7 +20,7 @@ Q=\sum_i \frac{\sum_{x\in V_i}d_i(x)^2}{N_i},\qquad
 \rho=\frac{(1+\mu)\gamma}{\prod_iN_i}.
 $$
 
-Mixed/Basic.lean 49–59、Mixed/Moments.lean 26–35、83–120、150–160 和 ACPD/GraphTheorem.lean 19–30 证明积的均值是各均值之和，energy 则先在每个因子内部取度数平方的均值，再求和。积图度的二阶矩还含交叉项。例如两个 $K_2$ 的 $Q=2$，积图每点度数为 2，积图二阶矩为 4。独立测试 61–69、81–90、145–176 从边数、邻集基数及全词集基数出发证明相应等式。所有度为零时 $\mu=Q=0$，积图无边，$\gamma=\prod_iN_i$，故 $\rho=1$。
+Mixed/Basic.lean 49–59、Mixed/Moments.lean 26–35、83–120、150–160 和 ADCP/GraphTheorem.lean 19–30 证明积的均值是各均值之和，energy 则先在每个因子内部取度数平方的均值，再求和。积图度的二阶矩还含交叉项。例如两个 $K_2$ 的 $Q=2$，积图每点度数为 2，积图二阶矩为 4。独立测试 61–69、81–90、145–176 从边数、邻集基数及全词集基数出发证明相应等式。所有度为零时 $\mu=Q=0$，积图无边，$\gamma=\prod_iN_i$，故 $\rho=1$。
 
 Mixed/Limit.lean 89–119 的 uniform_mixed_density 量词是对每个实数 $D\ge1$ 和 $\varepsilon>0$，存在只依赖二者的 $M>0$，随后对所有有限索引、因子族，若各因子逐点度数不超过 $D$ 且 $\mu\ge M$，则 $|\rho-1|<\varepsilon$。没有对行的维数、因子顶点数或个别平均度的下界。仅让维数增长无法确保 $\mu$ 增长，例如可以不断追加无边图。固定图情形在 Mixed/Fixed.lean 20–56 分开处理零均值和正均值，fixed_power 覆盖全部非空有限图，只有以边数作分母的 fixed_asymptotic 要求正边数。Mixed/Grid.lean 28–72 要求每一边长至少 2，故总均值至少是维数，维数阈值可统一。
 
@@ -62,10 +62,10 @@ $$
 
 ## 5. 测试复核
 
-在 /data/projects/ACPD/Lean 执行
+在 /data/projects/ADCP/Lean 执行
 
 ~~~sh
-lake env lean -DwarningAsError=true /tmp/ACPDMixedProbe.lean
+lake env lean -DwarningAsError=true /tmp/ADCPMixedProbe.lean
 ~~~
 
 Lean 4.34.1 退出码为 0。唯一 import 为 Mixed。测试 189–209 的 uniform_words 与 criterion_words 的结论与假设均使用 15–77 的独立定义。共 22 项 #print axioms（含主要原定理和测试结论）均只列出 propext、Classical.choice、Quot.sound，没有附加公理、占位证明或原生求值。测试验证的是公开定理与独立定义间的语义连接，所用极限结论来自已导入的定理。

@@ -1,8 +1,8 @@
 \section{Formal verification in Lean~4}\label{sec:verification}
 
-All headline results of this paper (Theorems~\ref{thm:products}, \ref{thm:extrema}, \ref{thm:criterion}, and~\ref{thm:values}, Corollaries~\ref{cor:powers}, \ref{cor:codes}, \ref{cor:connected}, and~\ref{cor:thresholds}, and Propositions~\ref{prop:nonattainment}--\ref{prop:bridge}) have been formally verified in Lean~4.34.1 against Mathlib (pinned revision \texttt{d13f23b723b8}). The Lean project consists of $288$ modules across six libraries (\texttt{ACPD}, \texttt{Power}, \texttt{General}, \texttt{Mixed}, \texttt{Supplement}, and \texttt{Covering}), compiled with warnings treated as errors.
+All headline results of this paper (Theorems~\ref{thm:products}, \ref{thm:extrema}, \ref{thm:criterion}, and~\ref{thm:values}, Corollaries~\ref{cor:powers}, \ref{cor:codes}, \ref{cor:connected}, and~\ref{cor:thresholds}, and Propositions~\ref{prop:nonattainment}--\ref{prop:bridge}) have been formally verified in Lean~4.34.1 against Mathlib (pinned revision \texttt{d13f23b723b8}). The Lean project consists of $288$ modules across six libraries (\texttt{ADCP}, \texttt{Power}, \texttt{General}, \texttt{Mixed}, \texttt{Supplement}, and \texttt{Covering}), compiled with warnings treated as errors.
 
-Verification runs two separate kernel checks. First, a standalone replay script collects $151$ selected public theorems together with their transitive dependencies, comprising $60\,827$ declarations in total, and replays them in an empty Lean kernel environment at trust level zero, confirming that no \texttt{sorry}, \texttt{unsafe}, or \texttt{partial} declaration occurs and that only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) are used. Second, \texttt{leanchecker} verifies all $288$ compiled library modules. Nine additional probe files inspect the public statements and axioms or compare the library definitions with independently formulated graph-power and Hamming covering problems using sets of tuples and \texttt{Nat.find}. Table~\ref{tab:lean} lists representative verified Lean declarations under the \texttt{ACPD} namespace for the main statements of this paper.
+Verification runs two separate kernel checks. First, a standalone replay script collects $151$ selected public theorems together with their transitive dependencies, comprising $60\,827$ declarations in total, and replays them in an empty Lean kernel environment at trust level zero, confirming that no \texttt{sorry}, \texttt{unsafe}, or \texttt{partial} declaration occurs and that only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) are used. Second, \texttt{leanchecker} verifies all $288$ compiled library modules. Nine additional probe files inspect the public statements and axioms or compare the library definitions with independently formulated graph-power and Hamming covering problems using sets of tuples and \texttt{Nat.find}. Table~\ref{tab:lean} lists representative verified Lean declarations under the \texttt{ADCP} namespace for the main statements of this paper.
 
 \begin{table}[!htb]
 \centering
@@ -11,10 +11,10 @@ Verification runs two separate kernel checks. First, a standalone replay script 
 \renewcommand{\arraystretch}{1.16}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
-\textbf{Paper statement} & \textbf{Lean declaration(s) (in \texttt{ACPD})} & \textbf{Module} \\
+\textbf{Paper statement} & \textbf{Lean declaration(s) (in \texttt{ADCP})} & \textbf{Module} \\
 \midrule
 Theorem~\ref{thm:products} & \texttt{Mixed.uniform\_mixed\_density} & \texttt{Mixed/Results/Limit.lean} \\
-Corollary~\ref{cor:powers}(a) & \texttt{acpd\_explicit}, \texttt{dominationNumber\_boxPower\_asymptotic} & \texttt{General.lean} \\
+Corollary~\ref{cor:powers}(a) & \texttt{adcp\_explicit}, \texttt{dominationNumber\_boxPower\_asymptotic} & \texttt{General.lean} \\
 Corollary~\ref{cor:powers}(b) & \texttt{Mixed.uniform\_grid\_density} & \texttt{Mixed/Examples/Grid.lean} \\
 Corollary~\ref{cor:codes}(a) & \texttt{Codes.radius\_one\_uniform}, \texttt{Codes.radius\_one\_limit}, \texttt{Codes.sphere\_covering\_bound} & \texttt{Covering/Limit.lean}, \texttt{Covering/UnitBalls.lean} \\
 Corollary~\ref{cor:codes}(b) & \texttt{Mixed.hamming\_small\_max} & \texttt{Supplement/Statements.lean} \\
@@ -30,6 +30,6 @@ Proposition~\ref{prop:bridge} & \texttt{Mixed.Bridge.bridge\_density} & \texttt{
 Theorem~\ref{thm:values} & \texttt{Mixed.uniform\_connected\_values}, \texttt{Mixed.prescribed\_connected\_values} & \texttt{Supplement/Spectrum/Values.lean} \\
 \bottomrule
 \end{tabularx}
-\caption{Correspondence between the main theorems, corollaries, and propositions of the paper and representative verified Lean~4 declarations in the \texttt{ACPD} namespace.}
+\caption{Correspondence between the main theorems, corollaries, and propositions of the paper and representative verified Lean~4 declarations in the \texttt{ADCP} namespace.}
 \label{tab:lean}
 \end{table}

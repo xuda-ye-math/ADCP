@@ -1,44 +1,44 @@
-ACPD.Power.acpd_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+ADCP.Power.adcp_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
   (hn : NoIsolates G) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
-ACPD.Power.acpd_all_bipartite {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (h : G.IsBipartite) :
+ADCP.Power.adcp_all_bipartite {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (h : G.IsBipartite) :
   Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
-ACPD.Power.acpd_connected_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsBipartite)
+ADCP.Power.adcp_connected_bipartite {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsBipartite)
   (hc : G.Connected) : Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
-ACPD.Power.bipartite_asymptotic {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
+ADCP.Power.bipartite_asymptotic {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V] (h : G.IsBipartite)
   (hn : NoIsolates G) :
   (fun n => ↑(dominationNumber (boxPower G n))) ~[atTop] fun n =>
     ↑(Fintype.card V) ^ (n + 1) / (2 * ↑n * ↑G.edgeSet.ncard)
-ACPD.Power.acpd_tree {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsTree) :
+ADCP.Power.adcp_tree {V : Type} {G : SimpleGraph V} [Fintype V] [Nontrivial V] (h : G.IsTree) :
   Tendsto (normalizedDominationDensity G) atTop (𝓝 1)
-ACPD.Power.dominationNumber_lower {V : Type} (G : SimpleGraph V) [Fintype V] [Nonempty V] (n : ℕ) :
+ADCP.Power.dominationNumber_lower {V : Type} (G : SimpleGraph V) [Fintype V] [Nonempty V] (n : ℕ) :
   ↑(Fintype.card V) ^ n / (1 + ↑(Fintype.card V) + ↑n * averageDegree G) ≤ ↑(dominationNumber (boxPower G n))
-ACPD.Power.acpd_path (m : ℕ) (hm : 2 ≤ m) : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph m)) atTop (𝓝 1)
-ACPD.Power.path_density_limit (m : ℕ) (hm : 2 ≤ m) :
+ADCP.Power.adcp_path (m : ℕ) (hm : 2 ≤ m) : Tendsto (normalizedDominationDensity (SimpleGraph.pathGraph m)) atTop (𝓝 1)
+ADCP.Power.path_density_limit (m : ℕ) (hm : 2 ≤ m) :
   Tendsto
     (fun n => (1 + ↑n * (2 * (↑m - 1) / ↑m)) * ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n)) / ↑m ^ n)
     atTop (𝓝 1)
-ACPD.Power.path_asymptotic (m : ℕ) (hm : 2 ≤ m) :
+ADCP.Power.path_asymptotic (m : ℕ) (hm : 2 ≤ m) :
   (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph m) n))) ~[atTop] fun n =>
     ↑m ^ (n + 1) / (2 * ↑n * (↑m - 1))
-ACPD.Power.uniform_path_density (δ : ℝ) (hδ : 0 < δ) :
+ADCP.Power.uniform_path_density (δ : ℝ) (hδ : 0 < δ) :
   ∀ᶠ (n : ℕ) in atTop, ∀ (m : ℕ), 2 ≤ m → |normalizedDominationDensity (SimpleGraph.pathGraph m) n - 1| < δ
-ACPD.Power.varying_path_density (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+ADCP.Power.varying_path_density (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
   Tendsto (fun n => normalizedDominationDensity (SimpleGraph.pathGraph (m n)) n) atTop (𝓝 1)
-ACPD.Power.varying_path_asymptotic (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
+ADCP.Power.varying_path_asymptotic (m : ℕ → ℕ) (hm : ∀ (n : ℕ), 2 ≤ m n) :
   (fun n => ↑(dominationNumber (boxPower (SimpleGraph.pathGraph (m n)) n))) ~[atTop] fun n =>
     ↑(m n) ^ (n + 1) / (2 * ↑n * (↑(m n) - 1))
-ACPD.Power.grid_lower_degree (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
+ADCP.Power.grid_lower_degree (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
   1 - 1 / (2 + ↑n * averageDegree (SimpleGraph.pathGraph m)) ≤ normalizedDominationDensity (SimpleGraph.pathGraph m) n
-'ACPD.Power.acpd_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.acpd_all_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.acpd_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.acpd_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.acpd_path' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.uniform_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.varying_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.varying_path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Power.grid_lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_all_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_connected_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.bipartite_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.dominationNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.adcp_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.uniform_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.varying_path_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.varying_path_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Power.grid_lower_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

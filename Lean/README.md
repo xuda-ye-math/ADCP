@@ -1,6 +1,6 @@
-# ACPD 的 Lean 4 形式化
+# ADCP 的 Lean 4 形式化
 
-本目录是独立的 Lean 4 项目，对应论文《Asymptotic Domination in Cartesian Products of Graphs》（共 8 节正文与附录 A，包含 4 条主定理与 4 条推论：Theorem 1、Corollaries 2–4、Theorem 5、Corollary 6、Theorem 7、Theorem 8 及 Propositions 8–12）。若先查看有界最大度混合乘积主定理（Theorem 1），可从 [Mixed/Results/Limit.lean](Mixed/Results/Limit.lean) 中的 `ACPD.Mixed.uniform_mixed_density` 开始；若查看固定图幂定理（Corollary 2(a)），可先看 [General.lean](General.lean) 中的 `ACPD.acpd_explicit`；若关心半径一覆盖码（Corollary 3(a)），可从 [Covering/Limit.lean](Covering/Limit.lean) 的 `ACPD.Codes.radius_one_uniform` 与 `ACPD.Codes.radius_one_limit` 开始。
+本目录是独立的 Lean 4 项目，对应论文《Asymptotic Domination in Cartesian Products of Graphs》（共 8 节正文与附录 A，包含 4 条主定理与 4 条推论：Theorem 1、Corollaries 2–4、Theorem 5、Corollary 6、Theorem 7、Theorem 8 及 Propositions 8–12）。若先查看有界最大度混合乘积主定理（Theorem 1），可从 [Mixed/Results/Limit.lean](Mixed/Results/Limit.lean) 中的 `ADCP.Mixed.uniform_mixed_density` 开始；若查看固定图幂定理（Corollary 2(a)），可先看 [General.lean](General.lean) 中的 `ADCP.adcp_explicit`；若关心半径一覆盖码（Corollary 3(a)），可从 [Covering/Limit.lean](Covering/Limit.lean) 的 `ADCP.Codes.radius_one_uniform` 与 `ADCP.Codes.radius_one_limit` 开始。
 
 对有限非空简单图的笛卡尔积 $H = G_1 \square \cdots \square G_n$，记总平均度 $\Lambda = \sum_{i=1}^n \bar{d}(G_i)$、平均闭邻域大小 $t_H = 1 + \Lambda$ 与归一化支配密度 $\mathcal{D}(H) = t_H \gamma(H) / |V(H)|$。当因子最大度一致有界（$\le \Delta$）且 $\Lambda \to \infty$ 时，Theorem 1 证明 $\mathcal{D}(H) \to 1$ 一致成立。对固定有限非空简单图 $G$，Corollary 2(a) 给出
 
@@ -30,7 +30,7 @@ lake env lean -DwarningAsError=true verification/GeneralAudit.lean
 ```sh
 lake --wfail --no-cache build Covering
 lake env lean -DwarningAsError=true verification/CoveringAudit.lean
-lake env lean -DwarningAsError=true verification/independent/ACPDCodeProbe.lean
+lake env lean -DwarningAsError=true verification/independent/ADCPCodeProbe.lean
 ```
 
 完整复核只需要已经取得依赖。命令在临时目录中重建全部项目模块，只共享 `.lake/packages`，不复用本项目已编译的对象。`--logs` 后给一个尚不存在的目录。省略该选项时只向终端输出。
@@ -47,25 +47,25 @@ python3 -B verification/check.py --clean --logs verification/logs/my-run
 
 | 入口 | 模块数 | 内容及主要声明 |
 | --- | ---: | --- |
-| [ACPD](ACPD.lean) | 56 | 三点路径的专门证明。[`acpd_pathGraph_three`](ACPD/GraphTheorem.lean) 给出图上的极限，[`acpd_p3`](ACPD/Theorem.lean) 给出三元词版本。 |
-| [Power](Power.lean) | 58 | 任意[路径](Power/Path.lean)、[二分图](Power/Bipartite/Recursive.lean)以及可变阶路径。见 `ACPD.Power.acpd_path`、`acpd_all_bipartite` 和 `uniform_path_density`。 |
-| [General](General.lean) | 80 | 任意固定图的直接证明。`ACPD.acpd`、`ACPD.acpd_explicit` 和 `ACPD.dominationNumber_boxPower_asymptotic`。 |
+| [ADCP](ADCP.lean) | 56 | 三点路径的专门证明。[`adcp_pathGraph_three`](ADCP/GraphTheorem.lean) 给出图上的极限，[`adcp_p3`](ADCP/Theorem.lean) 给出三元词版本。 |
+| [Power](Power.lean) | 58 | 任意[路径](Power/Path.lean)、[二分图](Power/Bipartite/Recursive.lean)以及可变阶路径。见 `ADCP.Power.adcp_path`、`adcp_all_bipartite` 和 `uniform_path_density`。 |
+| [General](General.lean) | 80 | 任意固定图的直接证明。`ADCP.adcp`、`ADCP.adcp_explicit` 和 `ADCP.dominationNumber_boxPower_asymptotic`。 |
 | [Mixed](Mixed.lean) | 136 | [混合乘积](Mixed/Results/Limit.lean)、[固定幂](Mixed/Results/Fixed.lean)、[网格](Mixed/Examples/Grid.lean)、[汉明图](Mixed/Examples/Hamming.lean)、[连通支配](Mixed/Connected/Limit.lean)、极值和判据。 |
 | [Supplement](Supplement.lean) | 198 | [论文中的有限估计与判据](Supplement/Statements.lean)、极值能否取到、树及成对例子、[任意目标序列](Supplement/Spectrum/Values.lean)和尾部条件。 |
 | [Covering](Covering.lean) | 96 | 直接用汉明距离定义的覆盖码，最小大小、计数下界、固定和可变字母表极限、非素数幂实例。 |
 
-[图的定义](ACPD/Foundation/Graph.lean)中，`boxPower` 递归使用笛卡尔积，`dominationNumber` 取有限支配集基数的最小值。`n=0` 对应单顶点。[词模型](Power/Foundation/Product.lean)将递归积同构到长度为 $n$ 的词空间。[混合乘积](Mixed/Product/Basic.lean)用 `Factor` 封装各自的顶点类型，`chain` 接受不同因子组成的列表，`bundle` 使用有限指标族。
+[图的定义](ADCP/Foundation/Graph.lean)中，`boxPower` 递归使用笛卡尔积，`dominationNumber` 取有限支配集基数的最小值。`n=0` 对应单顶点。[词模型](Power/Foundation/Product.lean)将递归积同构到长度为 $n$ 的词空间。[混合乘积](Mixed/Product/Basic.lean)用 `Factor` 封装各自的顶点类型，`chain` 接受不同因子组成的列表，`bundle` 使用有限指标族。
 
-`General` 和 `Mixed` 共享有限构造。`Mixed` 不依赖 `General.Powers`、`ACPD.P3` 或二分图专用的证明。`Covering` 只导入混合乘积证明中需要的部分，不经由 `Supplement`。旧文件名和新模块的对应关系见 [migration.tsv](verification/migration.tsv) 与 [supplement.tsv](verification/supplement.tsv)。
+`General` 和 `Mixed` 共享有限构造。`Mixed` 不依赖 `General.Powers`、`ADCP.P3` 或二分图专用的证明。`Covering` 只导入混合乘积证明中需要的部分，不经由 `Supplement`。旧文件名和新模块的对应关系见 [migration.tsv](verification/migration.tsv) 与 [supplement.tsv](verification/supplement.tsv)。
 
 ### 论文 8 节与附录 A 结构对应
 
-下列声明默认位于 `ACPD.Mixed` 中（固定图幂与覆盖码位于 `ACPD` 与 `ACPD.Codes`）：
+下列声明默认位于 `ADCP.Mixed` 中（固定图幂与覆盖码位于 `ADCP` 与 `ADCP.Codes`）：
 
-- **第 1–2 节（引言、核心记号与相关工作）**：[`ACPD/Foundation/Graph.lean`](ACPD/Foundation/Graph.lean) 定义笛卡尔幂 `boxPower`、支配数 `dominationNumber`、平均度 `averageDegree` 与归一化支配密度 `normalizedDominationDensity`（$\mathcal{D}(G^{\square n})$）；[`Mixed/Product/Basic.lean`](Mixed/Product/Basic.lean) 定义一般有限乘积 `Factor`、`chain`、`bundle` 与 `density`（$\mathcal{D}(H)$）；第 2 节为覆盖码与图积支配的文献综述，不引入独立形式化声明。
-- **第 3 节（线性超图随机贪心匹配）**：[`ACPD.Packing.System.small_population`](ACPD/Packing/Bound.lean) 形式化了供构造使用的有限匹配估计（固定势超图 `eligible`、度上限 $B$、初始活点上限 $|V_0| \le kN$、填充长度 $\Pi = NB$，并由 [`General/Matching/WebPacking.lean`](General/Matching/WebPacking.lean) 做参数重标度以对应 Lemma 1）；[`ACPD.Packing.System.expect_card_deps_le`](ACPD/Packing/History.lean) 给出有限顶点依赖闭包界 $(1 + kB/|E|)^j$（对应 Lemma 2，在 4.3 节给出有限查询界 $\exp((r+1)s_1)$，而论文将其进一步收紧为 $C_1 = \frac{r}{r+1}(e^{(r+1)s_1} - 1)$）。
+- **第 1–2 节（引言、核心记号与相关工作）**：[`ADCP/Foundation/Graph.lean`](ADCP/Foundation/Graph.lean) 定义笛卡尔幂 `boxPower`、支配数 `dominationNumber`、平均度 `averageDegree` 与归一化支配密度 `normalizedDominationDensity`（$\mathcal{D}(G^{\square n})$）；[`Mixed/Product/Basic.lean`](Mixed/Product/Basic.lean) 定义一般有限乘积 `Factor`、`chain`、`bundle` 与 `density`（$\mathcal{D}(H)$）；第 2 节为覆盖码与图积支配的文献综述，不引入独立形式化声明。
+- **第 3 节（线性超图随机贪心匹配）**：[`ADCP.Packing.System.small_population`](ADCP/Packing/Bound.lean) 形式化了供构造使用的有限匹配估计（固定势超图 `eligible`、度上限 $B$、初始活点上限 $|V_0| \le kN$、填充长度 $\Pi = NB$，并由 [`General/Matching/WebPacking.lean`](General/Matching/WebPacking.lean) 做参数重标度以对应 Lemma 1）；[`ADCP.Packing.System.expect_card_deps_le`](ADCP/Packing/History.lean) 给出有限顶点依赖闭包界 $(1 + kB/|E|)^j$（对应 Lemma 2，在 4.3 节给出有限查询界 $\exp((r+1)s_1)$，而论文将其进一步收紧为 $C_1 = \frac{r}{r+1}(e^{(r+1)s_1} - 1)$）。
 - **第 4 节（有限域标签压缩）**：`General/` 与 [`Mixed/Labels/`](Mixed/Labels/Iteration.lean) 在特征 2 有限域扩域 $\mathbb{K}/F$ 上实现两阶段匹配压缩（其中 [`uniform_reduction`](Supplement/Reduction/Uniform.lean) 精确匹配 Lemma 14 的量词顺序，[`uniform_prefix`](Mixed/Labels/Iteration.lean) 对应 Proposition 2），第二标签字母表大小记为 $L$。
-- **第 5 节（有界度乘积、覆盖码与连通支配）**：[`demand_bound`](Mixed/Reserve/Bound.lean) 与 [`prescribed_suffixes`](Supplement/Statements.lean) 对应 Proposition 3，[`finite_cap`](Supplement/Statements.lean) 对应 Proposition 4；[`uniform_mixed_density`](Mixed/Results/Limit.lean) 对应 **Theorem 1**；[`acpd_explicit` / `dominationNumber_boxPower_asymptotic`](General.lean) 与 [`uniform_grid_density`](Mixed/Examples/Grid.lean) 对应 **Corollary 2**；[`Codes.radius_one_uniform` / `Codes.radius_one_limit`](Covering/Limit.lean)、[`Codes.sphere_covering_bound`](Covering/UnitBalls.lean) 与 [`hamming_small_max`](Supplement/Statements.lean) 对应 **Corollary 3**；[`uniform_connected_mixed_density`](Mixed/Connected/Limit.lean) 与 [`connected_equivalent_domination`](Mixed/Connected/Power.lean) 对应 **Corollary 4**。
+- **第 5 节（有界度乘积、覆盖码与连通支配）**：[`demand_bound`](Mixed/Reserve/Bound.lean) 与 [`prescribed_suffixes`](Supplement/Statements.lean) 对应 Proposition 3，[`finite_cap`](Supplement/Statements.lean) 对应 Proposition 4；[`uniform_mixed_density`](Mixed/Results/Limit.lean) 对应 **Theorem 1**；[`adcp_explicit` / `dominationNumber_boxPower_asymptotic`](General.lean) 与 [`uniform_grid_density`](Mixed/Examples/Grid.lean) 对应 **Corollary 2**；[`Codes.radius_one_uniform` / `Codes.radius_one_limit`](Covering/Limit.lean)、[`Codes.sphere_covering_bound`](Covering/UnitBalls.lean) 与 [`hamming_small_max`](Supplement/Statements.lean) 对应 **Corollary 3**；[`uniform_connected_mixed_density`](Mixed/Connected/Limit.lean) 与 [`connected_equivalent_domination`](Mixed/Connected/Power.lean) 对应 **Corollary 4**。
 - **第 6 节（二阶矩预算下的极值密度）**：[`moment_supremum`、`cap_supremum`](Mixed/Extremal/Upper.lean) 与 [`moment_infimum`](Mixed/Extremal/Infimum.lean) 对应 **Theorem 5**；[`cap_threshold`](Mixed/Extremal/Threshold.lean) 与 [`moment_threshold`](Mixed/Extremal/Infimum.lean) 对应 **Corollary 6**。
 - **第 7 节（因子层面的渐近最优充要判据）**：[`gap_criterion`](Supplement/Statements.lean) 对应 **Theorem 7**，以 `surplusAt`（与兼容别名 `excessAt`）形式化 $\mathcal{S}_\delta(H)$；[`surplus_criterion_energy`](Mixed/Surplus/Criterion.lean) 显式列出总平均度发散条件，前者由间隙条件推出这一点。
 - **第 8 节（极值不可达性与可变基图）**：[`sSup_capRange_notMem` / `sSup_momentRange_notMem`](Supplement/Supremum/Nonattainment.lean)（Proposition 8）、[`moment_minimizer_saturates` / `moment_inf_not_mem_irrational`](Supplement/Infimum/Nonattainment.lean)（Proposition 9）、[`varying_trees`](Supplement/Trees/Limit.lean)（Proposition 10）、[`equal_degree_data`](Supplement/Paired/Result.lean)（Proposition 11）、[`Bridge.bridge_density`](Supplement/Bridge/Limit.lean)（Proposition 12），以及 [`uniform_connected_values` / `prescribed_connected_values`](Supplement/Spectrum/Values.lean) 对应 **Theorem 8**（允许第 $n$ 维选取可变连通图 $G_n$ 逼近任意非负目标序列 $r_n$，当 $r_n \le 1$ 时可取树）。
@@ -73,13 +73,13 @@ python3 -B verification/check.py --clean --logs verification/logs/my-run
 
 ### 覆盖码
 
-[`ACPD.Codes.K q n R`](Covering/Basic.lean) 对所有码取最小基数。距离由 Mathlib 的 `hammingDist` 给出。`minimum_eq_K` 说明重命名字母不改变答案。[`K_one_eq_dominationNumber`](Covering/UnitBalls.lean) 证明 $K_q(n,1)=\gamma(K_q^{\square n})$，同文件还证明了球的大小及球覆盖下界。
+[`ADCP.Codes.K q n R`](Covering/Basic.lean) 对所有码取最小基数。距离由 Mathlib 的 `hammingDist` 给出。`minimum_eq_K` 说明重命名字母不改变答案。[`K_one_eq_dominationNumber`](Covering/UnitBalls.lean) 证明 $K_q(n,1)=\gamma(K_q^{\square n})$，同文件还证明了球的大小及球覆盖下界。
 
 [`radius_one_uniform`](Covering/Limit.lean) 先选取长度阈值，再量化所有 $q\ge2$。它蕴含固定字母表和任意变化的字母表版本。`radius_one_codes` 给出实际覆盖码的存在性。[`non_prime_power_examples`](Covering/Examples.lean) 同时验证 $6,10,12$ 的算术性质和密度极限。这些命题只涉及覆盖，未要求半径一球两两不交。
 
 ## 怎样核对结果
 
-[完整检查脚本](verification/check.py) 先检查导入闭包，并把警告视为错误。然后逐一处理 [主定理的公理检查](verification/MixedAudit.lean) 等十个 `*Audit.lean` 文件及 [九个独立检验](verification/independent/)。例如，[混合乘积检验](verification/independent/ACPDMixedProbe.lean) 从词上的邻接重新表述支配，[覆盖码检验](verification/independent/ACPDCodeProbe.lean) 用集合基数和 `Nat.find` 定义最小值，将接近条件写成“若 $x_i\ne y_i$ 且 $x_j\ne y_j$，则 $i=j$”，并核对长度零、一和二的精确值。
+[完整检查脚本](verification/check.py) 先检查导入闭包，并把警告视为错误。然后逐一处理 [主定理的公理检查](verification/MixedAudit.lean) 等十个 `*Audit.lean` 文件及 [九个独立检验](verification/independent/)。例如，[混合乘积检验](verification/independent/ADCPMixedProbe.lean) 从词上的邻接重新表述支配，[覆盖码检验](verification/independent/ADCPCodeProbe.lean) 用集合基数和 `Nat.find` 定义最小值，将接近条件写成“若 $x_i\ne y_i$ 且 $x_j\ne y_j$，则 $i=j$”，并核对长度零、一和二的精确值。
 
 [Replay.lean](verification/Replay.lean) 收集 151 个选定结果的全部传递依赖，在信任级别为零的新内核环境重放。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。第二次检查调用 `leanchecker -v` 并逐项比对所有 288 个库模块。两项检查范围不同。Lean 验证的是形式陈述和证明，原问题与定义的对应、论文叙述和文献归属仍须人工核查。
 

@@ -12,7 +12,7 @@ of trees `T_n` of uniformly bounded degree second moment with
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor Filter Real Hubs
 open scoped Classical BigOperators Topology
 
@@ -119,4 +119,4 @@ theorem exists_varying_trees {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
     (ceil_div_limit (nat_top.atTop_mul_atTop₀ ht) hc)
   exact ⟨fun n => tree (m n) (N n), htree, hbound, hlim⟩
 
-end ACPD.Mixed
+end ADCP.Mixed

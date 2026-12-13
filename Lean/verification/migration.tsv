@@ -1,52 +1,52 @@
 previous module	current module	shared or extracted modules
-ACPD	ACPD	
-ACPD.Aggregate	ACPD.Binary.Aggregate	
-ACPD.Blocks	ACPD.P3.Blocks	ACPD.Foundation.Blocks
-ACPD.Bridge	ACPD.P3.Bridge	
-ACPD.Cone	ACPD.Binary.Cone	ACPD.Binary.Cone.Action ACPD.Binary.Cone.Algebra ACPD.Binary.Cone.Counts ACPD.Binary.Cone.Lines ACPD.Binary.Cone.Records
-ACPD.ConeModel	ACPD.Binary.ConeModel	
-ACPD.Degree	ACPD.Binary.Degree.Bound	
-ACPD.Degree.Local	ACPD.Binary.Degree.Local	
-ACPD.Degree.Tests	ACPD.Binary.Degree.Tests	
-ACPD.Degree.Variance	ACPD.Foundation.Independence	
-ACPD.Drift	ACPD.Packing.Drift	
-ACPD.Drift.Neighbors	ACPD.Packing.Neighbors	
-ACPD.Estimates	ACPD.Binary.Estimates	
-ACPD.Existence	ACPD.Binary.Existence	
-ACPD.First	ACPD.Binary.First	
-ACPD.Frozen	ACPD.Binary.Frozen	
-ACPD.Geometry	ACPD.Binary.Geometry	
-ACPD.GraphModel	ACPD.GraphModel	ACPD.Foundation.Graph
-ACPD.GraphTheorem	ACPD.GraphTheorem	ACPD.Foundation.Graph
-ACPD.History	ACPD.Packing.History	
-ACPD.Iteration	ACPD.P3.Iteration	
-ACPD.Lift	ACPD.P3.Lift	
-ACPD.LiftMean	ACPD.P3.LiftMean	
-ACPD.LocalCode	ACPD.P3.LocalCode	ACPD.Binary.Permutations
-ACPD.Lower	ACPD.P3.Lower	
-ACPD.Main	ACPD.P3.Main	
-ACPD.Masked	ACPD.P3.Masked	
-ACPD.MaskedBounds	ACPD.P3.MaskedBounds	
-ACPD.Overlay	ACPD.P3.Overlay	
-ACPD.Packing	ACPD.Packing.System	
-ACPD.PackingBound	ACPD.Packing.Bound	
-ACPD.Palette	ACPD.Binary.Palette	
-ACPD.PaletteGain	ACPD.Binary.PaletteGain	
-ACPD.PaletteRule	ACPD.Binary.PaletteRule	
-ACPD.Parameters	ACPD.Binary.Parameters	
-ACPD.Path	ACPD.P3.Path	
-ACPD.PrimaryMean	ACPD.Binary.PrimaryMean	
-ACPD.Process	ACPD.Packing.Process	
-ACPD.Repair	ACPD.P3.Repair	
-ACPD.RowMean	ACPD.Binary.RowMean	
-ACPD.Run	ACPD.Binary.Run	
-ACPD.Schedule	ACPD.Packing.Schedule	
-ACPD.Seed	ACPD.P3.Seed	
-ACPD.Selection	ACPD.Binary.Selection	
-ACPD.Step	ACPD.P3.Step	
-ACPD.StepRates	ACPD.P3.StepRates	
-ACPD.Theorem	ACPD.Theorem	
-ACPD.Virtual	ACPD.Binary.Virtual	
+ADCP	ADCP	
+ADCP.Aggregate	ADCP.Binary.Aggregate	
+ADCP.Blocks	ADCP.P3.Blocks	ADCP.Foundation.Blocks
+ADCP.Bridge	ADCP.P3.Bridge	
+ADCP.Cone	ADCP.Binary.Cone	ADCP.Binary.Cone.Action ADCP.Binary.Cone.Algebra ADCP.Binary.Cone.Counts ADCP.Binary.Cone.Lines ADCP.Binary.Cone.Records
+ADCP.ConeModel	ADCP.Binary.ConeModel	
+ADCP.Degree	ADCP.Binary.Degree.Bound	
+ADCP.Degree.Local	ADCP.Binary.Degree.Local	
+ADCP.Degree.Tests	ADCP.Binary.Degree.Tests	
+ADCP.Degree.Variance	ADCP.Foundation.Independence	
+ADCP.Drift	ADCP.Packing.Drift	
+ADCP.Drift.Neighbors	ADCP.Packing.Neighbors	
+ADCP.Estimates	ADCP.Binary.Estimates	
+ADCP.Existence	ADCP.Binary.Existence	
+ADCP.First	ADCP.Binary.First	
+ADCP.Frozen	ADCP.Binary.Frozen	
+ADCP.Geometry	ADCP.Binary.Geometry	
+ADCP.GraphModel	ADCP.GraphModel	ADCP.Foundation.Graph
+ADCP.GraphTheorem	ADCP.GraphTheorem	ADCP.Foundation.Graph
+ADCP.History	ADCP.Packing.History	
+ADCP.Iteration	ADCP.P3.Iteration	
+ADCP.Lift	ADCP.P3.Lift	
+ADCP.LiftMean	ADCP.P3.LiftMean	
+ADCP.LocalCode	ADCP.P3.LocalCode	ADCP.Binary.Permutations
+ADCP.Lower	ADCP.P3.Lower	
+ADCP.Main	ADCP.P3.Main	
+ADCP.Masked	ADCP.P3.Masked	
+ADCP.MaskedBounds	ADCP.P3.MaskedBounds	
+ADCP.Overlay	ADCP.P3.Overlay	
+ADCP.Packing	ADCP.Packing.System	
+ADCP.PackingBound	ADCP.Packing.Bound	
+ADCP.Palette	ADCP.Binary.Palette	
+ADCP.PaletteGain	ADCP.Binary.PaletteGain	
+ADCP.PaletteRule	ADCP.Binary.PaletteRule	
+ADCP.Parameters	ADCP.Binary.Parameters	
+ADCP.Path	ADCP.P3.Path	
+ADCP.PrimaryMean	ADCP.Binary.PrimaryMean	
+ADCP.Process	ADCP.Packing.Process	
+ADCP.Repair	ADCP.P3.Repair	
+ADCP.RowMean	ADCP.Binary.RowMean	
+ADCP.Run	ADCP.Binary.Run	
+ADCP.Schedule	ADCP.Packing.Schedule	
+ADCP.Seed	ADCP.P3.Seed	
+ADCP.Selection	ADCP.Binary.Selection	
+ADCP.Step	ADCP.P3.Step	
+ADCP.StepRates	ADCP.P3.StepRates	
+ADCP.Theorem	ADCP.Theorem	
+ADCP.Virtual	ADCP.Binary.Virtual	
 General	General	
 General.Aggregate	General.Policy.Aggregate	
 General.Average	General.Matching.Average	

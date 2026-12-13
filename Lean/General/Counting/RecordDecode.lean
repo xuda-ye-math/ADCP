@@ -9,7 +9,7 @@ of a uniquely determined probe distinguishes a proposal from a backup.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -116,4 +116,4 @@ theorem decoded_pair {X : State K 𝕂 L} {o : Report F K 𝕂 L} {i j : Option 
     rintro rfl
     exact hne (g.decoded_unique u W₀ W w₀ w₁ U h h')
 
-end ACPD.General.Frame
+end ADCP.General.Frame

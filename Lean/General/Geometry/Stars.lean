@@ -9,7 +9,7 @@ the lines `ℓ_a(z)`, keeping the offset `h ∈ K` and short vector `c ∈ U^K` 
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 
 variable {F K 𝕂 : Type} {L : ℕ} [Field F] [AddCommGroup K] [Module F K]
@@ -244,4 +244,4 @@ def web (L : ℕ) : Web (State K 𝕂 L) (Dir F K) 𝕂 where
 @[simp] theorem web_step (a : Dir F K) (Y : State K 𝕂 L) (x : 𝕂) :
     (g.web L).step a Y x = g.slide a Y x := rfl
 
-end ACPD.General.Frame
+end ADCP.General.Frame

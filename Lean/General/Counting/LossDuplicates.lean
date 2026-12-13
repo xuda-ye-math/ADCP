@@ -9,7 +9,7 @@ Only that one exceptional label is charged to each ordered pair.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -70,4 +70,4 @@ theorem expect_duplicates_le [NeZero L] (o : Report F K 𝕂 L) :
   rw [← mul_expect, expect_add_distrib, Fintype.expect_const,
     g.expect_label_of_offset L (fun i => dirAt i o.1 o.2.1) o.2.2.1]
 
-end ACPD.General.Frame
+end ADCP.General.Frame

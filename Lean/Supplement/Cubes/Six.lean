@@ -9,7 +9,7 @@ word outside one position.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Cube
+namespace ADCP.Mixed.Cube
 
 private def code : List (Word 6) :=
   [![0,0,0,1,0,0], ![0,0,0,0,1,0], ![0,0,0,0,0,1],
@@ -44,4 +44,4 @@ theorem six : 4 * g 6 < 1 := by
   norm_num
   linarith
 
-end ACPD.Mixed.Cube
+end ADCP.Mixed.Cube

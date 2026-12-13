@@ -10,7 +10,7 @@ forced to change, using one surplus per factor for the whole cover.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -94,4 +94,4 @@ theorem lower_density_surplus_delta (L : List Factor) {δ : ℝ} (hδ : 0 < δ) 
   rw [he, mul_assoc] at hb
   exact hb
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

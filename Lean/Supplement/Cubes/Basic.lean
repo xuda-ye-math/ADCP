@@ -11,7 +11,7 @@ domination number.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Cube
+namespace ADCP.Mixed.Cube
 open Factor
 open scoped Classical
 
@@ -66,4 +66,4 @@ theorem sphere_bound (n : ℕ) : 1 ≤ (n + 1 : ℝ) * g n := by
     norm_num
   rwa [density, mean_replicate, hmean, mul_one, add_comm, (chain_cube n).frac] at hs
 
-end ACPD.Mixed.Cube
+end ADCP.Mixed.Cube

@@ -10,7 +10,7 @@ side length and with the dimension, respectively.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 
 open Finset SimpleGraph
 open scoped BigOperators Classical
@@ -95,4 +95,4 @@ theorem grid_lower_degree (m : ℕ) (hm : 2 ≤ m) (n : ℕ) :
     have hx := ((pathGraph m).degree_pos_iff_exists_adj (x i)).mpr (path_no_isolates hm _)
     omega
 
-end ACPD.Power
+end ADCP.Power

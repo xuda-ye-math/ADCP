@@ -9,7 +9,7 @@ the same estimate works after deleting rare letters.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor Filter Real
 open scoped Classical BigOperators Topology
 
@@ -92,4 +92,4 @@ theorem upper_eventually (hC : 0 < C) (hm : ∀ᶠ n in atTop, 1 ≤ (A n).mean)
   rw [← density_replicate]
   linarith only [hn, hx]
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

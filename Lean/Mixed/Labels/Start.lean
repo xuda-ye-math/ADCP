@@ -3,7 +3,7 @@ import Mixed.Labels.StartCount
 /-! # Random labels on a block with a controlled second moment -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -66,4 +66,4 @@ theorem start (ha : H.admissible b) :
   linarith only [h₁,hd,h,hφ]
 
 end Label
-end ACPD.Mixed
+end ADCP.Mixed

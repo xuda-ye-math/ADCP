@@ -9,7 +9,7 @@ on unordered edges and preserves both endpoint degrees.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset SimpleGraph Factor
 open scoped Classical BigOperators
 
@@ -130,4 +130,4 @@ theorem endpoint_eq (d l p i j : ℕ) :
     (by rw [edgeSwitch_cancel]; exact he), edgeSwitch_cancel e⟩
 
 end Paired
-end ACPD.Mixed
+end ADCP.Mixed

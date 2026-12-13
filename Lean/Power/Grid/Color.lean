@@ -9,7 +9,7 @@ the center color and the moves blocked at the ends of the path.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Finset SimpleGraph
 open scoped Classical
 
@@ -85,4 +85,4 @@ theorem grid_prefix {m b : ℕ} (hm : 2 ≤ m) {ε : ℝ} (hε : 0 < ε)
       linarith only [mul_le_mul_of_nonneg_right hl (Nat.cast_nonneg b)]
     linarith only [hb, h]
 
-end ACPD.Power
+end ADCP.Power

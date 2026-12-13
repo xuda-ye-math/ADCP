@@ -3,7 +3,7 @@ import General.Actions.Interface
 /-! # Block action capacity `T L = |Fˣ| L` and mean query transfer cost `T L C₁` (Section 4.5, Lemma 13) -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Finset
 open scoped Classical BigOperators
 
@@ -41,4 +41,4 @@ theorem exceptions_mean :
   intro x _
   simp
 
-end ACPD.General.Labels
+end ADCP.General.Labels

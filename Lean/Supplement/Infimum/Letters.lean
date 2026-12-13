@@ -9,8 +9,8 @@ the binary alphabet. For a factor with no edges we use a zero-dimensional cube.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
-open ACPD.Mixed.Cube
+namespace ADCP.Mixed.Factor.Min
+open ADCP.Mixed.Cube
 open scoped Classical
 
 variable {A B : Factor}
@@ -61,4 +61,4 @@ theorem Matching.cubeComponent (h : Matching A) :
   exact ⟨c,0,by simpa only [Nat.cast_zero] using (not_lt.mp hp),
     (similar_unit ht (by omega)).trans (chain_cube 0)⟩
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

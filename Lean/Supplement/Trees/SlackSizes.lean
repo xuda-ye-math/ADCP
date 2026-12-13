@@ -8,7 +8,7 @@ normalizing factor must be estimated on the square-root scale.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Filter Real Hubs
 open scoped Classical BigOperators Topology
 
@@ -110,4 +110,4 @@ theorem witness :
   field_simp
 
 end Slack
-end ACPD.Mixed
+end ADCP.Mixed

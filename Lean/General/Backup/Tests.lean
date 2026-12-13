@@ -10,7 +10,7 @@ its own mark and mask entry. The remaining tests include the reserve coin.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -149,4 +149,4 @@ theorem backupLineTests_iff (a : Dir F K) (Y : State K 𝕂 L) (z : Shade K 𝕂
   tauto
 
 end Equivalence
-end ACPD.General.Frame
+end ADCP.General.Frame

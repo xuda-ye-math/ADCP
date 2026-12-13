@@ -1,0 +1,7 @@
+'ADCPCodeProbe.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.least_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.short_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCPCodeProbe.non_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]

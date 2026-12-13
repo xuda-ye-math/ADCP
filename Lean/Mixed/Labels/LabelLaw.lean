@@ -11,7 +11,7 @@ and keep exactly the desired fraction of the enlarged space for each token.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset General General.Labels
 open scoped Classical BigOperators
 
@@ -130,4 +130,4 @@ theorem exists_row_law {J : Type} [Fintype J] [DecidableEq J]
   }
   exact ⟨A, inferInstance, inferInstance, M, heq⟩
 
-end ACPD.Mixed
+end ADCP.Mixed

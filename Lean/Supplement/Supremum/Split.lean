@@ -12,7 +12,7 @@ density strictly whenever the original factor has positive mean.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical
 
@@ -84,4 +84,4 @@ theorem exists_improving_split (W A : Factor) (ha : 0 < A.mean)
   have h := mul_pos (sq_pos_of_pos hpos) hg
   linarith only [h]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

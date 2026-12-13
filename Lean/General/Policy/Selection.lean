@@ -9,7 +9,7 @@ whole table of rules, valid for the original independent input law.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -48,4 +48,4 @@ theorem input_card {U : Type} [Fintype U] [DecidableEq U] (P : J → C → Finse
     Fintype.expect_const]
   ring
 
-end ACPD.General
+end ADCP.General

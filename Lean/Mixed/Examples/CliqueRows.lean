@@ -10,7 +10,7 @@ rows give exactly the fraction `a/b` of vertices degree `D` for `D > 0`.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -123,4 +123,4 @@ theorem sparse_clique {u : ℝ} (hu : RationalRate u) (hle : u ≤ 1) (hD : 0 < 
   · rw [isolatedFraction_rows S hD, hS]
 
 end Clique
-end ACPD.Mixed
+end ADCP.Mixed

@@ -1,0 +1,4 @@
+'Independent.pathPowerLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.pathPowerAsymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+ADCP.pathGraph_three_edges : (SimpleGraph.pathGraph 3).edgeSet = {s(0, 1), s(1, 2)}
+ADCP.dominationNumber_pathPower (n : ℕ) : dominationNumber (pathPower n) = gamma n

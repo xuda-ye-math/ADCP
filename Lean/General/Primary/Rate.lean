@@ -3,7 +3,7 @@ import General.Primary.Gate
 /-! # The common target degree of the first matching -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -74,4 +74,4 @@ theorem firstLineTests_mean {a : Dir F K} {Y : State K 𝕂 L} {w x : 𝕂}
   ring
 
 end Frame
-end ACPD.General
+end ADCP.General

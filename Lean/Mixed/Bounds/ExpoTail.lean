@@ -9,7 +9,7 @@ uses the budget enlarged by a factor of 1/θ.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Expo
+namespace ADCP.Mixed.Factor.Expo
 open scoped Classical BigOperators
 
 variable {L : List Factor} {R p K t θ : ℝ}
@@ -87,4 +87,4 @@ theorem choose_probability (U S : List Factor) (hθ : 0 < θ) (hθ' : θ < 1/8)
     rw [laplace_append] at hf
     exact (mul_le_mul (hle _) (hle _) hn ((chain U).laplace_nonneg p)).trans hf
 
-end ACPD.Mixed.Factor.Expo
+end ADCP.Mixed.Factor.Expo

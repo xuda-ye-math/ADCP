@@ -10,7 +10,7 @@ large k. This gives exactly |F|^k blocks.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset Filter
 open scoped Classical BigOperators
 
@@ -74,4 +74,4 @@ theorem supply (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2] :
   rw [Nat.cast_mul, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right hcap (Nat.cast_nonneg _)
 
-end ACPD.General
+end ADCP.General

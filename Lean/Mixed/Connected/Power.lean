@@ -10,7 +10,7 @@ normalized limit also holds for the one-vertex graph.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor Filter
 open scoped Classical BigOperators Topology Asymptotics
 
@@ -92,4 +92,4 @@ theorem fixed_connected_asymptotic (G : SimpleGraph V) (hc : G.Connected)
   let _ : Nonempty V := hc.nonempty
   exact (connected_equivalent_domination G hc).trans (fixed_asymptotic G he)
 
-end ACPD.Mixed
+end ADCP.Mixed

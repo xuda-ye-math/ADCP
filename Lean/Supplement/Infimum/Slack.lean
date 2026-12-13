@@ -11,7 +11,7 @@ minimum property without changing the prescribed total mean.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 open scoped Classical
 
 structure SlackMinimum (L : List Factor) (μ R : ℝ) : Prop where
@@ -72,4 +72,4 @@ theorem exists_mean_pos (h : 0 < (chain L).mean) :
     obtain ⟨B,hB,hb⟩ := ih (by linarith only [h,ha])
     exact ⟨B,List.mem_cons_of_mem A hB,hb⟩
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

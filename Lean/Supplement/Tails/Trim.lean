@@ -8,7 +8,7 @@ order as the original one and loses at most twice the degree tail in mean.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -122,4 +122,4 @@ theorem trim_product (L : List Factor) {D : ℝ} (hD : 0 ≤ D) :
       (chain L).frac ≤ (chain M).frac := by
   exact ⟨trimmed L D,trimmed_cap L hD,trimmed_mean L D,trimmed_frac L D⟩
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

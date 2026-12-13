@@ -1,5 +1,5 @@
-import ACPD.Foundation.Graph
-import ACPD.Foundation.Blocks
+import ADCP.Foundation.Graph
+import ADCP.Foundation.Blocks
 
 /-!
 # Cartesian powers of a fixed finite simple graph
@@ -9,7 +9,7 @@ coordinate is an arbitrary edge of the underlying graph.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset
 open scoped BigOperators Classical
 
@@ -79,4 +79,4 @@ def PrefixSupply (G : SimpleGraph V) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ B : ℕ, 0 < B →
     ∀ᶠ j : ℕ in atTop, GoodPrefix G (B * 2 ^ j) ε
 
-end ACPD.Power
+end ADCP.Power

@@ -10,7 +10,7 @@ For every positive rational `Λ`, `sup_{H ∈ C(Λ, D)} D(H)` is unattained when
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor
 open scoped Classical
 
@@ -115,4 +115,4 @@ theorem sSup_momentRange_notMem {μ R : ℝ} (hq : RationalRate μ)
     ⟨K,hK.trans hL,hs.trans_le hc,rfl⟩
   exact hf.not_ge ((le_csSup (momentRange_bddAbove _ _) hk).trans_eq he.symm)
 
-end ACPD.Mixed
+end ADCP.Mixed

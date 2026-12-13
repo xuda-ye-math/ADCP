@@ -8,7 +8,7 @@ A bound on the second moments of a tail extends to the entire sequence.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor Filter Real
 open scoped Classical BigOperators Topology
 
@@ -76,4 +76,4 @@ theorem ceil_div_limit {f : ℕ → ℝ} (hf : Tendsto f atTop atTop) {c : ℝ} 
   filter_upwards [hf.eventually (eventually_gt_atTop 0)] with n hn
   rw [div_right_comm, div_self hn.ne']
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

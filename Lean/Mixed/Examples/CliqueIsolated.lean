@@ -9,7 +9,7 @@ the remaining targets.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -87,4 +87,4 @@ theorem lower_with_isolated (A : Factor) {R : ℝ} (hR : 0 ≤ R)
   · exact le_add_of_nonneg_right hR
   · exact h x y hxy
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

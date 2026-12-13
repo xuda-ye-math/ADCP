@@ -9,7 +9,7 @@ by the number of letters. This holds in dimension zero as well.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge.PathCover
+namespace ADCP.Mixed.Bridge.PathCover
 open Finset
 open scoped BigOperators Classical
 
@@ -55,4 +55,4 @@ theorem boundary_bound (hm : 2 ≤ m) :
   rw [show 2*(n:ℝ)/m = -((n:ℝ) * (-2/(m:ℝ))) by ring]
   linarith only [one_add_mul_le_pow hbase n]
 
-end ACPD.Mixed.Bridge.PathCover
+end ADCP.Mixed.Bridge.PathCover

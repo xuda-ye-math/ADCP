@@ -9,7 +9,7 @@ every atypical target to the sum of these two quantities.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -102,4 +102,4 @@ theorem bulkTypical_mass (L : List Factor) {h : ℝ} (hh : 0 < h) :
       · rw [ite_eq_right hx, sub_nonpos, le_div_iff₀ (by positivity), one_mul]
         exact atypical_charge hh hx
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

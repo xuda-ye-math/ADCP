@@ -10,7 +10,7 @@ of the factors inside a selected group.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 
 variable {L : List Factor} {R : ℝ} {n b : ℕ}
 
@@ -139,4 +139,4 @@ theorem groups_of_deg_le {D : ℝ} (hD : 1 ≤ D) (hn : 0 < n) (hb : 0 < b)
   obtain ⟨T,S,hlen,hT,hsim,hs,hsuf,hm⟩ := groups (zero_le_one.trans hD) hn hb hDb hL hU h
   exact ⟨T,S,hlen,hT,hsim,hs,fun A hA => hd A (hsuf.sublist.subset hA),hsuf,hm⟩
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

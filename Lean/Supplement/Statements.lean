@@ -9,7 +9,7 @@ Corollary 3(b) (`hamming_small_max`), and Theorem 7 (`gap_criterion`).
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor Filter
 open scoped Classical BigOperators Topology
 
@@ -90,4 +90,4 @@ theorem hamming_small_max {ι : Type*} {l : Filter ι} {I : ι → Type} [∀ n,
   rw [div_le_div_iff₀ (by linarith) (by positivity)] at hn
   linarith only [hs,hn,mul_le_mul_of_nonneg_left hu hk.le]
 
-end ACPD.Mixed
+end ADCP.Mixed

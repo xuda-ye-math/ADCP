@@ -9,7 +9,7 @@ neighbors stay in the same fiber, so the degree sum splits as well.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 open Finset
 open scoped Classical BigOperators
 
@@ -73,4 +73,4 @@ theorem tree_of_order_eq
   rw [Nat.card_coe_set_eq,Nat.card_eq_fintype_card]
   exact hc.symm
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

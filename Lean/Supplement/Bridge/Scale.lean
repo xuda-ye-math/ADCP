@@ -8,7 +8,7 @@ centered asymptotic then determines all finite limits of the density.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Filter
 open scoped Topology
 
@@ -87,4 +87,4 @@ theorem divergent (h : Tendsto (fun n => (m n:ℝ)/2^n) atTop atTop) :
     Tendsto (fun n => normalizedDominationDensity (joined (m n)) n) atTop atTop :=
   (divergent_iff (grows zero_lt_one (h.eventually (eventually_ge_atTop _)))).mpr h
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

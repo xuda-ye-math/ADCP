@@ -10,7 +10,7 @@ positive deficit, at a relative cost tending to zero with the block count.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter Finset
 open scoped BigOperators Topology Classical
 
@@ -137,4 +137,4 @@ theorem ready_iterate (hs : LiftStep G) (hr : 0 < r) (hr' : r < 1)
       ← pow_mul, ← pow_succ] at h'
     exact h'
 
-end ACPD.Power
+end ADCP.Power

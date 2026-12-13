@@ -10,7 +10,7 @@ additional leaves are joined to the distinguished center.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Broom
+namespace ADCP.Mixed.Broom
 open Finset Factor SimpleGraph
 open scoped Classical BigOperators
 
@@ -129,4 +129,4 @@ theorem mass_neighbors (hm : 1 ≤ m) (hN : m < N) :
   simp only [openSet, singleton_biUnion]
   exact congrArg (fun x : ℝ => x / N) (center_tree hm hN)
 
-end ACPD.Mixed.Broom
+end ADCP.Mixed.Broom

@@ -10,7 +10,7 @@ the uniform convergence threshold `R → 1` (Corollary 6(b)).
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Filter Real Envelope
@@ -102,4 +102,4 @@ theorem moment_threshold (μ s : ι → ℝ) (hm : Tendsto μ l atTop)
     rw [abs_lt]
     constructor <;> linarith only [hli,hui]
 
-end ACPD.Mixed
+end ADCP.Mixed

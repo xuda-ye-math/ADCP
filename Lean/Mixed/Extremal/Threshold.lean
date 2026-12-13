@@ -8,7 +8,7 @@ Uniform convergence `D(H) → 1` over `C(Λ, D)` holds if and only if
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor Filter Real Envelope
@@ -113,4 +113,4 @@ theorem cap_threshold (μ : ι → ℝ) (D : ι → ℕ)
   rw [abs_lt]
   constructor <;> linarith only [ha,hhi,hlow]
 
-end ACPD.Mixed
+end ADCP.Mixed

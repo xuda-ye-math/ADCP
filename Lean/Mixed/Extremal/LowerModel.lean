@@ -9,7 +9,7 @@ moments. For large excess, the unrestricted weight estimate is relative.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Factor
@@ -94,4 +94,4 @@ theorem uniform_lower (ε : ℝ) (he : 0 < ε) :
   rw [one_div, ← div_eq_inv_mul,le_div_iff₀ (by positivity)]
   nlinarith only [hθ₁, mul_pos hθ he]
 
-end ACPD.Mixed
+end ADCP.Mixed

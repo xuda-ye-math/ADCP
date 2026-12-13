@@ -3,12 +3,12 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBS = ("ACPD", "Power", "General", "Mixed", "Supplement", "Covering")
+LIBS = ("ADCP", "Power", "General", "Mixed", "Supplement", "Covering")
 RULES = {
-    "ACPD": ("ACPD",),
-    "Power": ("Power", "ACPD.Foundation", "ACPD.Binary", "ACPD.Packing"),
-    "General": ("General", "ACPD.Foundation", "ACPD.Packing", "Power.Foundation"),
-    "Mixed": ("Mixed", "ACPD.Foundation", "ACPD.Packing", "Power.Foundation",
+    "ADCP": ("ADCP",),
+    "Power": ("Power", "ADCP.Foundation", "ADCP.Binary", "ADCP.Packing"),
+    "General": ("General", "ADCP.Foundation", "ADCP.Packing", "Power.Foundation"),
+    "Mixed": ("Mixed", "ADCP.Foundation", "ADCP.Packing", "Power.Foundation",
               "General.Actions", "General.Geometry", "General.Counting", "General.Matching",
               "General.Probability", "General.Primary", "General.Backup", "General.Policy")
 }

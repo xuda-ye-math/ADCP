@@ -9,7 +9,7 @@ outside its image, as required by the distinct-slope construction.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open scoped Classical
 
 theorem exists_rows (F : Type) [Field F] [Fintype F] (l : ℕ) :
@@ -51,4 +51,4 @@ theorem exists_frame (F : Type) [Field F] [Fintype F]
   rw [hK, hR]
   exact Nat.pow_lt_pow_right Fintype.one_lt_card hn
 
-end ACPD.General
+end ADCP.General

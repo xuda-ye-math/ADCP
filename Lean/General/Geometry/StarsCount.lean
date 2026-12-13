@@ -10,7 +10,7 @@ uniform in `𝕂`.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -132,4 +132,4 @@ theorem expect_label_mem (L : ℕ) [NeZero L] (a : Dir F K) (W : Finset 𝕂) :
   simp_rw [he]
   rw [sum_boole, filter_mem_eq_inter, univ_inter]
 
-end ACPD.General.Frame
+end ADCP.General.Frame

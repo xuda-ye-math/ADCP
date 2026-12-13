@@ -4,7 +4,7 @@ import General.Backup.Rate
 /-! # The free backup tests have the required means at regular positions -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -45,4 +45,4 @@ theorem expect_backupLineTests {Y : State K 𝕂 L} {z : Shade K 𝕂}
     g.card_backup_line_checks hκ hr.1]
   simp only [backupLineTests, card_singleton, pow_one, backupRate, Dir, Fintype.card_prod]
 
-end ACPD.General.Frame
+end ADCP.General.Frame

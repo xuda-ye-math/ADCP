@@ -11,7 +11,7 @@ the line vertices of the backward dependency closure to their tested blocks
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -93,4 +93,4 @@ theorem expect_card_query_le {s₁ : ℕ}
   exact expect_le_expect fun γ _ => Nat.cast_le.mpr (g.card_query_le γ Y)
 
 end Frame
-end ACPD.General
+end ADCP.General

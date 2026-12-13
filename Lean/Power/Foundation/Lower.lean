@@ -10,7 +10,7 @@ Cauchy–Schwarz bounds their total mass from below in terms of the mean degree.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 
 open Filter Finset
 open scoped BigOperators Classical
@@ -165,4 +165,4 @@ theorem density_lower {G : SimpleGraph V} (hμ : 0 < averageDegree G) (ε : ℝ)
   rw [div_le_iff₀ (by positivity), mul_comm, ← div_le_iff₀ hε]
   exact ((div_le_iff₀ hμ).mp hn).trans (le_add_of_nonneg_left (by positivity))
 
-end ACPD.Power
+end ADCP.Power

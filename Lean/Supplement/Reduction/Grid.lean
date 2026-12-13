@@ -9,7 +9,7 @@ gives a common threshold for all rates above the rounding tolerance.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Reduction
+namespace ADCP.Mixed.Reduction
 open Filter Finset
 
 /-- The exponent is chosen before the target rate. The rounded rate is
@@ -46,4 +46,4 @@ theorem eventually_lower_grid {P : ℝ → ℕ → Prop} {ε : ℝ} (hε : 0 < �
     have h : (n:ℝ)*τ < (i:ℝ)+1 := Nat.lt_floor_add_one _
     linarith only [h,hsize]
 
-end ACPD.Mixed.Reduction
+end ADCP.Mixed.Reduction

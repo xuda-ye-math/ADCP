@@ -8,7 +8,7 @@ Every outside row then requires all letters at distinct neighboring rows.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 open Finset
 open scoped Classical
 
@@ -85,4 +85,4 @@ theorem complete_of_projection (hW : 0 < W.mean)
   have ht : t = b := (Prod.mk.inj (hinj hw hu (show u = w from huw).symm)).2
   exact ht ▸ (show T.G.Adj a t from hat)
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

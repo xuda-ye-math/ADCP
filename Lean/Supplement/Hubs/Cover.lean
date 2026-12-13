@@ -11,7 +11,7 @@ mass. The residual graph need not be regular or connected.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor Filter Real
 open scoped Classical BigOperators Topology
 
@@ -140,4 +140,4 @@ theorem first_hit_upper (hC : 0 < C)
   linarith only [mul_le_mul_of_nonneg_left hc hq,
     mul_le_mul_of_nonneg_right hq' hε.le]
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

@@ -12,7 +12,7 @@ targets holds with zero slack.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Filter
 open scoped Topology
 
@@ -90,4 +90,4 @@ theorem clique_extremal (h : RationalRate Λ) (hD : 1 ≤ D) (δ : ℝ) (hδ : 0
   rw [div_le_iff₀' (by positivity)]
   exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) (sq_nonneg _)
 
-end ACPD.Mixed
+end ADCP.Mixed

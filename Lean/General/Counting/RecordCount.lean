@@ -9,7 +9,7 @@ direction decodes that action, so these pairs are all different.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -77,4 +77,4 @@ theorem decoded_sum {X : State K 𝕂 L} {S : Finset (Action F K 𝕂 L)}
   obtain ⟨heS, rfl⟩ := mem_filter.mp he
   exact h e heS
 
-end ACPD.General.Frame
+end ADCP.General.Frame

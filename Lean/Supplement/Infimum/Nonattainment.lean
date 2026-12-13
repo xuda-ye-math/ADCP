@@ -10,7 +10,7 @@ irrational `R > 1`.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor
 open scoped Classical BigOperators
 
@@ -72,4 +72,4 @@ theorem moment_inf_not_mem_irrational {μ R : ℝ} (hμ : 3 < μ) (hR : Irration
   apply (hR.mul_ratCast hn).ne_rat q
   rw [hp,hq,he]
 
-end ACPD.Mixed
+end ADCP.Mixed

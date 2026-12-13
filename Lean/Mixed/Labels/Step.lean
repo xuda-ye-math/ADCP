@@ -11,7 +11,7 @@ the drop in the alphabet size.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -57,4 +57,4 @@ theorem discounts (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2]
   · exact hcap.trans (mul_le_mul_of_nonneg_right
       ((hsize t ht').trans (by linarith)) (Nat.cast_nonneg _))
 
-end ACPD.Mixed
+end ADCP.Mixed

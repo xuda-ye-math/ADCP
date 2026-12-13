@@ -10,7 +10,7 @@ A policy `π` depends only on a small query set `Q(Y)` of table blocks.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset Filter
 open scoped Classical BigOperators
 
@@ -74,4 +74,4 @@ def Supply (F : Type) [Field F] [Fintype F] [DecidableEq F] : Prop :=
     (∀ c : Token F L, (𝔼 a : A, if c ∈ P a then (1:ℝ) else 0) = τ) →
     ∀ᶠ k : ℕ in atTop, FiniteResult P τ C m k
 
-end ACPD.General
+end ADCP.General

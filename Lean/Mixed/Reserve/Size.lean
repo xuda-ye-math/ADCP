@@ -3,7 +3,7 @@ import Mixed.Reserve.Demand
 /-! # Choosing the reserve and controlling the repair recursion -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -81,4 +81,4 @@ theorem sizes (hN : 0 < N) (ht : 0 < t) (hr : 1 ≤ R)
 
 end Parameters
 end Reserve
-end ACPD.Mixed
+end ADCP.Mixed

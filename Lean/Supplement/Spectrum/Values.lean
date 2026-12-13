@@ -11,7 +11,7 @@ admit a connected graph `G` of order at least `n` with `|D(G^{□ n}) - r| < ε`
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Filter
 open scoped Topology
 
@@ -74,4 +74,4 @@ theorem prescribed_connected_values (r : ℕ → ℝ) (hr : ∀ n, 0 ≤ r n) :
   rw [Real.dist_eq,sub_zero]
   linarith only [hd n, hn, hd',hu]
 
-end ACPD.Mixed
+end ADCP.Mixed

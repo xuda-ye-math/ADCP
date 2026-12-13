@@ -4,7 +4,7 @@ import Power.Foundation.Lower
 /-! # Identifying the vector model with the iterated box product -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 variable {V : Type}
 
 /-- Read a word as a nested pair, starting with its first letter. -/
@@ -62,4 +62,4 @@ theorem dominationNumber_lower [Nonempty V] (n : ℕ) :
   rw [dominationNumber_boxPower]
   exact gamma_lower G n
 
-end ACPD.Power
+end ADCP.Power

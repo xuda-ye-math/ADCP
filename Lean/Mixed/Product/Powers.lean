@@ -8,7 +8,7 @@ identifies list products with the actual iterated box powers.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -67,4 +67,4 @@ theorem density_replicate (A : Factor) (n : ℕ) :
     card_chain, List.map_replicate, List.prod_replicate, Nat.cast_pow,
     normalizedDominationDensity, mul_div_assoc]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

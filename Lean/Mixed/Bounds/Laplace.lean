@@ -11,7 +11,7 @@ after all factors have been added.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -151,4 +151,4 @@ theorem laplace_chain_le {L : List Factor} {R p : ℝ} (hR : 0 < R) (hp : 0 ≤ 
   rw [neg_mul, neg_div]
   exact neg_le_neg (deficit_lower hR hp h)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

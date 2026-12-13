@@ -8,7 +8,7 @@ tends to minus infinity even though all the surpluses vanish.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Hubs Factor Filter Real
 open scoped Topology
 
@@ -40,4 +40,4 @@ theorem gap_negative (hb : 0 < b) (h : ∀ᶠ n in atTop, b ≤ (m n:ℝ)/2^n) :
   rw [div_le_iff₀ (by positivity : (0:ℝ) < n)] at hd
   linarith only [hd, hl, hn]
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

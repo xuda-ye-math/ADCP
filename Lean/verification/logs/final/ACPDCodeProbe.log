@@ -1,7 +1,0 @@
-'ACPDCodeProbe.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.least_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.short_word' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPDCodeProbe.non_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,7 +9,7 @@ one. Cauchy–Schwarz gives a lower bound even for a partial target set.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -199,4 +199,4 @@ theorem lower_box_partial (A B : Factor) (T : Finset B.V) {D U : ℝ} (hD : 0 �
   rw [mul_comm (T.card : ℝ)]
   exact h
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

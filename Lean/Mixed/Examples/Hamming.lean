@@ -10,7 +10,7 @@ sum of the degrees.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Filter Finset Factor
 open scoped Classical BigOperators Topology Asymptotics
 
@@ -118,4 +118,4 @@ theorem varying_mixed_hamming_density {I : ℕ → Type} [∀ n, Fintype (I n)]
     rw [one_div, ← div_eq_inv_mul] at hl
     exact ((lt_div_iff₀' hk).mp hl).le
 
-end ACPD.Mixed
+end ADCP.Mixed

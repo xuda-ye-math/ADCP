@@ -10,7 +10,7 @@ color that can change with that table.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -48,4 +48,4 @@ theorem expect_queryCost_le {s₁ : ℕ}
       Real.exp (((Fintype.card (Dir F K) : ℝ) + 1) * s₁) :=
   g.expect_card_query_le ht
 
-end ACPD.General.Frame
+end ADCP.General.Frame

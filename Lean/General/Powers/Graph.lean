@@ -11,7 +11,7 @@ separately gives all sufficiently large dyadic prefix lengths.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Filter Finset
 open scoped Topology Asymptotics Classical
 
@@ -96,7 +96,7 @@ theorem prefix_of_supply
 /-- The fixed-graph asymptotic domination limit (Corollary 2(a)) follows from the
 finite-field label-compression supply in characteristic two. Isolated vertices
 and edgeless graphs are allowed. -/
-theorem acpd_of_supply
+theorem adcp_of_supply
     (hs : ∀ F : Type, ∀ [Field F] [Fintype F] [DecidableEq F] [CharP F 2], Supply F)
     (G : SimpleGraph V) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) := by
@@ -104,7 +104,7 @@ theorem acpd_of_supply
   rcases hμ.eq_or_lt with h0 | hpos
   · rw [funext (Power.density_zero_average h0.symm)]
     exact tendsto_const_nhds
-  exact Power.acpd_of_prefix hpos (prefix_of_supply hs hpos)
+  exact Power.adcp_of_prefix hpos (prefix_of_supply hs hpos)
 
 /-- Equivalent edge-count asymptotic when the graph has an edge. -/
 theorem asymptotic_of_supply
@@ -112,6 +112,6 @@ theorem asymptotic_of_supply
     (G : SimpleGraph V) (he : 0 < G.edgeSet.ncard) :
     (fun n : ℕ => (dominationNumber (boxPower G n) : ℝ)) ~[atTop]
       (fun n : ℕ => (Fintype.card V : ℝ)^(n+1) / (2 * (n : ℝ) * G.edgeSet.ncard)) :=
-  Power.edge_asymptotic_of_density (by unfold averageDegree; positivity) (acpd_of_supply hs G)
+  Power.edge_asymptotic_of_density (by unfold averageDegree; positivity) (adcp_of_supply hs G)
 
-end ACPD.General
+end ADCP.General

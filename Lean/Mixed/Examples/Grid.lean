@@ -9,7 +9,7 @@ the side lengths of different coordinates or rows.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Factor
@@ -70,4 +70,4 @@ theorem varying_grid_density {I : ℕ → Type} [∀ n, Fintype (I n)]
   rw [Real.dist_eq]
   exact h _ (m n) hh (hm n)
 
-end ACPD.Mixed
+end ADCP.Mixed

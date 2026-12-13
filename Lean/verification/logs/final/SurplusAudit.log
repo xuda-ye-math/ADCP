@@ -1,36 +1,36 @@
-ACPD.Mixed.Factor.lower_density_surplus_delta (L : List ACPD.Mixed.Factor) {δ : ℝ} (hδ : 0 < δ) :
-  1 - 8 / δ ^ 2 * (ACPD.Mixed.Factor.energy L / (1 + (ACPD.Mixed.Factor.chain L).mean) ^ 2) ≤
-    (1 + δ) * (ACPD.Mixed.Factor.chain L).density +
-      ACPD.Mixed.Factor.totalSurplus L ((1 + δ) * (1 + (ACPD.Mixed.Factor.chain L).mean))
-ACPD.Mixed.Factor.surplus_spec (A : ACPD.Mixed.Factor) (r : ℝ) :
+ADCP.Mixed.Factor.lower_density_surplus_delta (L : List ADCP.Mixed.Factor) {δ : ℝ} (hδ : 0 < δ) :
+  1 - 8 / δ ^ 2 * (ADCP.Mixed.Factor.energy L / (1 + (ADCP.Mixed.Factor.chain L).mean) ^ 2) ≤
+    (1 + δ) * (ADCP.Mixed.Factor.chain L).density +
+      ADCP.Mixed.Factor.totalSurplus L ((1 + δ) * (1 + (ADCP.Mixed.Factor.chain L).mean))
+ADCP.Mixed.Factor.surplus_spec (A : ADCP.Mixed.Factor) (r : ℝ) :
   ∃ S, (↑(A.openSet S).card - r * ↑S.card) / ↑(Fintype.card A.V) = A.surplus r
-ACPD.Mixed.Factor.split_surplus (L : List ACPD.Mixed.Factor) (r : ℝ) {D b : ℝ} {N : ℕ} (hL : ∀ A ∈ L, A.mean ≤ D)
-  (hb : 0 < b) (hN : 0 < N) (h : ↑N * (b + D) ≤ (ACPD.Mixed.Factor.chain L).mean) (hD : 0 ≤ D) :
+ADCP.Mixed.Factor.split_surplus (L : List ADCP.Mixed.Factor) (r : ℝ) {D b : ℝ} {N : ℕ} (hL : ∀ A ∈ L, A.mean ≤ D)
+  (hb : 0 < b) (hN : 0 < N) (h : ↑N * (b + D) ≤ (ADCP.Mixed.Factor.chain L).mean) (hD : 0 ≤ D) :
   ∃ U S,
     L.Perm (U ++ S) ∧
-      b ≤ (ACPD.Mixed.Factor.chain S).mean ∧
-        (ACPD.Mixed.Factor.chain S).mean ≤ b + D ∧
-          ACPD.Mixed.Factor.totalSurplus S r * ↑N ≤ ACPD.Mixed.Factor.totalSurplus L r
-ACPD.Mixed.Factor.residual (A : ACPD.Mixed.Factor) (S : Finset A.V) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
+      b ≤ (ADCP.Mixed.Factor.chain S).mean ∧
+        (ADCP.Mixed.Factor.chain S).mean ≤ b + D ∧
+          ADCP.Mixed.Factor.totalSurplus S r * ↑N ≤ ADCP.Mixed.Factor.totalSurplus L r
+ADCP.Mixed.Factor.residual (A : ADCP.Mixed.Factor) (S : Finset A.V) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
   (hp : A.mass (A.openSet S) < 1) :
   ∃ B,
     B.second ≤ A.second / (1 - ρ) ∧
       A.mean ≤ B.mean + 2 / ρ * √(A.mass (A.openSet S) * A.second) ∧
-        ∀ (P Q Z : ACPD.Mixed.Factor) (T : Finset Z.V),
-          (ACPD.Mixed.reserve Z T).cost (P.box (A.box Q)) ≤
-            A.mass S + (1 - A.mass (A.openSet S)) * (ACPD.Mixed.reserve Z T).cost (P.box (B.box Q))
-ACPD.Mixed.residual_product (L : List ACPD.Mixed.Factor) {a ρ r M : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
+        ∀ (P Q Z : ADCP.Mixed.Factor) (T : Finset Z.V),
+          (ADCP.Mixed.reserve Z T).cost (P.box (A.box Q)) ≤
+            A.mass S + (1 - A.mass (A.openSet S)) * (ADCP.Mixed.reserve Z T).cost (P.box (B.box Q))
+ADCP.Mixed.residual_product (L : List ADCP.Mixed.Factor) {a ρ r M : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2)
   (ha : 0 < a) (hM : 0 ≤ M) :
   ∃ T ϱ,
     0 ≤ ϱ ∧
-      ϱ ≤ Real.exp (-min M (ACPD.Mixed.Factor.totalSurplus L r)) ∧
-        ACPD.Mixed.Factor.energy T ≤ ACPD.Mixed.Factor.energy L / (1 - ρ) ∧
-          (ACPD.Mixed.Factor.chain L).mean ≤
-              (ACPD.Mixed.Factor.chain T).mean + a * ACPD.Mixed.Factor.energy L + (M + 1) / (a * ρ ^ 2) ∧
-            ∀ (Z : ACPD.Mixed.Factor) (V : Finset Z.V),
-              r * (ACPD.Mixed.reserve Z V).cost (ACPD.Mixed.Factor.chain L) ≤
-                1 - ϱ + ϱ * r * (ACPD.Mixed.reserve Z V).cost (ACPD.Mixed.Factor.chain T)
-ACPD.Mixed.Savings.bound (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 16) :
+      ϱ ≤ Real.exp (-min M (ADCP.Mixed.Factor.totalSurplus L r)) ∧
+        ADCP.Mixed.Factor.energy T ≤ ADCP.Mixed.Factor.energy L / (1 - ρ) ∧
+          (ADCP.Mixed.Factor.chain L).mean ≤
+              (ADCP.Mixed.Factor.chain T).mean + a * ADCP.Mixed.Factor.energy L + (M + 1) / (a * ρ ^ 2) ∧
+            ∀ (Z : ADCP.Mixed.Factor) (V : Finset Z.V),
+              r * (ADCP.Mixed.reserve Z V).cost (ADCP.Mixed.Factor.chain L) ≤
+                1 - ϱ + ϱ * r * (ADCP.Mixed.reserve Z V).cost (ADCP.Mixed.Factor.chain T)
+ADCP.Mixed.Savings.bound (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 16) :
   ∃ C,
     0 < C ∧
       ∀ (M : ℝ),
@@ -42,44 +42,44 @@ ACPD.Mixed.Savings.bound (θ : ℝ) (hθ : 0 < θ) (hθ' : θ < 1 / 16) :
                   0 < δ →
                     ∀ (R : ℝ),
                       1 ≤ R →
-                        ∀ (L : List ACPD.Mixed.Factor),
-                          ACPD.Mixed.Factor.energy L ≤ R * (ACPD.Mixed.Factor.chain L).mean →
-                            have t := 1 + (ACPD.Mixed.Factor.chain L).mean;
+                        ∀ (L : List ADCP.Mixed.Factor),
+                          ADCP.Mixed.Factor.energy L ≤ R * (ADCP.Mixed.Factor.chain L).mean →
+                            have t := 1 + (ADCP.Mixed.Factor.chain L).mean;
                             have K := t / R;
-                            have S_δ := ACPD.Mixed.Factor.totalSurplus L ((1 + δ) * t);
+                            have S_δ := ADCP.Mixed.Factor.totalSurplus L ((1 + δ) * t);
                             ((4 * M + 5) / θ) ^ 2 ≤ K →
-                              (ACPD.Mixed.Factor.chain L).density ≤
+                              (ADCP.Mixed.Factor.chain L).density ≤
                                 1 - δ / (1 + δ) * (1 - Real.exp (-min M (S_δ * (↑N - 1) / ↑N))) + 8 * θ + C / K +
                                     K ^ 2 * Real.exp (-(θ ^ 2 / 2) * K) +
-                                  t * Real.exp (-(ACPD.Mixed.Factor.chain L).mean / R) * Real.exp (K * Real.exp (-K))
-ACPD.Mixed.Budget.savings.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} {R : ι → ℝ}
-  (h : ACPD.Mixed.Budget L R l) {δ ε : ℝ} (hδ : 0 < δ) (he : 0 < ε) :
+                                  t * Real.exp (-(ADCP.Mixed.Factor.chain L).mean / R) * Real.exp (K * Real.exp (-K))
+ADCP.Mixed.Budget.savings.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ADCP.Mixed.Factor} {R : ι → ℝ}
+  (h : ADCP.Mixed.Budget L R l) {δ ε : ℝ} (hδ : 0 < δ) (he : 0 < ε) :
   ∀ᶠ (n : ι) in l,
-    (ACPD.Mixed.Factor.chain (L n)).density ≤ 1 - δ / (1 + δ) * (1 - Real.exp (-ACPD.Mixed.surplusAt (L n) δ)) + ε
-ACPD.Mixed.surplus_criterion.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor} {R : ι → ℝ}
-  (h : ACPD.Mixed.Budget L R l) :
-  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
-    ∀ (δ : ℝ), 0 < δ → Filter.Tendsto (fun n => ACPD.Mixed.surplusAt (L n) δ) l (nhds 0)
-ACPD.Mixed.surplus_criterion_energy.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ACPD.Mixed.Factor}
-  (hm : Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).mean) l Filter.atTop)
+    (ADCP.Mixed.Factor.chain (L n)).density ≤ 1 - δ / (1 + δ) * (1 - Real.exp (-ADCP.Mixed.surplusAt (L n) δ)) + ε
+ADCP.Mixed.surplus_criterion.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ADCP.Mixed.Factor} {R : ι → ℝ}
+  (h : ADCP.Mixed.Budget L R l) :
+  Filter.Tendsto (fun n => (ADCP.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
+    ∀ (δ : ℝ), 0 < δ → Filter.Tendsto (fun n => ADCP.Mixed.surplusAt (L n) δ) l (nhds 0)
+ADCP.Mixed.surplus_criterion_energy.{u_1} {ι : Type u_1} {l : Filter ι} {L : ι → List ADCP.Mixed.Factor}
+  (hm : Filter.Tendsto (fun n => (ADCP.Mixed.Factor.chain (L n)).mean) l Filter.atTop)
   (hc :
     Filter.Tendsto
       (fun n =>
-        (ACPD.Mixed.Factor.chain (L n)).mean ^ 2 / ACPD.Mixed.Factor.energy (L n) -
-          Real.log (1 + (ACPD.Mixed.Factor.chain (L n)).mean))
+        (ADCP.Mixed.Factor.chain (L n)).mean ^ 2 / ADCP.Mixed.Factor.energy (L n) -
+          Real.log (1 + (ADCP.Mixed.Factor.chain (L n)).mean))
       l Filter.atTop) :
-  Filter.Tendsto (fun n => (ACPD.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
+  Filter.Tendsto (fun n => (ADCP.Mixed.Factor.chain (L n)).density) l (nhds 1) ↔
     ∀ (δ : ℝ),
       0 < δ →
         Filter.Tendsto
-          (fun n => ACPD.Mixed.Factor.totalSurplus (L n) ((1 + δ) * (1 + (ACPD.Mixed.Factor.chain (L n)).mean))) l
+          (fun n => ADCP.Mixed.Factor.totalSurplus (L n) ((1 + δ) * (1 + (ADCP.Mixed.Factor.chain (L n)).mean))) l
           (nhds 0)
-'ACPD.Mixed.Factor.lower_density_surplus_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.Factor.surplus_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.Factor.split_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.Factor.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.residual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.Savings.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.Budget.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.surplus_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Mixed.surplus_criterion_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Factor.lower_density_surplus_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Factor.surplus_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Factor.split_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Factor.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.residual_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Savings.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.Budget.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.surplus_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Mixed.surplus_criterion_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

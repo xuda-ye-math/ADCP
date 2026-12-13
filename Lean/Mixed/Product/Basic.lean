@@ -1,4 +1,4 @@
-import ACPD.Foundation.Graph
+import ADCP.Foundation.Graph
 
 /-!
 # Finite graph factors and products
@@ -9,7 +9,7 @@ product of simple graphs.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -70,4 +70,4 @@ def weight {Q : Type} [DecidableEq Q] (A : Factor) (C : A.V → Q) : ℝ :=
   𝔼 x, ((A.seen C x).card : ℝ)
 
 end Factor
-end ACPD.Mixed
+end ADCP.Mixed

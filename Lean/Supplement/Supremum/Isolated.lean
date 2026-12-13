@@ -10,7 +10,7 @@ of the other factor. Both statements concern closed domination.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -106,4 +106,4 @@ theorem exists_active_part (A : Factor) (hpos : 0 < A.mean) :
     rw [← ((Similar.refl W).box he).frac, frac_box_disj, frac_box_edgeless W I hI]
     ring
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

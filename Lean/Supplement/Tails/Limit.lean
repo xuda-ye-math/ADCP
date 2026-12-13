@@ -10,7 +10,7 @@ The two hypotheses can be imposed separately.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Factor Filter
 open scoped Topology
 
@@ -53,4 +53,4 @@ theorem density_of_tails (hm : Tendsto (fun i => (chain (L i)).mean) l atTop)
   rw [Real.dist_eq,abs_lt]
   constructor <;> linarith only [hu,hl]
 
-end ACPD.Mixed
+end ADCP.Mixed

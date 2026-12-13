@@ -10,7 +10,7 @@ words with no clique positions keeps the full path covering cost.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor
 
 variable (m : ℕ) [NeZero m]
@@ -94,4 +94,4 @@ theorem positions (f : ℕ → ℝ) (hz : 0 ≤ f 0)
   rw [he.frac] at bound
   simpa only [Nat.zero_add, Nat.add_zero, ite_true] using bound
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

@@ -10,7 +10,7 @@ one of the complete t-blocks in the prefix. The suffix has length in [t,2t).
 
 noncomputable section
 open Filter Finset
-namespace ACPD.Power
+namespace ADCP.Power
 
 variable {V : Type} [Fintype V]
 
@@ -103,4 +103,4 @@ theorem density_upper_of_prefix (hp : Flips G p) (hn : NoIsolates G)
   exact (control_density hp hn hμ hη (min_le_right _ _) hε hs he h₁ h₂ hb hl hu hQ C hC hm).trans
     (add_le_add_right (min_le_left _ _) _)
 
-end ACPD.Power
+end ADCP.Power

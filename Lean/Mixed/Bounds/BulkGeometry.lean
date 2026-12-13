@@ -10,7 +10,7 @@ letter's degree of typical targets, regardless of its other coordinates.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -122,4 +122,4 @@ theorem card_bulkTypical_le (L : List Factor) {h : ℝ} {x y : (chain L).V}
     exact (Nat.cast_le.mpr (card_le_card (coveredTargets_mono hsub y))).trans
       (card_smallWords_large L hm hy ha)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

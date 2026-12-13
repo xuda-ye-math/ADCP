@@ -13,7 +13,7 @@ with an arbitrary sufficiently large exponent.
 -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Filter
 open scoped Classical Topology
 
@@ -128,4 +128,4 @@ theorem targets (hs : Supply F) (p : V ↪ F) (hμ : 0 < averageDegree G)
   exact iterate hred (sub_nonneg.mpr hδ') hα hh' hβ' hw n hq D ht hr
     ((lt_div_iff₀ hcap).mp hn).le
 
-end ACPD.General.Labels
+end ADCP.General.Labels

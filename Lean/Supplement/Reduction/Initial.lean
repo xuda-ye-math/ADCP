@@ -8,7 +8,7 @@ only at the insertion of the later vertex, as in the paper.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset General Tests
 open scoped Classical BigOperators
 
@@ -124,4 +124,4 @@ theorem start_five (ha : H.admissible b) :
   linarith only [h₁,hd,hm,hp]
 
 end Label
-end ACPD.Mixed
+end ADCP.Mixed

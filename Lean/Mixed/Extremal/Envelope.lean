@@ -7,7 +7,7 @@ The same two estimates work at every value of the moment budget.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Real
@@ -90,4 +90,4 @@ theorem small {M ε : ℝ} (hM : 1 ≤ M) (he : 0 < ε) :
   exact le_of_eq (by ring)
 
 end Envelope
-end ACPD.Mixed
+end ADCP.Mixed

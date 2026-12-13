@@ -10,7 +10,7 @@ distinct encoded outcomes.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -96,4 +96,4 @@ theorem record_bound (X : State K 𝕂 L) :
   exact add_le_add ((g.records_le_reports u W₀ W w₀ w₁ U X).trans
     (add_le_add (Nat.cast_le.mpr h) le_rfl)) le_rfl
 
-end ACPD.General.Frame
+end ADCP.General.Frame

@@ -13,7 +13,7 @@ The proof uses no decomposition of the edge set into directions.
 -/
 
 noncomputable section
-namespace ACPD.Power
+namespace ADCP.Power
 open Filter
 open scoped Topology Asymptotics
 
@@ -36,7 +36,7 @@ theorem lift_of_flips (hp : Flips G p) : LiftStep G := by
   exact lift_step hp hq F hu hu' ε hε
 
 /-- Both inequalities hold eventually along the full sequence of dimensions. -/
-theorem acpd_of_flips (hp : Flips G p) (hn : NoIsolates G) :
+theorem adcp_of_flips (hp : Flips G p) (hn : NoIsolates G) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) := by
   have hμ := averageDegree_pos hn
   have hs := prefix_of_lift hμ (lift_of_flips hp)
@@ -50,27 +50,27 @@ theorem acpd_of_flips (hp : Flips G p) (hn : NoIsolates G) :
     filter_upwards [density_upper_of_prefix hp hn hμ hs ((a-1)/2) (by linarith)] with n h
     linarith
 
-/-- ACPD for any fixed finite nonempty bipartite graph with no isolated vertices. -/
-theorem acpd_bipartite (h : G.IsBipartite) (hn : NoIsolates G) :
+/-- ADCP for any fixed finite nonempty bipartite graph with no isolated vertices. -/
+theorem adcp_bipartite (h : G.IsBipartite) (hn : NoIsolates G) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) := by
   obtain ⟨p, hp⟩ := flips_of_isBipartite h
-  exact acpd_of_flips hp hn
+  exact adcp_of_flips hp hn
 
 theorem bipartite_asymptotic (h : G.IsBipartite) (hn : NoIsolates G) :
     (fun n : ℕ => (dominationNumber (boxPower G n) : ℝ)) ~[atTop]
       (fun n : ℕ => (Fintype.card V : ℝ)^(n+1) / (2 * (n : ℝ) * G.edgeSet.ncard)) :=
-  edge_asymptotic_of_density (averageDegree_pos hn) (acpd_bipartite h hn)
+  edge_asymptotic_of_density (averageDegree_pos hn) (adcp_bipartite h hn)
 
 end Nonempty
 
 /-- In particular, the asymptotic domination limit holds for every fixed nontrivial
 connected finite bipartite simple graph. -/
-theorem acpd_connected_bipartite [Nontrivial V] (h : G.IsBipartite) (hc : G.Connected) :
+theorem adcp_connected_bipartite [Nontrivial V] (h : G.IsBipartite) (hc : G.Connected) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) :=
-  acpd_bipartite h hc.preconnected.exists_adj_of_nontrivial
+  adcp_bipartite h hc.preconnected.exists_adj_of_nontrivial
 
-theorem acpd_tree [Nontrivial V] (h : G.IsTree) :
+theorem adcp_tree [Nontrivial V] (h : G.IsTree) :
     Tendsto (normalizedDominationDensity G) atTop (𝓝 1) :=
-  acpd_connected_bipartite h.isBipartite h.connected
+  adcp_connected_bipartite h.isBipartite h.connected
 
-end ACPD.Power
+end ADCP.Power

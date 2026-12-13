@@ -9,7 +9,7 @@ relative rates.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Filter
 open scoped Topology
 
@@ -75,4 +75,4 @@ theorem bridge_density (hm : Tendsto m l atTop) (hn : Tendsto n l atTop) :
        (1 + (n a:ℝ)*((m a:ℝ)+1)/2) / (2^(n a) * (2*(n a:ℝ)+1))) l (𝓝 1) := by
   simpa only [centered, scale, mul_div_assoc] using centered_limit hm hn
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

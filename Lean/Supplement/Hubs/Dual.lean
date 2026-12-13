@@ -12,7 +12,7 @@ largest hub degree.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -140,4 +140,4 @@ theorem lower (A : Factor) (T : Finset A.V) (n : ℕ)
   refine le_trans ?_ h₁
   exact sub_le_sub le_rfl (by linarith only [h₂])
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

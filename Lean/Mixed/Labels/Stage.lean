@@ -11,7 +11,7 @@ the loss at the next step. In particular n and l are chosen before b.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -79,4 +79,4 @@ theorem Stage.step (hs : Stage F a α n l) (hc : Combine F) (hr : Discounts F α
   rw [← Nat.mul_assoc] at hd
   exact (HasLabel.of_similar hiso.symm hd).mono (stage_cost hx hα hcst hsize)
 
-end ACPD.Mixed
+end ADCP.Mixed

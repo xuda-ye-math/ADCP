@@ -8,7 +8,7 @@ compare their result to the edge event on samples where that vertex is live.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -83,4 +83,4 @@ theorem firstLineTests_iff (a : Dir F K) (Y : State K 𝕂 L) (z : Shade K 𝕂)
       exact hda p.1 (by rw [h₂]; exact hne.symm)
     exact hp p (mem_away.mpr ⟨h,h₁,h₂⟩)
 
-end ACPD.General.Frame
+end ADCP.General.Frame

@@ -10,7 +10,7 @@ the fraction of active rows.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor
 open scoped Classical BigOperators
 
@@ -132,4 +132,4 @@ theorem second_rows (S : Finset (Fin b)) (d : ℕ) :
   exact h
 
 end Star
-end ACPD.Mixed
+end ADCP.Mixed

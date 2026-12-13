@@ -11,7 +11,7 @@ while the probability of meeting a leaf in the power has a positive limit.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired.Sizes
+namespace ADCP.Mixed.Paired.Sizes
 open Filter Real Hubs
 open scoped Topology
 
@@ -126,4 +126,4 @@ theorem common_mass (ha : 0 < a) (hc : 0 < c) :
   unfold leaves
   field_simp
 
-end ACPD.Mixed.Paired.Sizes
+end ADCP.Mixed.Paired.Sizes

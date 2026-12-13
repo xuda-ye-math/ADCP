@@ -10,7 +10,7 @@ works uniformly over all integers `q ≥ 2`, including non-prime powers.
 -/
 
 noncomputable section
-namespace ACPD.Codes
+namespace ADCP.Codes
 open Filter
 open scoped Topology Asymptotics
 
@@ -62,4 +62,4 @@ theorem radius_one_codes (ε : ℝ) (he : 0 < ε) :
   rw [hc, ← div_lt_iff₀ (by positivity)]
   linarith only [(abs_lt.mp (h n hn q hq)).2]
 
-end ACPD.Codes
+end ADCP.Codes

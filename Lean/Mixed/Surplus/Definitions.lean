@@ -8,7 +8,7 @@ of its open neighborhood less that price times its own mass.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -64,4 +64,4 @@ theorem totalSurplus_nonneg (L : List Factor) (r : ℝ) : 0 ≤ totalSurplus L r
 theorem totalSurplus_cons (A : Factor) (L : List Factor) (r : ℝ) :
     totalSurplus (A :: L) r = A.surplus r + totalSurplus L r := rfl
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

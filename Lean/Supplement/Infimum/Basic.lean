@@ -10,7 +10,7 @@ there. The case of equality in this bound will be used component by component.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
+namespace ADCP.Mixed.Factor.Min
 open Finset
 open scoped Classical BigOperators
 
@@ -72,4 +72,4 @@ theorem gamma_le_box (W T : Factor) : gamma W ≤ gamma (W.box T) := by
   obtain ⟨S,hS,hcard⟩ := dominationNumber_spec (W.box T).G
   exact (dominationNumber_le (proj_dominates hS)).trans (card_image_le.trans_eq hcard)
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

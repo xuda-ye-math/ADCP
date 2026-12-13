@@ -10,7 +10,7 @@ the suffix to a partial cover and repair the rest with a prefix dominating set.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -194,4 +194,4 @@ theorem frac_mark_box (A B : Factor) {p a b : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1
   exact (div_le_one (by positivity : 0 < (Fintype.card B.V : ℝ))).mpr
     (Nat.cast_le.mpr (card_le_univ _))
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

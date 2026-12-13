@@ -1,5 +1,5 @@
 import General.Matching.WebMean
-import ACPD.Packing.Bound
+import ADCP.Packing.Bound
 
 /-!
 # Packing a random subweb
@@ -10,7 +10,7 @@ is on the joint mean, allowing the error to vary across seeds.
 -/
 
 noncomputable section
-namespace ACPD.General.Web
+namespace ADCP.General.Web
 open Finset
 open scoped Classical BigOperators
 
@@ -159,4 +159,4 @@ theorem choose_packing_mean (d m : ℕ) (hm : 0 < m) (C : ℝ)
   exact W.unmatched_mean_le P Q (Fintype.card_pos.trans_le hX)
     (h W P Q hD hK hM hX hp hl)
 
-end ACPD.General.Web
+end ADCP.General.Web

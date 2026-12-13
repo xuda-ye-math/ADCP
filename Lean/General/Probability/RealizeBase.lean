@@ -8,7 +8,7 @@ on the other rows exactly fills the deficit in the palette size.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 
 def markRate (m : ℕ) : ℝ := 1 / ((m : ℝ) - 1)^2
 
@@ -48,4 +48,4 @@ theorem markRate_mul_ratio (hm : 3 ≤ m) (ht : τ < 1) :
   have h := rows_sub_one_pos hm
   field_simp
 
-end ACPD.General
+end ADCP.General

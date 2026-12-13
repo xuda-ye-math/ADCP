@@ -10,7 +10,7 @@ fiber can then be summed without multiplying the normalized surplus.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.SurplusCount
+namespace ADCP.Mixed.Factor.SurplusCount
 open Finset
 open scoped Classical BigOperators
 
@@ -90,4 +90,4 @@ theorem sum_right (h : ∀ x, ((rightFiber T x).card : ℝ) ≤
   rw [card_box, Nat.cast_mul]
   linarith only [hs]
 
-end ACPD.Mixed.Factor.SurplusCount
+end ADCP.Mixed.Factor.SurplusCount

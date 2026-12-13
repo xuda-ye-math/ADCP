@@ -11,7 +11,7 @@ subtracted quantity is unbounded.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor
 
 theorem lower_simple (m n : ℕ) (hm : 3 ≤ m) (hn : 1 ≤ n) :
@@ -72,4 +72,4 @@ theorem upper_simple {ε : ℝ} (he : 0 < ε) :
   rw [div_pow (1:ℝ) 2 n, one_pow, mul_one_div]
   linarith only [h m hm n, hp]
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

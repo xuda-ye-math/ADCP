@@ -9,7 +9,7 @@ count as the number of colored lines in each direction.
 -/
 
 noncomputable section
-namespace ACPD.General.Web
+namespace ADCP.General.Web
 open Finset
 open scoped Classical BigOperators
 
@@ -127,4 +127,4 @@ theorem expect_err_le {C D₀ : ℝ}
     _ ≤ _ := mul_le_mul_of_nonneg_left hR (by positivity)
 
 end Average
-end ACPD.General.Web
+end ADCP.General.Web

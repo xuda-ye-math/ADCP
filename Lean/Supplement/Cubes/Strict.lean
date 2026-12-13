@@ -10,7 +10,7 @@ double, and leave one additional coordinate free at each step.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 namespace Cube
 
 theorem hamming (r : ℕ) : (2 : ℝ)^r * g (2^r - 1) ≤ 1 := by
@@ -81,4 +81,4 @@ theorem strict_cube (n : ℕ) (h : 3 ≤ n) :
   field_simp at hg
   exact_mod_cast hg
 
-end ACPD.Mixed
+end ADCP.Mixed

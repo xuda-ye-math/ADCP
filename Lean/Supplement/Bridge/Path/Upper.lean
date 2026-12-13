@@ -8,7 +8,7 @@ without endpoint letters. Add every boundary word to cover the rest.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Finset PathCover
 open scoped Classical
 
@@ -49,4 +49,4 @@ theorem path_upper (m : ℕ) [NeZero m] (hm : 2 ≤ m) (n : ℕ) :
       rw [Nat.cast_add,add_div]
       exact add_le_add hc (boundary_bound m n hm)
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

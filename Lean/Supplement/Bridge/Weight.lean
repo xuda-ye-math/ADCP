@@ -9,7 +9,7 @@ The weight changes by a factor of at most two across an edge.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor Finset
 open scoped Classical BigOperators
 
@@ -76,4 +76,4 @@ theorem far_fraction (m : ℕ) [NeZero m] (n : ℕ) :
     Nat.cast_ofNat]
   linarith
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

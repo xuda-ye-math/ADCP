@@ -10,7 +10,7 @@ factor suffices.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor
 
 private theorem clique_large {ε : ℝ} (he : 0 < ε) :
@@ -81,4 +81,4 @@ theorem clique_cost {ε : ℝ} (he : 0 < ε) :
   rw [avg_linear n a b (fun i => 1/(i+1:ℝ)) (fun i => (1/2:ℝ)^i), avg_half]
   exact add_le_add_left (mul_le_mul_of_nonneg_left (avg_reciprocal n) ha) _
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

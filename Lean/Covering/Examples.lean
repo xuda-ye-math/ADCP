@@ -8,7 +8,7 @@ property and the limit of the optimal covering density.
 -/
 
 noncomputable section
-namespace ACPD.Codes
+namespace ADCP.Codes
 open Filter
 open scoped Topology
 
@@ -34,4 +34,4 @@ theorem six_letters :
   rw [show ((6:ℕ):ℝ) = 6 by norm_num]
   ring
 
-end ACPD.Codes
+end ADCP.Codes

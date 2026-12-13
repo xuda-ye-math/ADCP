@@ -13,7 +13,7 @@ on colors outside the palette.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -139,4 +139,4 @@ theorem recorded_of_loss_lt_one {a : Dir F K} {Y : State K 𝕂 L}
     have hs := single_le_sum (f := k) (fun i _ => hk i) (mem_univ b)
     linarith only [h, hp, hn, hs, hf', he']
 
-end ACPD.General.Frame
+end ADCP.General.Frame

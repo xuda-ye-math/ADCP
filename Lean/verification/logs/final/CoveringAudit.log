@@ -1,32 +1,32 @@
-ACPD.Codes.K_spec (q n R : ℕ) :
-  IsLeast {k | ∃ C, (∀ (x : Fin n → Fin q), ∃ y ∈ C, hammingDist x y ≤ R) ∧ C.card = k} (ACPD.Codes.K q n R)
-ACPD.Codes.minimum_eq_K.{u_1} {A : Type u_1} [DecidableEq A] [Fintype A] (n R : ℕ) :
-  ACPD.Codes.minimum A n R = ACPD.Codes.K (Fintype.card A) n R
-ACPD.Codes.one_difference.{u_1, u_2} {I : Type u_1} [Fintype I] {A : I → Type u_2} [(i : I) → DecidableEq (A i)]
+ADCP.Codes.K_spec (q n R : ℕ) :
+  IsLeast {k | ∃ C, (∀ (x : Fin n → Fin q), ∃ y ∈ C, hammingDist x y ≤ R) ∧ C.card = k} (ADCP.Codes.K q n R)
+ADCP.Codes.minimum_eq_K.{u_1} {A : Type u_1} [DecidableEq A] [Fintype A] (n R : ℕ) :
+  ADCP.Codes.minimum A n R = ADCP.Codes.K (Fintype.card A) n R
+ADCP.Codes.one_difference.{u_1, u_2} {I : Type u_1} [Fintype I] {A : I → Type u_2} [(i : I) → DecidableEq (A i)]
   (x y : (i : I) → A i) : hammingDist x y = 1 ↔ ∃ i, x i ≠ y i ∧ ∀ (j : I), j ≠ i → x j = y j
-ACPD.Codes.within_one {A : Type} [DecidableEq A] {n : ℕ} (x y : Fin n → A) :
-  hammingDist x y ≤ 1 ↔ x = y ∨ ACPD.Power.Adj ⊤ x y
-ACPD.Codes.covers_iff {A : Type} [DecidableEq A] {n : ℕ} (C : Finset (Fin n → A)) :
-  ACPD.Codes.Covers C 1 ↔ ACPD.IsDominatingSet (ACPD.Power.graph ⊤ n) C
-ACPD.Codes.K_one_eq_dominationNumber (q n : ℕ) : ACPD.Codes.K q n 1 = ACPD.dominationNumber (ACPD.boxPower ⊤ n)
-ACPD.Codes.card_unitBall {A : Type} [DecidableEq A] {n : ℕ} [Fintype A] (x : Fin n → A) :
-  (ACPD.Codes.unitBall x).card = 1 + n * (Fintype.card A - 1)
-ACPD.Codes.sphere_covering_bound (q n : ℕ) : q ^ n ≤ (1 + n * (q - 1)) * ACPD.Codes.K q n 1
-ACPD.Codes.radius_one_uniform (ε : ℝ) (he : 0 < ε) :
-  ∃ N, ∀ (n : ℕ), N ≤ n → ∀ (q : ℕ), 2 ≤ q → |(1 + ↑n * (↑q - 1)) * ↑(ACPD.Codes.K q n 1) / ↑q ^ n - 1| < ε
-ACPD.Codes.radius_one_limit (q : ℕ) (hq : 2 ≤ q) :
-  Filter.Tendsto (fun n => (1 + ↑n * (↑q - 1)) * ↑(ACPD.Codes.K q n 1) / ↑q ^ n) Filter.atTop (nhds 1)
-ACPD.Codes.radius_one_varying (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
-  Filter.Tendsto (fun n => (1 + ↑n * (↑(q n) - 1)) * ↑(ACPD.Codes.K (q n) n 1) / ↑(q n) ^ n) Filter.atTop (nhds 1)
-ACPD.Codes.radius_one_asymptotic (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
-  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ACPD.Codes.K (q n) n 1)) fun n =>
+ADCP.Codes.within_one {A : Type} [DecidableEq A] {n : ℕ} (x y : Fin n → A) :
+  hammingDist x y ≤ 1 ↔ x = y ∨ ADCP.Power.Adj ⊤ x y
+ADCP.Codes.covers_iff {A : Type} [DecidableEq A] {n : ℕ} (C : Finset (Fin n → A)) :
+  ADCP.Codes.Covers C 1 ↔ ADCP.IsDominatingSet (ADCP.Power.graph ⊤ n) C
+ADCP.Codes.K_one_eq_dominationNumber (q n : ℕ) : ADCP.Codes.K q n 1 = ADCP.dominationNumber (ADCP.boxPower ⊤ n)
+ADCP.Codes.card_unitBall {A : Type} [DecidableEq A] {n : ℕ} [Fintype A] (x : Fin n → A) :
+  (ADCP.Codes.unitBall x).card = 1 + n * (Fintype.card A - 1)
+ADCP.Codes.sphere_covering_bound (q n : ℕ) : q ^ n ≤ (1 + n * (q - 1)) * ADCP.Codes.K q n 1
+ADCP.Codes.radius_one_uniform (ε : ℝ) (he : 0 < ε) :
+  ∃ N, ∀ (n : ℕ), N ≤ n → ∀ (q : ℕ), 2 ≤ q → |(1 + ↑n * (↑q - 1)) * ↑(ADCP.Codes.K q n 1) / ↑q ^ n - 1| < ε
+ADCP.Codes.radius_one_limit (q : ℕ) (hq : 2 ≤ q) :
+  Filter.Tendsto (fun n => (1 + ↑n * (↑q - 1)) * ↑(ADCP.Codes.K q n 1) / ↑q ^ n) Filter.atTop (nhds 1)
+ADCP.Codes.radius_one_varying (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
+  Filter.Tendsto (fun n => (1 + ↑n * (↑(q n) - 1)) * ↑(ADCP.Codes.K (q n) n 1) / ↑(q n) ^ n) Filter.atTop (nhds 1)
+ADCP.Codes.radius_one_asymptotic (q : ℕ → ℕ) (hq : ∀ (n : ℕ), 2 ≤ q n) :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ADCP.Codes.K (q n) n 1)) fun n =>
     ↑(q n) ^ n / (1 + ↑n * (↑(q n) - 1))
-ACPD.Codes.arbitrary_alphabets.{u_1} (A : ℕ → Type u_1) [(n : ℕ) → Fintype (A n)] [(n : ℕ) → DecidableEq (A n)]
+ADCP.Codes.arbitrary_alphabets.{u_1} (A : ℕ → Type u_1) [(n : ℕ) → Fintype (A n)] [(n : ℕ) → DecidableEq (A n)]
   (hq : ∀ (n : ℕ), 2 ≤ Fintype.card (A n)) :
   Filter.Tendsto
-    (fun n => (1 + ↑n * (↑(Fintype.card (A n)) - 1)) * ↑(ACPD.Codes.minimum (A n) n 1) / ↑(Fintype.card (A n)) ^ n)
+    (fun n => (1 + ↑n * (↑(Fintype.card (A n)) - 1)) * ↑(ADCP.Codes.minimum (A n) n 1) / ↑(Fintype.card (A n)) ^ n)
     Filter.atTop (nhds 1)
-ACPD.Codes.radius_one_codes (ε : ℝ) (he : 0 < ε) :
+ADCP.Codes.radius_one_codes (ε : ℝ) (he : 0 < ε) :
   ∃ N,
     ∀ (n : ℕ),
       N ≤ n →
@@ -34,22 +34,22 @@ ACPD.Codes.radius_one_codes (ε : ℝ) (he : 0 < ε) :
           2 ≤ q →
             ∃ C,
               (∀ (x : Fin n → Fin q), ∃ y ∈ C, hammingDist x y ≤ 1) ∧ (1 + ↑n * (↑q - 1)) * ↑C.card < (1 + ε) * ↑q ^ n
-ACPD.Codes.non_prime_power_examples {q : ℕ} (hq : q = 6 ∨ q = 10 ∨ q = 12) :
-  ¬IsPrimePow q ∧ Filter.Tendsto (fun n => (1 + ↑n * (↑q - 1)) * ↑(ACPD.Codes.K q n 1) / ↑q ^ n) Filter.atTop (nhds 1)
-ACPD.Codes.six_letters : Filter.Tendsto (fun n => (1 + 5 * ↑n) * ↑(ACPD.Codes.K 6 n 1) / 6 ^ n) Filter.atTop (nhds 1)
-'ACPD.Codes.K_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.minimum_eq_K' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.one_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.within_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.K_one_eq_dominationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.card_unitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.sphere_covering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.radius_one_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.radius_one_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.radius_one_varying' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.radius_one_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.arbitrary_alphabets' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.radius_one_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.non_prime_power_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ACPD.Codes.six_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ADCP.Codes.non_prime_power_examples {q : ℕ} (hq : q = 6 ∨ q = 10 ∨ q = 12) :
+  ¬IsPrimePow q ∧ Filter.Tendsto (fun n => (1 + ↑n * (↑q - 1)) * ↑(ADCP.Codes.K q n 1) / ↑q ^ n) Filter.atTop (nhds 1)
+ADCP.Codes.six_letters : Filter.Tendsto (fun n => (1 + 5 * ↑n) * ↑(ADCP.Codes.K 6 n 1) / 6 ^ n) Filter.atTop (nhds 1)
+'ADCP.Codes.K_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.minimum_eq_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.one_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.within_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.K_one_eq_dominationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.card_unitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.sphere_covering_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.radius_one_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.radius_one_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.radius_one_varying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.radius_one_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.arbitrary_alphabets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.radius_one_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.non_prime_power_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Codes.six_letters' depends on axioms: [propext, Classical.choice, Quot.sound]

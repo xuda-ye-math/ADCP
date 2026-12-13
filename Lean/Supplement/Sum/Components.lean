@@ -9,7 +9,7 @@ the second factor, even when the first factor is disconnected.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -78,4 +78,4 @@ theorem domination_box_components (W A : Factor) :
     · exact congrArg A.G.connectedComponentMk h.2
     · exact SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj h.1
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

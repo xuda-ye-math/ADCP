@@ -9,7 +9,7 @@ as any fixed positive multiple of the total mean.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset Filter
 open scoped BigOperators Classical Topology
 
@@ -74,4 +74,4 @@ theorem moment_jump_cutoff (hp : 0 < p) (C : ℝ) {δ η : ℝ} (hδ : 0 < δ) (
   rw [add_comm (1:ℝ) p,Real.rpow_add_one hD.ne']
   ring
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

@@ -11,7 +11,7 @@ normalization, tends to zero as the total mean tends to infinity.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset Factor Filter
 open scoped Classical BigOperators Topology
 
@@ -132,4 +132,4 @@ theorem varying_connected_mixed_density {ι : Type*} {l : Filter ι} {I : ι →
   rw [Real.dist_eq]
   exact h _ _ hn hcap hlarge
 
-end ACPD.Mixed
+end ADCP.Mixed

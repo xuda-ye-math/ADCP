@@ -9,7 +9,7 @@ remaining centers.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Factor Finset
 open scoped Classical BigOperators
 
@@ -124,4 +124,4 @@ theorem lower (m : ℕ) [NeZero m] (n : ℕ) (hm : 3 ≤ m) :
       dsimp [H]
       linarith only [split_fraction m n, hpath]
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

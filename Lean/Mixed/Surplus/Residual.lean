@@ -12,7 +12,7 @@ Paper Lemma 23 specializes this to `ρ = 1/2`, giving `e' ≤ 2 e` and `μ' ≥ 
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -67,4 +67,4 @@ theorem residual (A : Factor) (S : Finset A.V) {ρ : ℝ} (hρ : 0 < ρ) (hρ' :
       linarith only [hs, Real.sqrt_nonneg (A.mass U * A.second)]
     · exact Residual.cover A S (⊥ : SimpleGraph ↥T) fun _ _ h => False.elim h
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

@@ -11,7 +11,7 @@ chosen before the scale `D ≥ 1`, the factor list `A`, and the reserve graph `B
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -100,4 +100,4 @@ theorem reserve_cap (ε : ℝ) (he : 0 < ε) (k : ℕ) :
   obtain ⟨C,hC,hh⟩ := reserve_limited ε he k
   exact ⟨C,hC,fun D hD L hl => hh D hD L (limited_of_cap hl)⟩
 
-end ACPD.Mixed
+end ADCP.Mixed

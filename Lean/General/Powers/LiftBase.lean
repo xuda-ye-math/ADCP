@@ -11,7 +11,7 @@ phase alphabet and an injective word label let us count every neighbor.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open Power (Vec)
 open scoped Classical BigOperators
@@ -124,4 +124,4 @@ theorem initial (p : V ↪ F) (b : ℕ) :
     ⟨y, hxy, by simp [d], rfl⟩, rfl⟩
 
 end Labels
-end ACPD.General
+end ADCP.General

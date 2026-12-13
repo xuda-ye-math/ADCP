@@ -10,7 +10,7 @@ offset alone still has a uniform label in the other coordinates.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -66,4 +66,4 @@ theorem expect_label_of_offset (L : ℕ) [NeZero L] (v : K → Dir F K) (w : �
   rw [← univ_product_univ, expect_product]
   simp only [he, Fintype.expect_const]
 
-end ACPD.General.Frame
+end ADCP.General.Frame

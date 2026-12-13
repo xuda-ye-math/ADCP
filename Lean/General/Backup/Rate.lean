@@ -11,7 +11,7 @@ the integer rounding of the palette size.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 
 /-- Probability that the free tests at a regular point all pass. -/
 def backupPointRate (m T : ℕ) (τ : ℝ) : ℝ :=
@@ -95,4 +95,4 @@ theorem backupPoint_bias (hm : 3 ≤ m) (hT : 0 < T) (ht₀ : 0 < τ) (ht : τ <
       exact (sub_le_self _ zero_le_one).trans
         (Nat.cast_le.mpr (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)))
 
-end ACPD.General
+end ADCP.General

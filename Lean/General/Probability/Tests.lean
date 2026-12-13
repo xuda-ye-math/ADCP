@@ -1,5 +1,5 @@
 import General.Matching.WebCost
-import ACPD.Foundation.Independence
+import ADCP.Foundation.Independence
 
 /-!
 # Tests on independent arrays
@@ -10,7 +10,7 @@ independent. We distinguish a token test from the coordinate it reads.
 -/
 
 noncomputable section
-namespace ACPD.General
+namespace ADCP.General
 open Finset
 open scoped Classical BigOperators
 
@@ -116,4 +116,4 @@ theorem independent {t u : Tests I J U} (hs : t.separate u)
       (expect_samples (f u) (g u) (h u)).symm)
 
 end Tests
-end ACPD.General
+end ADCP.General

@@ -1,0 +1,21 @@
+ADCP.adcp_p3 : Filter.Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(ADCP.gamma n) / 3 ^ n) Filter.atTop (nhds 1)
+ADCP.adcp_p3_ratio : Filter.Tendsto (fun n => 4 * ↑n * ↑(ADCP.gamma n) / 3 ^ (n + 1)) Filter.atTop (nhds 1)
+ADCP.gamma_p3_asymptotic :
+  Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(ADCP.gamma n)) fun n => 3 ^ (n + 1) / (4 * ↑n)
+'ADCP.adcp_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.adcp_p3_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.gamma_p3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.frozen_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ADCP.Packing.System.small_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ADCP.adcp_p3 : Filter.Tendsto (fun n => (1 + 4 * ↑n / 3) * ↑(ADCP.gamma n) / 3 ^ n) Filter.atTop (nhds 1) :=
+ADCP.adcp_of_frozen ADCP.frozen_supply
+theorem ADCP.adcp_of_frozen : ADCP.FrozenSupply → Filter.Tendsto ADCP.density Filter.atTop (nhds 1) :=
+fun h => ADCP.adcp_of_rates (ADCP.rates_of_frozen h)
+theorem ADCP.adcp_of_rates : ADCP.RateStep → Filter.Tendsto ADCP.density Filter.atTop (nhds 1) :=
+fun h => ADCP.adcp_of_step (ADCP.binaryStep_of_rates h)
+theorem ADCP.adcp_of_step : ADCP.BinaryStep → Filter.Tendsto ADCP.density Filter.atTop (nhds 1) :=
+fun h => ADCP.adcp_of_masked (ADCP.masked_of_step h)
+theorem ADCP.adcp_of_masked : ADCP.MaskedSupply → Filter.Tendsto ADCP.density Filter.atTop (nhds 1) :=
+fun h => ADCP.adcp_of_prefix (ADCP.prefix_of_masked h)
+theorem ADCP.frozen_supply : ADCP.FrozenSupply :=
+ADCP.frozen_of_large_groups ADCP.large_groups

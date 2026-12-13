@@ -8,7 +8,7 @@ of the word space, without a linearity or algebraic assumption.
 -/
 
 noncomputable section
-namespace ACPD.Codes
+namespace ADCP.Codes
 open Finset
 open scoped Classical
 
@@ -63,4 +63,4 @@ theorem minimum_eq_K [Fintype A] (n R : ℕ) :
     minimum A n R = K (Fintype.card A) n R :=
   minimum_eq_of_equiv (Fintype.equivFin A) n R
 
-end ACPD.Codes
+end ADCP.Codes

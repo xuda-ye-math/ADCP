@@ -9,7 +9,7 @@ including near zero.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Hubs Filter Finset Real
 open scoped Topology
 
@@ -94,4 +94,4 @@ theorem uniform_tree_approximation {ε : ℝ} (he : 0 < ε) :
   rw [← Real.dist_eq]
   exact lt_of_le_of_lt (dist_triangle _ ((i:ℝ)/k) _) (by linarith only [hd,hclose])
 
-end ACPD.Mixed
+end ADCP.Mixed

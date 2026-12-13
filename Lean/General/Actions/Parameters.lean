@@ -3,7 +3,7 @@ import General.Actions.Interface
 /-! # Choosing a uniform reduction in the label count -/
 
 noncomputable section
-namespace ACPD.General.Labels
+namespace ADCP.General.Labels
 open Filter
 open scoped Classical Topology
 
@@ -45,4 +45,4 @@ theorem parameters (F : Type) [Field F] [Fintype F]
         rw [div_le_iff₀ (by positivity)]
         nlinarith only [mul_le_mul_of_nonneg_left ht' ht.le]
 
-end ACPD.General.Labels
+end ADCP.General.Labels

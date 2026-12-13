@@ -9,7 +9,7 @@ the size of that intersection, even when the full degree is very large.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -79,4 +79,4 @@ theorem expect_weighted_targets_le (A : Factor) (T : Finset A.V) (d : A.V â†’ â„
     (coverFraction_univ A))
   exact div_le_div_of_nonneg_right (A.lower_weighted_targets T d h) (by positivity)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

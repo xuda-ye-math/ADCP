@@ -10,8 +10,8 @@ dimension at least the total mean.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor.Min
-open ACPD.Mixed.Cube Finset
+namespace ADCP.Mixed.Factor.Min
+open ADCP.Mixed.Cube Finset
 open scoped Classical BigOperators
 
 /-- Adding a binary coordinate leaves the domination number unchanged. -/
@@ -84,4 +84,4 @@ theorem LocalMinimum.unchanged (h : LocalMinimum W A) (ha : Matching A)
   obtain ⟨c,hc⟩ := ha.edgeComponent hp
   exact (gamma_congr ((Similar.refl W).box hc)).symm.trans (h.projection_eq c)
 
-end ACPD.Mixed.Factor.Min
+end ADCP.Mixed.Factor.Min

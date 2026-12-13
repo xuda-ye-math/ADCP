@@ -10,7 +10,7 @@ bound in the neighbor excess, whose expectation we know exactly.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -87,4 +87,4 @@ theorem lower_density_bulk (L : List Factor) {s h c : ℝ} (_hs : 0 ≤ s)
   refine mul_le_mul_of_nonneg_left (sub_le_sub le_rfl ?_) (by positivity)
   exact div_le_div_of_nonneg_right (by linarith only [hE]) (by positivity)
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

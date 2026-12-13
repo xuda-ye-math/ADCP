@@ -9,7 +9,7 @@ to the envelope, even when R varies without any upper bound.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Real
@@ -86,4 +86,4 @@ theorem sup_lower {μ R : ℝ} (hq : RationalRate μ) (hm : 1 ≤ μ) (hr : 1 �
   exact sub_le_iff_le_add.mp (hv.trans (le_csSup (capRange_bddAbove _ _) ⟨L,hl,hd,rfl⟩))
 
 end Envelope
-end ACPD.Mixed
+end ADCP.Mixed

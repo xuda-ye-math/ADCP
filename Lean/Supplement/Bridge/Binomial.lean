@@ -8,7 +8,7 @@ number of clique positions directly.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge
+namespace ADCP.Mixed.Bridge
 open Finset
 
 def avg (n : ℕ) (f : ℕ → ℝ) : ℝ :=
@@ -57,4 +57,4 @@ theorem avg_reciprocal (n : ℕ) :
   rw [pow_succ] at ht
   linarith
 
-end ACPD.Mixed.Bridge
+end ADCP.Mixed.Bridge

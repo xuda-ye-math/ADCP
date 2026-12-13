@@ -9,7 +9,7 @@ uniformly over integers `D ≥ 1` and reals `R ≥ 1` as `Λ → ∞` through ra
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Factor Real Envelope
@@ -104,4 +104,4 @@ theorem cap_supremum (D : ι → ℕ) (hd : ∀ᶠ n in l, 1 ≤ D n) :
   rw [Nat.floor_natCast] at hx
   exact ⟨hx.1,hx.2.1.trans hx.2.2⟩
 
-end ACPD.Mixed
+end ADCP.Mixed

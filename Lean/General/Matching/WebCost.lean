@@ -8,7 +8,7 @@ an arbitrary point on the line. Both costs vanish at deleted vertices.
 -/
 
 noncomputable section
-namespace ACPD.General.Web
+namespace ADCP.General.Web
 open Finset
 open scoped Classical BigOperators
 
@@ -24,4 +24,4 @@ def lineCost (a : D) (y : X) (z : Shade K 𝕂) : ℝ :=
       - D₀)^2
   else 0
 
-end ACPD.General.Web
+end ADCP.General.Web

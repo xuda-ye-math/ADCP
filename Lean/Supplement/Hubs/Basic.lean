@@ -10,7 +10,7 @@ neighbors contributes at most its mass to the single-letter surplus.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Hubs
+namespace ADCP.Mixed.Hubs
 open Finset Factor Filter Real
 open scoped Classical BigOperators Topology
 
@@ -99,4 +99,4 @@ theorem miss_limit {p : ℕ → ℝ} {c : ℝ}
     simpa only [mul_neg, Pi.neg_apply] using hp.neg
   simpa only [sub_eq_add_neg] using tendsto_one_add_pow_exp_of_tendsto h
 
-end ACPD.Mixed.Hubs
+end ADCP.Mixed.Hubs

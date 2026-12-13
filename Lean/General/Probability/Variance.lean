@@ -3,7 +3,7 @@ import General.Probability.Spread
 /-! # Conditional degree estimates from tests with bounded overlap -/
 
 noncomputable section
-namespace ACPD.General.Tests
+namespace ADCP.General.Tests
 open Finset
 open scoped Classical BigOperators
 
@@ -129,4 +129,4 @@ theorem costFactor_nonneg (m d : ℕ) : 0 ≤ costFactor m d := by
   unfold costFactor
   positivity
 
-end ACPD.General.Tests
+end ADCP.General.Tests

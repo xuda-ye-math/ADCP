@@ -10,7 +10,7 @@ receive their own copy of a minimum partial cover of the suffix.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -184,4 +184,4 @@ theorem repair {A B : Factor} {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q
   rw [univ_product_univ, card_univ, div_self (by positivity)] at h
   exact h
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

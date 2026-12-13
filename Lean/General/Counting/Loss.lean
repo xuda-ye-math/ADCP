@@ -9,7 +9,7 @@ marginal at every state, and its long label is uniform over all states.
 -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset Tests
 open scoped Classical BigOperators
 
@@ -89,4 +89,4 @@ theorem expect_loss_le {W₀ W : Finset 𝕂} {P : K × 𝕂 → C → Finset (T
   exact add_le_add (add_le_add (add_le_add h₀ h₁) le_rfl)
     (mul_le_mul_of_nonneg_left hr (by unfold markRate; positivity))
 
-end ACPD.General.Frame
+end ADCP.General.Frame

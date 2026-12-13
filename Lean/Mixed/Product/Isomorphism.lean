@@ -9,7 +9,7 @@ let us combine adjacent groups of factors without identifying vertex types.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -121,4 +121,4 @@ theorem chain_perm {L M : List Factor} (h : L.Perm M) : (chain L).Similar (chain
       ((box_comm B A).box (Similar.refl _))).trans (box_assoc A B _)
   | trans _ _ ih ih' => exact ih.trans ih'
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

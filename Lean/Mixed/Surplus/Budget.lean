@@ -8,7 +8,7 @@ mean. The gap above the logarithmic threshold must tend to infinity.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Real Factor
@@ -62,4 +62,4 @@ theorem remainder (h : Budget L R l) {θ : ℝ} (hθ : 0 < θ) (C : ℝ) :
     (h₁.add h₂).add (h₃.mul h₄)
 
 end Budget
-end ACPD.Mixed
+end ADCP.Mixed

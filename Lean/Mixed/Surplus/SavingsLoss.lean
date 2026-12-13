@@ -11,7 +11,7 @@ number of groups.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Real Factor
@@ -66,4 +66,4 @@ theorem parameters {ε : ℝ} (he : 0 < ε) :
   exact ⟨M,N,θ,hM,hN,hθ,by linarith,(le_div_iff₀' (by positivity)).mp hlo,by linarith⟩
 
 end Savings
-end ACPD.Mixed
+end ADCP.Mixed

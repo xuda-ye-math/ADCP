@@ -11,7 +11,7 @@ of vertex degree and maximum neighbor degree, yet converge to `1` vs
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Filter Real
 open scoped Classical Topology
 
@@ -55,4 +55,4 @@ theorem equal_degree_data {a c : ℝ} (ha : 1 < a) (ha' : a < 2) (hc : 0 < c) :
   ⟨fun n => ⟨connected_graphs a c false n, connected_graphs a c true n, same_data a c n⟩,
     first_limit (zero_lt_one.trans ha) ha' hc, second_limit ha hc, distinct_limits ha hc⟩
 
-end ACPD.Mixed
+end ADCP.Mixed

@@ -10,7 +10,7 @@ threshold is bounded by the expected number of moves to such letters.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 open Finset
 open scoped Classical BigOperators
 
@@ -78,4 +78,4 @@ theorem deg_le_add_wordJump (L : List Factor) {x y : (chain L).V}
       linarith only [hy,A.deg_nonneg x,le_max_left (A.neighborMax x) (wordJump L z)]
     linarith only [ih hz,le_max_right (A.neighborMax x) (wordJump L z)]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

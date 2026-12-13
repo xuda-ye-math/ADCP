@@ -11,7 +11,7 @@ neighbors and half of the private leaves.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired
+namespace ADCP.Mixed.Paired
 open Factor Finset SimpleGraph
 open scoped Classical BigOperators
 
@@ -105,4 +105,4 @@ theorem degree_eq (d l p : ℕ) (x : V d l p) :
   · exact (leaf_deg d l p false i).trans (leaf_deg d l p true i).symm
   · exact (spine_deg d l p false i).trans (spine_deg d l p true i).symm
 
-end ACPD.Mixed.Paired
+end ADCP.Mixed.Paired

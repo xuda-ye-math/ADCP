@@ -3,7 +3,7 @@ import General.Policy.Aggregate
 /-! # Counting the outputs before a seed is fixed -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -49,4 +49,4 @@ theorem captured :
   exact add_le_add le_rfl (add_le_add (g.lossTotal hf hW hh)
     (g.duplicateTotal (b := b) (C := C) hf))
 
-end ACPD.General.Frame
+end ADCP.General.Frame

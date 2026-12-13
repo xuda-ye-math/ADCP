@@ -3,7 +3,7 @@ import Mixed.Reserve.Size
 /-! # Combining a single coloring with the cost on the remaining suffix -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 
@@ -81,4 +81,4 @@ theorem repairStep (he : 0 < ε) (D : Demand) (A B : Factor)
   exact mul_le_mul hmiss hB (D.cost_nn _) (by have := p.η_pos; positivity)
 
 end Reserve.Parameters
-end ACPD.Mixed
+end ADCP.Mixed

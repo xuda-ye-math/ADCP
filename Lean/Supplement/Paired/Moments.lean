@@ -8,7 +8,7 @@ terms of the mass of the 2dl private leaves and the order of the graph.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Paired
+namespace ADCP.Mixed.Paired
 open Finset SimpleGraph Factor
 open scoped Classical BigOperators
 
@@ -115,4 +115,4 @@ theorem second_model (hd : 1 ≤ d) (hl : d ≤ l) (p : ℕ) (c : Bool) :
     add_mul, mul_assoc (33 * _), div_mul_cancel₀ _ (size_pos d l p).ne']
   exact (sum_second d l p c).trans (add_le_add le_rfl hh)
 
-end ACPD.Mixed.Paired
+end ADCP.Mixed.Paired

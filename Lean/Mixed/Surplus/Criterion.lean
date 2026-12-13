@@ -9,7 +9,7 @@ characterizes convergence `D(H) → 1`.
 -/
 
 noncomputable section
-namespace ACPD.Mixed
+namespace ADCP.Mixed
 open Finset
 open scoped Classical BigOperators
 open Filter Real Factor
@@ -106,4 +106,4 @@ theorem surplus_criterion_energy
   · refine hc.congr fun n => ?_
     rw [div_div_eq_mul_div,sq]
 
-end ACPD.Mixed
+end ADCP.Mixed

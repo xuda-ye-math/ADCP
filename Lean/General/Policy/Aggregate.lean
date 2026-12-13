@@ -6,7 +6,7 @@ import General.Policy.Expense
 /-! # Aggregate unmatched arrivals and duplicate records -/
 
 noncomputable section
-namespace ACPD.General.Frame
+namespace ADCP.General.Frame
 open Finset
 open scoped Classical BigOperators
 
@@ -63,4 +63,4 @@ theorem lossTotal :
     Nat.cast_mul]
   ring
 
-end ACPD.General.Frame
+end ADCP.General.Frame

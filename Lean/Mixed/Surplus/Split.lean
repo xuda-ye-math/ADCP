@@ -10,7 +10,7 @@ to the end, preserving the order of the other factors.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Factor
+namespace ADCP.Mixed.Factor
 
 theorem energy_perm {L M : List Factor} (h : L.Perm M) : energy L = energy M :=
   (h.map second).sum_eq
@@ -73,4 +73,4 @@ theorem retained_surplus {L U S : List Factor} {r : ℝ} {N : ℕ}
   rw [totalSurplus_perm he r, totalSurplus_append] at hs ⊢
   linarith only [hs]
 
-end ACPD.Mixed.Factor
+end ADCP.Mixed.Factor

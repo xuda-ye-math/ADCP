@@ -8,7 +8,7 @@ are available. Together with zero these exhaust the cyclic group.
 -/
 
 noncomputable section
-namespace ACPD.Mixed.Bridge.PathCover
+namespace ADCP.Mixed.Bridge.PathCover
 open Finset SimpleGraph
 open scoped BigOperators Classical
 
@@ -67,4 +67,4 @@ theorem reach_color [NeZero m] {x : Power.Vec (Fin m) n}
   rw [← hr,neg_sub] at h
   exact sub_left_inj.mp h.symm
 
-end ACPD.Mixed.Bridge.PathCover
+end ADCP.Mixed.Bridge.PathCover
